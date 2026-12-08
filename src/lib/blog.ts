@@ -13,7 +13,8 @@
  *   indexed. Letting an editor invent a category would create an orphan filter.
  * - `authors`, because an author's byline card links to their `/team` page. An
  *   author with no team page would render a link to a 404. Every slug here
- *   must therefore exist in `lib/team.ts`; `npm run check:blog` enforces it.
+ *   must therefore exist in `lib/team.ts` or be marked `onAboutPage`;
+ *   `npm run check:blog` enforces it.
  *
  * Adding either is a small code change plus a deploy, which is the right amount
  * of friction for something that changes once a year.
@@ -35,6 +36,8 @@ export type Author = {
   /** Falls back to initials when absent, so a missing portrait never breaks the layout. */
   image?: string;
   bio: string;
+  /** A founder, described on /about instead of on a /team page of their own. */
+  onAboutPage?: boolean;
 };
 
 export type Post = {
@@ -93,6 +96,14 @@ export const authors: Author[] = [
     role: "SEO & Digital Marketing Intern",
     image: "/assets/about/kritika.png",
     bio: "Kritika works on search visibility and the content behind it, and writes about what actually moves a page up the results for a business in Nepal.",
+  },
+  {
+    slug: "shiwam-paudel",
+    name: "Shiwam Paudel",
+    role: "Cofounder and CEO",
+    image: "/assets/about/shiwam-paudel.webp",
+    bio: "Shiwam is cofounder and CEO of Infobytes Nepal in Bhaktapur, and writes about setting up and running a business in Nepal.",
+    onAboutPage: true,
   },
 ];
 

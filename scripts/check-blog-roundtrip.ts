@@ -42,9 +42,10 @@ if (differences) {
 /*
  * Every blog author's byline card links to /team/<slug>. An author who is not
  * in `lib/team.ts` renders a link to a 404 - invisible in review, and only
- * noticed once a post by that person is published.
+ * noticed once a post by that person is published. A founder's card links to
+ * /about instead, so they are exempt.
  */
-const orphanAuthors = authors.filter((author) => !team.some((member) => member.slug === author.slug));
+const orphanAuthors = authors.filter((author) => !author.onAboutPage && !team.some((member) => member.slug === author.slug));
 if (orphanAuthors.length) {
   console.error("");
   console.error("These blog authors have no /team page, so their byline would link to a 404:");
@@ -56,5 +57,5 @@ if (orphanAuthors.length) {
 
 const blocks = postSeeds.reduce((total, seed) => total + seed.body.length, 0);
 console.log(`\n${blocks} blocks across ${postSeeds.length} posts round trip unchanged.\n`);
-console.log(`${authors.length} blog authors, all with a /team page.
+console.log(`${authors.length} blog authors, all with a page to link to.
 `);

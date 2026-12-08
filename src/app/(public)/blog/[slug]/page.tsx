@@ -127,7 +127,10 @@ export default async function BlogPostPage({ params }: PageProps) {
             "@type": "Person",
             name: author.name,
             jobTitle: author.role,
-            url: `${siteUrl}/team/${author.slug}`,
+            // The About page's own structured data describes founders under this id.
+            ...(author.onAboutPage
+              ? { "@id": `${siteUrl}/about#${author.slug}`, url: `${siteUrl}/about` }
+              : { url: `${siteUrl}/team/${author.slug}` }),
           }
         : { "@type": "Organization", "@id": `${siteUrl}/#organization` },
       publisher: { "@id": `${siteUrl}/#organization` },
@@ -276,10 +279,10 @@ export default async function BlogPostPage({ params }: PageProps) {
                     <p className="text-sm text-dark-text/60">{author.role}</p>
                     <p className="mt-3 text-sm leading-6 text-dark-text/72">{author.bio}</p>
                     <Link
-                      href={`/team/${author.slug}`}
+                      href={author.onAboutPage ? "/about" : `/team/${author.slug}`}
                       className="focus-ring mt-3 inline-block rounded text-sm font-semibold text-primary-blue underline decoration-primary-blue/30 underline-offset-4"
                     >
-                      More about {author.name.split(" ")[0]}
+                      More about {author.onAboutPage ? "Infobytes Nepal" : author.name.split(" ")[0]}
                     </Link>
                   </div>
                 </div>
