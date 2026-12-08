@@ -43,6 +43,10 @@ uncacheable and impossible to run through the image optimizer. Use
 `storeUploadedImage()` / `storeBlogImage()` from `lib/media.ts`, which return the
 path form. `npm run db:optimize-images` reports and fixes any that slip through.
 
+Images are served as saved: `images.unoptimized` is on in `next.config.ts`, because
+the hosting plan's image quota ran out and broke images across the live site. So
+save photos as WebP, no wider than about 1600px, and under about 200 KB.
+
 The extension on the path matters: `next/image` refuses to optimize an SVG unless
 the URL ends in `.svg`, so a path without one renders a broken image.
 

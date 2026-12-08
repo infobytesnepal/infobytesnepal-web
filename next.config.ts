@@ -34,14 +34,17 @@ const siteWideLinks = [
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   images: {
-    // AVIF first, WebP as the fallback. The source PNGs on this site are large
-    // (several are over 1 MB), so the format conversion is where most of the
-    // mobile payload saving comes from.
-    formats: ["image/avif", "image/webp"],
-    // Optimized images are content-addressed by URL and the source files only
-    // change on deploy, so a long TTL avoids re-encoding the same assets.
-    minimumCacheTTL: 2678400,
-    qualities: [70, 75, 85],
+    /*
+      Files are served as they are. On 2026-12-08 the site used up the hosting
+      plan's 5,000 image transformations a month, and from then on every image
+      not already cached came back as "402 Payment Required": a broken image on
+      a live page. Each image costs one transformation per size per format, so
+      normal growth would reach the limit again.
+
+      The price is that nothing shrinks an image any more, so it has to be
+      saved at a sensible size in the first place. See AGENTS.md.
+    */
+    unoptimized: true,
   },
   // Only the icons actually used are pulled into the client bundle instead of
   // the whole lucide-react barrel file.

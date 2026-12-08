@@ -64,8 +64,11 @@ export async function GET(request: Request, ctx: { params: Promise<{ id: string 
         overwrites one — but not `immutable`, because the Media tab can replace
         the bytes behind an existing id, and a year-long immutable cache would
         make that replacement invisible to anyone who had seen the old one.
+
+        `s-maxage` is what makes the CDN keep a copy. Without it every view of
+        every image reads its bytes out of the database.
       */
-      "Cache-Control": "public, max-age=86400, stale-while-revalidate=604800",
+      "Cache-Control": "public, max-age=86400, s-maxage=86400, stale-while-revalidate=604800",
     },
   });
 }
