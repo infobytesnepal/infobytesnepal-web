@@ -78,6 +78,7 @@ export async function GET() {
     // audience least able to notice it was wrong.
     "Email: inquiry@infobytesnepal.com",
     "Phone: +977-9843468715",
+    "Landline: +977-1-5930715",
     "Service area: All of Nepal, including Kathmandu, Lalitpur, Bhaktapur, Pokhara, Butwal, Chitwan, and Biratnagar. We also deliver for clients in Europe.",
     "",
     "## Main pages",

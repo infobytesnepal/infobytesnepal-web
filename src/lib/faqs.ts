@@ -926,7 +926,7 @@ export const faqGroups: FaqGroup[] = [
         id: "location",
         question: "Where is Infobytes Nepal located?",
         answer:
-          "We are based in Kaushaltar, Bhaktapur, Nepal, within the Kathmandu Valley, and we work with businesses across the country. You can reach us at inquiry@infobytesnepal.com or +977-9843468715.",
+          "We are based in Kaushaltar, Bhaktapur, Nepal, within the Kathmandu Valley, and we work with businesses across the country. You can reach us at inquiry@infobytesnepal.com, +977-9843468715, or our landline, 01-5930715.",
         links: [{ href: "/contact", label: "Contact details and map" }],
       },
       {

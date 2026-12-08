@@ -17,6 +17,9 @@ export const company = {
   email: "inquiry@infobytesnepal.com",
   careersEmail: "careers@infobytesnepal.com",
   phone: "+977-9843468715",
+  /** The office landline. `landlineLocal` is how people in Nepal dial and read it. */
+  landline: "+977-1-5930715",
+  landlineLocal: "01-5930715",
   address: {
     street: "Kaushaltar",
     locality: "Bhaktapur",

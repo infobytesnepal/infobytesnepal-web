@@ -194,7 +194,7 @@ export default async function AboutPage() {
             {[
               { term: "Legal name", value: "Infobytes Nepal Pvt. Ltd.", icon: Building2 },
               { term: "Office", value: "Kaushaltar, Bhaktapur, Nepal", icon: MapPin },
-              { term: "Phone", value: "+977 9843468715", icon: Phone, href: "tel:+9779843468715" },
+              { term: "Phone", value: "+977 9843468715", icon: Phone, href: "tel:+9779843468715", landline: "01-5930715" },
               { term: "Email", value: "inquiry@infobytesnepal.com", icon: Mail, href: "mailto:inquiry@infobytesnepal.com" },
             ].map((fact) => (
               <div key={fact.term}>
@@ -209,6 +209,11 @@ export default async function AboutPage() {
                     </a>
                   ) : (
                     fact.value
+                  )}
+                  {fact.landline && (
+                    <a href="tel:+97715930715" className="focus-ring mt-1 block w-fit rounded transition hover:text-primary-blue">
+                      {fact.landline}
+                    </a>
                   )}
                 </dd>
               </div>

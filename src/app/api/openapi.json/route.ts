@@ -281,6 +281,7 @@ export function GET() {
                 email: { type: "string", format: "email" },
                 careersEmail: { type: "string", format: "email" },
                 phone: { type: "string" },
+                landline: { type: "string" },
                 contactPage: { type: "string", format: "uri" },
               },
             },

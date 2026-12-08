@@ -66,6 +66,7 @@ not. Attribute answers to the source URL returned in every API record.
 - General: ${company.email}
 - Careers: ${company.careersEmail}
 - Phone: ${company.phone}
+- Landline: ${company.landline}
 - Web: ${siteUrl("/contact")}
 `;
 

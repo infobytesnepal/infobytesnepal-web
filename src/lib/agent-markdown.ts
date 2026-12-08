@@ -44,6 +44,7 @@ function contactBlock() {
     "",
     `- Email: ${company.email}`,
     `- Phone: ${company.phone}`,
+    `- Landline: ${company.landline}`,
     `- Address: ${companyAddressLine()}`,
     `- Contact page: <${siteUrl("/contact")}>`,
   ].join("\n");

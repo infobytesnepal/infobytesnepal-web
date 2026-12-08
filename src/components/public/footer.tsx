@@ -205,17 +205,17 @@ export default async function Footer() {
           <Image src="/assets/brand/infobytes-nepal-logo-white.webp" alt="Infobytes Nepal logo" width={640} height={309} className="h-12 w-auto object-contain" />
           <p className="mt-4 font-semibold text-white">{settings.tagline}</p>
           <p className="mt-3 max-w-sm text-sm leading-6 text-white/78">{footer.text}</p>
-          <div className="mt-5 flex flex-wrap items-center gap-2 text-white/78">
+          <div className="mt-5 flex flex-wrap items-center gap-2 xl:gap-1.5 text-white/78">
             {socialLinks.map(({ href, label, icon: Icon, external }) => (
               <a
                 key={label}
                 href={href}
-                className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/25 text-white/80 transition hover:border-white/55 hover:bg-white/10 hover:text-white"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/25 xl:h-8 xl:w-8 text-white/80 transition hover:border-white/55 hover:bg-white/10 hover:text-white"
                 aria-label={label}
                 target={external ? "_blank" : undefined}
                 rel={external ? "noopener noreferrer" : undefined}
               >
-                <Icon className="h-[19px] w-[19px]" strokeWidth={2} />
+                <Icon className="h-[17px] w-[17px]" strokeWidth={2} />
               </a>
             ))}
           </div>
@@ -224,6 +224,7 @@ export default async function Footer() {
               <MapPin size={16} className="mt-0.5 shrink-0" /> Kaushaltar, Bhaktapur, Nepal
             </p>
             <a href="mailto:inquiry@infobytesnepal.com" className="transition hover:text-white">inquiry@infobytesnepal.com</a>
+            <a href="tel:+97715930715" className="transition hover:text-white">01-5930715</a>
             <a href="tel:+9779843468715" className="transition hover:text-white">+977 9843468715</a>
             <a href="tel:+9779863777171" className="transition hover:text-white">+977 9863777171</a>
           </div>

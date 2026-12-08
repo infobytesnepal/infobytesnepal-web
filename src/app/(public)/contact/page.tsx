@@ -33,7 +33,8 @@ export default async function ContactPage() {
   const displayNumber = hero.whatsappNumber || settings.whatsappNumber;
   const whatsapp = stripWhatsAppNumber(displayNumber);
   const details = [
-    { label: "Phone", value: company.phone, href: `tel:${company.phone.replace(/[^+\d]/g, "")}` },
+    { label: "Landline", value: company.landlineLocal, href: `tel:${company.landline.replace(/[^+\d]/g, "")}` },
+    { label: "Mobile", value: company.phone, href: `tel:${company.phone.replace(/[^+\d]/g, "")}` },
     ...(whatsapp ? [{ label: "WhatsApp", value: displayNumber.replace(/\s+/g, ""), href: `https://wa.me/${whatsapp}` }] : []),
     { label: "Email", value: company.email, href: `mailto:${company.email}` },
     { label: "Office", value: "Kaushaltar, Bhaktapur, Nepal", href: "" },

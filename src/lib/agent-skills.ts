@@ -23,7 +23,8 @@ export type AgentSkill = {
 
 const contact = `- Contact form: ${siteUrl("/contact")}
 - Email: ${company.email}
-- Phone: ${company.phone}`;
+- Phone: ${company.phone}
+- Landline: ${company.landline}`;
 
 export const agentSkills: AgentSkill[] = [
   {

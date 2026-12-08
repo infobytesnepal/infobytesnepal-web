@@ -135,14 +135,14 @@ export async function organizationSchema() {
       "https://www.youtube.com/@infobytesnepal-pvt-ltd",
       "https://www.tiktok.com/@infobytesnepal",
     ],
-    contactPoint: {
+    contactPoint: ["+977-9843468715", "+977-1-5930715"].map((telephone) => ({
       "@type": "ContactPoint",
       contactType: "customer service",
       email: settings.contactEmail || "inquiry@infobytesnepal.com",
-      telephone: "+977-9843468715",
+      telephone,
       areaServed: ["NP", "Worldwide"],
       availableLanguage: ["en", "ne"],
-    },
+    })),
     // Wire the people into the Organization entity graph so search engines
     // associate each person with Infobytes Nepal (strengthens name searches).
     founder: [

@@ -41,6 +41,7 @@ export function companyProfile() {
       email: company.email,
       careersEmail,
       phone: company.phone,
+      landline: company.landline,
       contactPage: siteUrl("/contact"),
     },
     address: {
