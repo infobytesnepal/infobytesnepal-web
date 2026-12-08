@@ -119,8 +119,8 @@ export default async function BlogPage({ searchParams }: { searchParams: SearchP
                 aria-current={activeCategory === null ? "page" : undefined}
                 className={
                   activeCategory === null
-                    ? "focus-ring inline-flex items-center gap-1.5 rounded-full border border-primary-blue/25 bg-soft-blue px-4 py-2 text-sm font-semibold text-primary-blue"
-                    : "focus-ring inline-flex items-center gap-1.5 rounded-full border border-primary-blue/12 bg-white px-4 py-2 text-sm font-semibold text-dark-text/70 transition hover:border-primary-green/40 hover:text-primary-blue"
+                    ? "focus-ring inline-flex items-center gap-1.5 rounded-lg border border-primary-blue/25 bg-soft-blue px-4 py-2 text-sm font-semibold text-primary-blue"
+                    : "focus-ring inline-flex items-center gap-1.5 rounded-lg border border-primary-blue/12 bg-white px-4 py-2 text-sm font-semibold text-dark-text/70 transition hover:border-primary-blue/30 hover:text-primary-blue"
                 }
               >
                 All posts
@@ -136,8 +136,8 @@ export default async function BlogPage({ searchParams }: { searchParams: SearchP
                     aria-current={active ? "page" : undefined}
                     className={
                       active
-                        ? "focus-ring inline-flex items-center gap-1.5 rounded-full border border-primary-blue/25 bg-soft-blue px-4 py-2 text-sm font-semibold text-primary-blue"
-                        : "focus-ring inline-flex items-center gap-1.5 rounded-full border border-primary-blue/12 bg-white px-4 py-2 text-sm font-semibold text-dark-text/70 transition hover:border-primary-green/40 hover:text-primary-blue"
+                        ? "focus-ring inline-flex items-center gap-1.5 rounded-lg border border-primary-blue/25 bg-soft-blue px-4 py-2 text-sm font-semibold text-primary-blue"
+                        : "focus-ring inline-flex items-center gap-1.5 rounded-lg border border-primary-blue/12 bg-white px-4 py-2 text-sm font-semibold text-dark-text/70 transition hover:border-primary-blue/30 hover:text-primary-blue"
                     }
                   >
                     {entry.name}
@@ -153,12 +153,12 @@ export default async function BlogPage({ searchParams }: { searchParams: SearchP
       <section className="page-x bg-white py-14 md:py-20">
         <div className="mx-auto max-w-7xl">
           {filtered.length === 0 ? (
-            <div className="mx-auto max-w-xl rounded-[28px] border border-primary-blue/12 bg-soft-blue/30 px-6 py-14 text-center">
+            <div className="mx-auto max-w-xl rounded-2xl border border-primary-blue/12 bg-soft-blue/30 px-6 py-14 text-center">
               <h2 className="text-xl font-semibold text-deep-navy">Nothing here yet</h2>
               <p className="mt-3 leading-7 text-dark-text/72">
                 We have not published anything in this category so far. The rest of the writing is still worth a look.
               </p>
-              <Link href="/blog" className="focus-ring site-button mt-7 inline-flex items-center gap-2 rounded-full px-6 py-3 font-semibold">
+              <Link href="/blog" className="focus-ring site-button mt-7 inline-flex items-center gap-2 rounded-[10px] px-6 py-3 font-semibold">
                 See all posts
                 <ArrowRight size={16} aria-hidden="true" />
               </Link>
@@ -210,8 +210,8 @@ export default async function BlogPage({ searchParams }: { searchParams: SearchP
                     tabIndex={currentPage === 1 ? -1 : undefined}
                     className={
                       currentPage === 1
-                        ? "pointer-events-none inline-flex h-11 w-11 items-center justify-center rounded-full border border-primary-blue/10 text-dark-text/30"
-                        : "focus-ring inline-flex h-11 w-11 items-center justify-center rounded-full border border-primary-blue/15 text-deep-navy transition hover:border-primary-green/40 hover:text-primary-blue"
+                        ? "pointer-events-none inline-flex h-11 w-11 items-center justify-center rounded-lg border border-primary-blue/10 text-dark-text/30"
+                        : "focus-ring inline-flex h-11 w-11 items-center justify-center rounded-lg border border-primary-blue/15 text-deep-navy transition hover:border-primary-blue/30 hover:text-primary-blue"
                     }
                   >
                     <ArrowLeft size={16} aria-hidden="true" />
@@ -225,8 +225,8 @@ export default async function BlogPage({ searchParams }: { searchParams: SearchP
                       aria-label={`Page ${page}`}
                       className={
                         page === currentPage
-                          ? "inline-flex h-11 w-11 items-center justify-center rounded-full border border-primary-blue/25 bg-soft-blue text-sm font-semibold text-primary-blue"
-                          : "focus-ring inline-flex h-11 w-11 items-center justify-center rounded-full border border-primary-blue/15 text-sm font-semibold text-deep-navy transition hover:border-primary-green/40 hover:text-primary-blue"
+                          ? "inline-flex h-11 w-11 items-center justify-center rounded-lg border border-primary-blue/25 bg-soft-blue text-sm font-semibold text-primary-blue"
+                          : "focus-ring inline-flex h-11 w-11 items-center justify-center rounded-lg border border-primary-blue/15 text-sm font-semibold text-deep-navy transition hover:border-primary-blue/30 hover:text-primary-blue"
                       }
                     >
                       {page}
@@ -238,8 +238,8 @@ export default async function BlogPage({ searchParams }: { searchParams: SearchP
                     tabIndex={currentPage === totalPages ? -1 : undefined}
                     className={
                       currentPage === totalPages
-                        ? "pointer-events-none inline-flex h-11 w-11 items-center justify-center rounded-full border border-primary-blue/10 text-dark-text/30"
-                        : "focus-ring inline-flex h-11 w-11 items-center justify-center rounded-full border border-primary-blue/15 text-deep-navy transition hover:border-primary-green/40 hover:text-primary-blue"
+                        ? "pointer-events-none inline-flex h-11 w-11 items-center justify-center rounded-lg border border-primary-blue/10 text-dark-text/30"
+                        : "focus-ring inline-flex h-11 w-11 items-center justify-center rounded-lg border border-primary-blue/15 text-deep-navy transition hover:border-primary-blue/30 hover:text-primary-blue"
                     }
                   >
                     <ArrowRight size={16} aria-hidden="true" />
@@ -271,7 +271,7 @@ export default async function BlogPage({ searchParams }: { searchParams: SearchP
             <div className="mt-8 grid gap-10 md:grid-cols-2 lg:grid-cols-3">
               {counts.map((entry) => (
                 <div key={entry.name}>
-                  <h3 className="text-sm font-semibold uppercase text-primary-blue">
+                  <h3 className="text-sm font-semibold text-primary-blue">
                     <Link href={buildHref(entry.name, 1)} className="focus-ring rounded hover:text-primary-green">
                       {entry.name}
                     </Link>

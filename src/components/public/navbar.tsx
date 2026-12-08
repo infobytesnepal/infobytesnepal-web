@@ -52,7 +52,7 @@ export default function Navbar({ logoUrl }: { logoUrl: string }) {
   */
   return (
     <header
-      className={`page-x fixed inset-x-0 top-0 z-50 border-b border-primary-blue/10 bg-white/92 py-2 shadow-[0_10px_28px_rgba(4,18,63,0.06)] backdrop-blur-xl transition-transform duration-300 ease-out ${
+      className={`page-x fixed inset-x-0 top-0 z-50 border-b border-primary-blue/10 bg-white py-2 transition-transform duration-300 ease-out ${
         collapsed ? "-translate-y-[115%]" : "translate-y-0"
       }`}
     >
@@ -76,7 +76,7 @@ export default function Navbar({ logoUrl }: { logoUrl: string }) {
         </div>
         <button
           type="button"
-          className="focus-ring rounded-full border border-primary-blue/15 p-2 text-deep-navy md:hidden"
+          className="focus-ring rounded-lg border border-primary-blue/15 p-2 text-deep-navy md:hidden"
           onClick={() => setOpen((value) => !value)}
           aria-label="Toggle navigation"
           aria-expanded={open}
@@ -94,7 +94,7 @@ export default function Navbar({ logoUrl }: { logoUrl: string }) {
       */}
       <div
         inert={!open}
-        className={`page-x absolute inset-x-0 top-full max-h-[calc(100dvh-5rem)] origin-top overflow-y-auto border-t border-primary-blue/10 bg-white/96 p-4 shadow-[0_18px_55px_rgba(4,18,63,0.12)] backdrop-blur-xl transition-all duration-200 ease-out md:hidden ${
+        className={`page-x absolute inset-x-0 top-full max-h-[calc(100dvh-5rem)] origin-top overflow-y-auto border-t border-primary-blue/10 bg-white p-4 shadow-[0_8px_24px_rgba(0,0,0,0.12)] transition-all duration-200 ease-out md:hidden ${
           open ? "visible translate-y-0 opacity-100" : "invisible -translate-y-2 opacity-0"
         }`}
       >
@@ -104,7 +104,7 @@ export default function Navbar({ logoUrl }: { logoUrl: string }) {
                   key={link.href}
                   href={link.href}
                   onClick={() => setOpen(false)}
-                  className="rounded-2xl px-3 py-3 text-sm font-semibold text-deep-navy hover:bg-soft-blue"
+                  className="rounded-xl px-3 py-3 text-sm font-semibold text-deep-navy hover:bg-soft-blue"
                 >
                   {link.label}
                 </Link>

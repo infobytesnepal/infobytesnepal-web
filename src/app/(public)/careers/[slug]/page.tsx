@@ -112,7 +112,7 @@ export default async function JobPage({ params }: PageProps) {
         <div className="mx-auto max-w-6xl">
           <Breadcrumbs crumbs={crumbs} />
           {!job.isOpen && (
-            <p className="mb-5 rounded-2xl border border-primary-blue/15 bg-white px-5 py-3 text-sm font-medium text-deep-navy">
+            <p className="mb-5 rounded-xl border border-primary-blue/15 bg-white px-5 py-3 text-sm font-medium text-deep-navy">
               This role has been filled. You can still{" "}
               <a href={`mailto:${careersEmail}?subject=General%20application`} className="focus-ring rounded font-semibold text-primary-blue underline decoration-primary-blue/30 underline-offset-4">
                 send a general application
@@ -179,14 +179,14 @@ export default async function JobPage({ params }: PageProps) {
                 <JobApplicationForm jobSlug={job.slug} jobTitle={job.title} />
               </div>
             ) : (
-              <div id="apply" className="mt-8 scroll-mt-28 rounded-[28px] border border-primary-blue/12 bg-soft-blue/30 p-7">
+              <div id="apply" className="mt-8 scroll-mt-28 rounded-2xl border border-primary-blue/12 bg-soft-blue/30 p-7">
                 <h3 className="text-lg font-semibold text-deep-navy">This role is closed</h3>
                 <p className="mt-3 leading-7 text-dark-text/72">
                   We are no longer accepting applications for it. Send a general application and we will keep it on file.
                 </p>
                 <a
                   href={`mailto:${careersEmail}?subject=General%20application`}
-                  className="focus-ring site-button mt-6 inline-flex items-center gap-2 rounded-full px-6 py-3 font-semibold"
+                  className="focus-ring site-button mt-6 inline-flex items-center gap-2 rounded-[10px] px-6 py-3 font-semibold"
                 >
                   <Mail size={16} aria-hidden="true" />
                   Email us
@@ -250,11 +250,11 @@ export default async function JobPage({ params }: PageProps) {
                     </div>
                   </div>
                 </dl>
-                <p className="mt-4 rounded-2xl bg-soft-blue/60 px-4 py-3 text-xs leading-5 text-dark-text/70">
+                <p className="mt-4 rounded-xl bg-soft-blue/60 px-4 py-3 text-xs leading-5 text-dark-text/70">
                   {job.compensation}
                 </p>
                 {job.isOpen && (
-                  <a href="#apply" className="focus-ring site-button mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full px-6 py-3 font-semibold">
+                  <a href="#apply" className="focus-ring site-button mt-6 inline-flex w-full items-center justify-center gap-2 rounded-[10px] px-6 py-3 font-semibold">
                     Apply for this role
                     <ArrowRight size={16} aria-hidden="true" />
                   </a>
@@ -262,8 +262,8 @@ export default async function JobPage({ params }: PageProps) {
               </div>
 
               {otherRoles.length > 0 && (
-                <div className="rounded-[24px] border border-primary-blue/10 bg-soft-blue/30 p-6">
-                  <h2 className="text-sm font-semibold uppercase tracking-wider text-primary-blue">Other openings</h2>
+                <div className="rounded-2xl border border-primary-blue/10 bg-soft-blue/30 p-6">
+                  <h2 className="text-sm font-semibold text-primary-blue">Other openings</h2>
                   <ul className="mt-4 grid gap-3">
                     {otherRoles.map((item) => (
                       <li key={item.slug}>
@@ -287,7 +287,7 @@ export default async function JobPage({ params }: PageProps) {
 
       {/* Mobile apply bar. Hidden on desktop, where the sticky card does the job. */}
       {job.isOpen && (
-        <div className="fixed inset-x-0 bottom-0 z-40 border-t border-primary-blue/12 bg-white/95 px-4 py-3 shadow-[0_-10px_28px_rgba(4,18,63,0.08)] backdrop-blur-xl lg:hidden">
+        <div className="fixed inset-x-0 bottom-0 z-40 border-t border-primary-blue/12 bg-white px-4 py-3 lg:hidden">
           <div className="mx-auto flex max-w-3xl items-center gap-3">
             <div className="min-w-0 flex-1">
               <p className="truncate text-sm font-semibold text-deep-navy">{job.title}</p>

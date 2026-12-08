@@ -86,7 +86,7 @@ export default async function CareersPage() {
           </p>
 
           {openJobs.length === 0 ? (
-            <div className="mt-10 rounded-[28px] border border-primary-blue/12 bg-soft-blue/30 px-6 py-14 text-center">
+            <div className="mt-10 rounded-2xl border border-primary-blue/12 bg-soft-blue/30 px-6 py-14 text-center">
               <h3 className="text-xl font-semibold text-deep-navy">No openings advertised today</h3>
               <p className="mx-auto mt-3 max-w-lg leading-7 text-dark-text/72">
                 We are still glad to hear from good people. Leave your CV in the talent pool below and we will come back
@@ -150,7 +150,7 @@ export default async function CareersPage() {
                     </div>
                     <Link
                       href={`/careers/${job.slug}`}
-                      className="focus-ring site-button inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 font-semibold md:shrink-0"
+                      className="focus-ring site-button inline-flex items-center justify-center gap-2 rounded-[10px] px-6 py-3 font-semibold md:shrink-0"
                     >
                       View role
                       <ArrowRight size={16} aria-hidden="true" className="transition group-hover:translate-x-0.5" />
@@ -183,7 +183,7 @@ export default async function CareersPage() {
                 href={`mailto:${careersEmail}?subject=${encodeURIComponent("Talent pool: [your role]")}&body=${encodeURIComponent(
                   "Hello Infobytes Nepal,\n\nI would like to join your talent pool.\n\nWhat I do:\nYears of experience:\nPortfolio or LinkedIn:\nWhere I am based:\n\nMy CV is attached.\n\nThank you,",
                 )}`}
-                className="focus-ring site-button inline-flex items-center justify-center gap-2 rounded-full px-7 py-3.5 font-semibold"
+                className="focus-ring site-button inline-flex items-center justify-center gap-2 rounded-[10px] px-7 py-3.5 font-semibold"
               >
                 <Mail size={16} aria-hidden="true" />
                 Send your CV to the talent pool

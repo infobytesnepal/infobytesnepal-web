@@ -222,7 +222,7 @@ export default async function Footer() {
         </div>
         {footerColumns.map((column) => (
           <div key={column.title}>
-            <h2 className="text-xs font-semibold uppercase tracking-wider text-white/90">{column.title}</h2>
+            <h2 className="text-xs font-semibold text-white/90">{column.title}</h2>
             <div className="mt-3 grid gap-1.5 text-[13px] text-white/75">
               {column.links.map((link) => (
                 <Link key={link.href} href={link.href} className="transition hover:text-white">
@@ -233,7 +233,7 @@ export default async function Footer() {
           </div>
         ))}
         <div>
-          <h2 className="text-xs font-semibold uppercase tracking-wider text-white/90">Company</h2>
+          <h2 className="text-xs font-semibold text-white/90">Company</h2>
           <div className="mt-3 grid gap-1.5 text-[13px] text-white/75">
             <Link href="/services" className="transition hover:text-white">Services</Link>
             <Link href="/products" className="transition hover:text-white">Our Products</Link>
@@ -248,7 +248,7 @@ export default async function Footer() {
           </div>
         </div>
         <div>
-          <h2 className="text-xs font-semibold uppercase tracking-wider text-white/90">Products</h2>
+          <h2 className="text-xs font-semibold text-white/90">Products</h2>
           <div className="mt-3 grid gap-1.5 text-[13px] text-white/75">
             {products.map((product) => (
               <Link key={product.slug} href={`/products/${product.slug}`} className="transition hover:text-white">
@@ -258,7 +258,7 @@ export default async function Footer() {
           </div>
         </div>
         <div>
-          <h2 className="text-xs font-semibold uppercase tracking-wider text-white/90">Contact</h2>
+          <h2 className="text-xs font-semibold text-white/90">Contact</h2>
           <div className="mt-3 grid gap-2 text-[13px] text-white/75">
             <p className="flex items-start gap-2">
               <MapPin size={16} className="mt-0.5 shrink-0" /> Kaushaltar, Bhaktapur, Nepal

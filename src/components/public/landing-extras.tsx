@@ -20,16 +20,16 @@ export async function LandingGuides({ path, exclude }: { path: string; exclude: 
   return (
     <section className="page-x bg-white py-16 md:py-20">
       <div className="mx-auto max-w-7xl">
-        <p className="text-sm font-semibold uppercase text-primary-blue">Further reading</p>
+        <p className="text-sm font-semibold text-primary-blue">Further reading</p>
         <h2 className="mt-3 max-w-3xl text-3xl font-semibold text-deep-navy md:text-4xl">Guides from our blog</h2>
         <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {posts.map((post) => (
             <Link
               key={post.slug}
               href={`/blog/${post.slug}`}
-              className="focus-ring group flex h-full flex-col rounded-2xl border border-primary-blue/10 bg-white p-5 transition hover:border-primary-green/40 hover:shadow-[0_14px_36px_rgba(4,18,63,0.07)]"
+              className="focus-ring group flex h-full flex-col rounded-xl border border-primary-blue/10 bg-white p-5 transition hover:border-primary-blue/30"
             >
-              <span className="text-xs font-semibold uppercase text-dark-text/56">
+              <span className="text-xs font-semibold text-dark-text/56">
                 {post.category} · {post.readTime} min read
               </span>
               <span className="mt-3 font-semibold leading-6 text-deep-navy group-hover:text-primary-blue">{post.title}</span>
@@ -59,7 +59,7 @@ export function WebDesignAcrossNepal({ path }: { path: string }) {
   return (
     <section className="page-x bg-soft-blue/35 py-16 md:py-20">
       <div className="mx-auto max-w-7xl">
-        <p className="text-sm font-semibold uppercase text-primary-blue">Areas we serve</p>
+        <p className="text-sm font-semibold text-primary-blue">Areas we serve</p>
         <h2 className="mt-3 max-w-3xl text-3xl font-semibold text-deep-navy md:text-4xl">Website design across Nepal</h2>
         <p className="mt-4 max-w-3xl leading-8 text-dark-text/72">
           Our office is in Kaushaltar, Bhaktapur, and we meet clients in person across the Kathmandu valley. Projects
@@ -83,7 +83,7 @@ export function WebDesignAcrossNepal({ path }: { path: string }) {
             <li key={location.href}>
               <Link
                 href={location.href}
-                className="focus-ring group flex h-full items-start gap-3 rounded-2xl border border-primary-blue/10 bg-white/86 p-4 transition hover:border-primary-green/40"
+                className="focus-ring group flex h-full items-start gap-3 rounded-xl border border-primary-blue/10 bg-white p-4 transition hover:border-primary-blue/30"
               >
                 <MapPin size={18} className="mt-0.5 shrink-0 text-primary-green" aria-hidden="true" />
                 <span>

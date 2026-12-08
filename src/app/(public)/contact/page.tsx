@@ -46,14 +46,14 @@ export default async function ContactPage() {
           {whatsapp ? (
             <a
               href={`https://wa.me/${whatsapp}`}
-              className="focus-ring site-button-light inline-flex items-center justify-center gap-4 rounded-full px-7 py-4 text-lg font-semibold shadow-[0_22px_60px_rgba(4,18,63,0.16)] backdrop-blur-xl"
+              className="focus-ring site-button-light inline-flex items-center justify-center gap-4 rounded-[10px] px-7 py-4 text-lg font-semibold"
               aria-label={`Contact Infobytes Nepal on WhatsApp at ${displayNumber}`}
             >
               <Phone size={22} />
               {displayNumber}
             </a>
           ) : (
-            <div className="inline-flex items-center justify-center gap-4 rounded-full border border-primary-blue/15 bg-white/96 px-7 py-4 text-lg font-semibold text-deep-navy shadow-[0_22px_60px_rgba(4,18,63,0.16)] backdrop-blur-xl">
+            <div className="inline-flex items-center justify-center gap-4 rounded-[10px] border border-primary-blue/15 bg-white px-7 py-4 text-lg font-semibold text-deep-navy">
               <Phone size={22} />
               WhatsApp number unavailable
             </div>
@@ -64,7 +64,7 @@ export default async function ContactPage() {
       <section className="page-x bg-white py-20">
         <div className="mx-auto max-w-3xl">
           <div className="mb-8">
-            <p className="text-sm font-semibold uppercase text-primary-blue">Contact Us</p>
+            <p className="text-sm font-semibold text-primary-blue">Contact Us</p>
             <h1 className="mt-3 text-3xl font-semibold text-deep-navy md:text-5xl">{hero.title}</h1>
             <p className="mt-4 max-w-2xl leading-7 text-dark-text/72">{hero.text}</p>
           </div>

@@ -46,7 +46,7 @@ export default function TeamSection() {
             aria-label={`${member.name}, ${member.role} at Infobytes Nepal`}
           >
             <article
-              className="relative rounded-[26px] border-2 border-transparent shadow-[0_18px_50px_rgba(4,18,63,0.10)] transition duration-300 group-hover:-translate-y-1.5 group-hover:shadow-[0_30px_70px_rgba(4,18,63,0.16)]"
+              className="relative rounded-2xl border-2 border-transparent transition duration-300"
               style={{
                 background:
                   "linear-gradient(165deg,#e8f1ff,#ffffff 52%,#e8fff3) padding-box, linear-gradient(140deg,#00bb5c,#19c0ff 60%,#0342c5) border-box",
@@ -59,11 +59,11 @@ export default function TeamSection() {
                   alt={`${member.name}, ${member.role} at Infobytes Nepal`}
                   width={420}
                   height={520}
-                  className="absolute bottom-0 left-1/2 h-[210px] w-auto -translate-x-1/2 object-contain object-bottom drop-shadow-[0_18px_24px_rgba(4,18,63,0.18)] sm:h-[250px]"
+                  className="absolute bottom-0 left-1/2 h-[210px] w-auto -translate-x-1/2 object-contain object-bottom sm:h-[250px]"
                 />
               </div>
               {/* Name plate */}
-              <div className="relative rounded-b-[24px] border-t border-deep-navy/10 bg-white/45 px-3 py-4 text-center backdrop-blur-[2px]">
+              <div className="relative rounded-b-2xl border-t border-deep-navy/10 bg-white/45 px-3 py-4 text-center">
                 <h3 className="text-base font-bold text-primary-blue sm:text-lg">{member.name}</h3>
                 <p className="mt-0.5 text-xs leading-snug text-primary-blue/75 sm:text-sm">{member.role}</p>
                 <span className="mt-2 inline-flex items-center gap-1 text-[11px] font-semibold text-primary-green opacity-0 transition group-hover:opacity-100 sm:text-xs">

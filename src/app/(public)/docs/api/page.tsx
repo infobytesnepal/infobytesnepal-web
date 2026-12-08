@@ -70,8 +70,8 @@ function Section({ id, title, children }: { id: string; title: string; children:
 export default function ApiDocsPage() {
   return (
     <section className="page-x min-h-screen bg-white pb-24 pt-32">
-      <div className="brand-radial mx-auto max-w-4xl rounded-[32px] border border-primary-blue/12 bg-white p-7 shadow-[0_24px_70px_rgba(4,18,63,0.08)] md:p-10">
-        <p className="text-sm font-semibold uppercase tracking-[0.18em] text-primary-blue">For developers and AI agents</p>
+      <div className="brand-radial mx-auto max-w-4xl rounded-2xl border border-primary-blue/12 bg-white p-7 md:p-10">
+        <p className="text-sm font-semibold text-primary-blue">For developers and AI agents</p>
         <h1 className="mt-3 text-4xl font-semibold text-deep-navy md:text-5xl">Content API and MCP server</h1>
         <p className="mt-6 text-lg leading-8 text-dark-text/76">
           Everything {company.name} publishes is available as JSON, and as an MCP server for agents. There is no API
@@ -86,7 +86,7 @@ export default function ApiDocsPage() {
           <div className="overflow-x-auto">
             <table className="w-full min-w-[34rem] border-collapse text-base">
               <thead>
-                <tr className="border-b border-primary-blue/15 text-left text-sm uppercase tracking-wide text-deep-navy">
+                <tr className="border-b border-primary-blue/15 text-left text-sm text-deep-navy">
                   <th className="py-3 pr-4 font-semibold">Endpoint</th>
                   <th className="py-3 font-semibold">Returns</th>
                 </tr>
@@ -131,7 +131,7 @@ export default function ApiDocsPage() {
             Any public page returns clean markdown instead of HTML when the request asks for it. The URL does not
             change:
           </p>
-          <pre className="overflow-x-auto rounded-2xl bg-deep-navy px-5 py-4 font-mono text-sm leading-6 text-white">
+          <pre className="overflow-x-auto rounded-xl bg-deep-navy px-5 py-4 font-mono text-sm leading-6 text-white">
             {`curl -H 'Accept: text/markdown' ${siteUrl}/services`}
           </pre>
           <p>

@@ -199,7 +199,7 @@ export default async function BlogPostPage({ params }: PageProps) {
             {toc.length > 1 && (
               <aside className="hidden lg:block">
                 <nav aria-labelledby="toc-heading" className="sticky top-28">
-                  <h2 id="toc-heading" className="text-xs font-semibold uppercase tracking-wider text-primary-blue">
+                  <h2 id="toc-heading" className="text-xs font-semibold text-primary-blue">
                     On this page
                   </h2>
                   <ul className="mt-4 grid gap-2.5 border-l border-primary-blue/12 pl-4">
@@ -226,7 +226,7 @@ export default async function BlogPostPage({ params }: PageProps) {
                 <div className="mt-12 flex flex-wrap items-center gap-2">
                   <Tag size={15} className="text-dark-text/45" aria-hidden="true" />
                   {post.tags.map((tag) => (
-                    <span key={tag} className="rounded-full border border-primary-blue/12 bg-white px-3 py-1 text-xs font-medium text-dark-text/65">
+                    <span key={tag} className="rounded-lg border border-primary-blue/12 bg-white px-3 py-1 text-xs font-medium text-dark-text/65">
                       {tag}
                     </span>
                   ))}
@@ -240,7 +240,7 @@ export default async function BlogPostPage({ params }: PageProps) {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`Share ${post.title} on LinkedIn`}
-                  className="focus-ring inline-flex h-9 w-9 items-center justify-center rounded-full border border-primary-blue/15 text-deep-navy transition hover:border-primary-green/40 hover:text-primary-blue"
+                  className="focus-ring inline-flex h-9 w-9 items-center justify-center rounded-full border border-primary-blue/15 text-deep-navy transition hover:border-primary-blue/30 hover:text-primary-blue"
                 >
                   <LinkedinIcon className="h-4 w-4" />
                 </a>
@@ -249,14 +249,14 @@ export default async function BlogPostPage({ params }: PageProps) {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`Share ${post.title} on Facebook`}
-                  className="focus-ring inline-flex h-9 w-9 items-center justify-center rounded-full border border-primary-blue/15 text-deep-navy transition hover:border-primary-green/40 hover:text-primary-blue"
+                  className="focus-ring inline-flex h-9 w-9 items-center justify-center rounded-full border border-primary-blue/15 text-deep-navy transition hover:border-primary-blue/30 hover:text-primary-blue"
                 >
                   <FacebookIcon className="h-4 w-4" />
                 </a>
                 <a
                   href={`mailto:?subject=${shareText}&body=${shareUrl}`}
                   aria-label={`Share ${post.title} by email`}
-                  className="focus-ring inline-flex h-9 w-9 items-center justify-center rounded-full border border-primary-blue/15 text-deep-navy transition hover:border-primary-green/40 hover:text-primary-blue"
+                  className="focus-ring inline-flex h-9 w-9 items-center justify-center rounded-full border border-primary-blue/15 text-deep-navy transition hover:border-primary-blue/30 hover:text-primary-blue"
                 >
                   <Link2 size={16} aria-hidden="true" />
                 </a>
@@ -274,7 +274,7 @@ export default async function BlogPostPage({ params }: PageProps) {
                     />
                   )}
                   <div>
-                    <p className="text-xs font-semibold uppercase tracking-wider text-primary-blue">Written by</p>
+                    <p className="text-xs font-semibold text-primary-blue">Written by</p>
                     <p className="mt-2 text-lg font-semibold text-deep-navy">{author.name}</p>
                     <p className="text-sm text-dark-text/60">{author.role}</p>
                     <p className="mt-3 text-sm leading-6 text-dark-text/72">{author.bio}</p>

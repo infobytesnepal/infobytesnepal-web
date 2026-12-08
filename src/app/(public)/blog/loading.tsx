@@ -9,9 +9,9 @@ export default function BlogLoading() {
     <>
       <section className="page-x bg-soft-blue/40 pb-14 pt-32 md:pb-16">
         <div className="mx-auto max-w-7xl" aria-hidden="true">
-          <div className="h-4 w-40 animate-pulse rounded bg-white/70" />
-          <div className="mt-6 h-12 w-full max-w-2xl animate-pulse rounded bg-white/70" />
-          <div className="mt-4 h-12 w-2/3 max-w-xl animate-pulse rounded bg-white/70" />
+          <div className="h-4 w-40 animate-pulse rounded bg-white" />
+          <div className="mt-6 h-12 w-full max-w-2xl animate-pulse rounded bg-white" />
+          <div className="mt-4 h-12 w-2/3 max-w-xl animate-pulse rounded bg-white" />
           <div className="mt-7 h-5 w-full max-w-xl animate-pulse rounded bg-white/60" />
         </div>
       </section>

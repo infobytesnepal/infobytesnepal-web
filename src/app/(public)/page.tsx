@@ -476,7 +476,7 @@ export default async function HomePage() {
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <Link
                 href="/products"
-                className="focus-ring site-button-light inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 font-semibold shadow-[0_16px_42px_rgba(4,18,63,0.12)]"
+                className="focus-ring site-button-light inline-flex items-center justify-center gap-2 rounded-[10px] px-6 py-3 font-semibold"
               >
                 Explore Products
                 <ArrowRight size={16} />
@@ -538,14 +538,14 @@ export default async function HomePage() {
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                 <Link
                   href="/best-it-company-in-nepal"
-                  className="focus-ring site-button inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 font-semibold"
+                  className="focus-ring site-button inline-flex items-center justify-center gap-2 rounded-[10px] px-6 py-3 font-semibold"
                 >
                   How to choose an IT company
                   <ArrowRight size={16} />
                 </Link>
                 <Link
                   href="/contact"
-                  className="focus-ring site-button-light inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 font-semibold"
+                  className="focus-ring site-button-light inline-flex items-center justify-center gap-2 rounded-[10px] px-6 py-3 font-semibold"
                 >
                   Talk to us free
                 </Link>
@@ -674,7 +674,7 @@ export default async function HomePage() {
               <details
                 key={faq.id}
                 id={faq.id}
-                className="group rounded-[22px] border border-primary-blue/12 bg-white p-6 shadow-[0_14px_40px_rgba(4,18,63,0.05)] transition hover:border-primary-green/35"
+                className="group rounded-2xl border border-primary-blue/12 bg-white p-6 transition hover:border-primary-blue/30"
               >
                 <summary className="focus-ring flex cursor-pointer list-none items-start justify-between gap-4 rounded text-left">
                   <h3 className="home-faq-question text-lg font-semibold text-deep-navy md:text-xl">{faq.question}</h3>
@@ -721,7 +721,7 @@ export default async function HomePage() {
             </div>
             <Link
               href="/blog"
-              className="focus-ring site-button mt-10 inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 font-semibold"
+              className="focus-ring site-button mt-10 inline-flex items-center justify-center gap-2 rounded-[10px] px-6 py-3 font-semibold"
             >
               View more posts
               <ArrowRight size={16} />
@@ -741,7 +741,7 @@ export default async function HomePage() {
             {[...techStack, ...techStack].map((src, index) => (
               <div
                 key={`tech-${index}`}
-                className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl border border-primary-blue/10 bg-white shadow-[0_10px_28px_rgba(4,18,63,0.05)] transition hover:-translate-y-0.5 hover:shadow-[0_16px_36px_rgba(4,18,63,0.1)] md:h-[4.5rem] md:w-[4.5rem]"
+                className="flex h-16 w-16 shrink-0 items-center justify-center rounded-xl border border-primary-blue/10 bg-white transition md:h-[4.5rem] md:w-[4.5rem]"
               >
                 <CmsImage src={src} alt="Technology used by Infobytes Nepal to build software and websites" width={64} height={64} className="h-9 w-9 object-contain md:h-10 md:w-10" />
               </div>
@@ -774,7 +774,7 @@ export default async function HomePage() {
             {partners.map((partner) => (
               <Reveal key={partner.name}>
                 <article className="card-premium flex h-full flex-col p-7 md:p-8">
-                  <span className="inline-flex w-fit items-center gap-1.5 rounded-full bg-soft-blue px-3 py-1 text-xs font-semibold text-primary-blue">
+                  <span className="inline-flex w-fit items-center gap-1.5 rounded-lg bg-soft-blue px-3 py-1 text-xs font-semibold text-primary-blue">
                     <Users size={13} /> {partner.role}
                   </span>
 
@@ -798,7 +798,7 @@ export default async function HomePage() {
                       href={partner.website}
                       target="_blank"
                       rel="noopener"
-                      className="focus-ring site-button mt-7 inline-flex w-fit items-center gap-2 rounded-full px-6 py-3 font-semibold"
+                      className="focus-ring site-button mt-7 inline-flex w-fit items-center gap-2 rounded-[10px] px-6 py-3 font-semibold"
                       aria-label={`Visit the ${partner.name} website`}
                     >
                       Visit {partner.name}
@@ -823,7 +823,7 @@ export default async function HomePage() {
                             <Phone size={18} />
                           </span>
                           <span>
-                            <span className="block text-xs font-semibold uppercase tracking-wider text-dark-text/50">Call us</span>
+                            <span className="block text-xs font-semibold text-dark-text/50">Call us</span>
                             <span className="block font-semibold text-deep-navy transition group-hover:text-primary-blue">{partner.phone.label}</span>
                           </span>
                         </a>
@@ -834,7 +834,7 @@ export default async function HomePage() {
                             <Mail size={18} />
                           </span>
                           <span>
-                            <span className="block text-xs font-semibold uppercase tracking-wider text-dark-text/50">Email</span>
+                            <span className="block text-xs font-semibold text-dark-text/50">Email</span>
                             <span className="block font-semibold text-deep-navy transition group-hover:text-primary-blue">{partner.email.label}</span>
                           </span>
                         </a>
@@ -844,7 +844,7 @@ export default async function HomePage() {
                           <MapPin size={18} />
                         </span>
                         <span>
-                          <span className="block text-xs font-semibold uppercase tracking-wider text-dark-text/50">Location</span>
+                          <span className="block text-xs font-semibold text-dark-text/50">Location</span>
                           <span className="block font-semibold text-deep-navy">{partner.location}</span>
                         </span>
                       </div>
@@ -872,7 +872,7 @@ export default async function HomePage() {
               <Link
                 key={link.href}
                 href={link.href}
-                className="focus-ring group flex items-center justify-between gap-3 rounded-2xl border border-primary-blue/10 bg-white/80 px-5 py-4 text-sm font-semibold text-deep-navy shadow-[0_10px_28px_rgba(4,18,63,0.04)] transition hover:border-primary-green/40 hover:bg-white"
+                className="focus-ring group flex items-center justify-between gap-3 rounded-xl border border-primary-blue/10 bg-white px-5 py-4 text-sm font-semibold text-deep-navy transition hover:border-primary-blue/30 hover:bg-white"
               >
                 {link.label}
                 <ArrowRight size={16} className="shrink-0 text-primary-blue transition group-hover:translate-x-1" />
@@ -885,9 +885,9 @@ export default async function HomePage() {
 
       {/* ---------- Final CTA ---------- */}
       <section className="page-x bg-white pb-16 pt-4">
-        <div className="relative mx-auto max-w-6xl overflow-hidden rounded-[20px] bg-deep-navy px-7 py-14 text-center text-white md:px-12 md:py-16">
+        <div className="relative mx-auto max-w-6xl overflow-hidden rounded-2xl bg-deep-navy px-7 py-14 text-center text-white md:px-12 md:py-16">
           <div className="relative">
-            <span className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider">
+            <span className="inline-flex items-center gap-2 rounded-lg border border-white/30 bg-white/10 px-4 py-1.5 text-xs font-semibold">
               <ShieldCheck size={14} /> Free consultation, no obligation
             </span>
             <h2 className="mx-auto mt-5 max-w-2xl text-3xl font-semibold leading-tight md:text-5xl">
@@ -900,14 +900,14 @@ export default async function HomePage() {
             <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
               <Link
                 href="/contact"
-                className="focus-ring inline-flex items-center justify-center gap-2 rounded-full bg-white px-7 py-3 font-semibold text-primary-blue transition hover:-translate-y-0.5 hover:shadow-[0_18px_42px_rgba(0,0,0,0.18)]"
+                className="focus-ring inline-flex items-center justify-center gap-2 rounded-[10px] bg-white px-7 py-3 font-semibold text-primary-blue transition"
               >
                 Get your free quote
                 <ArrowRight size={16} />
               </Link>
               <a
                 href="tel:+9779843468715"
-                className="focus-ring inline-flex items-center justify-center gap-2 rounded-full border border-white/40 px-7 py-3 font-semibold text-white transition hover:bg-white/10"
+                className="focus-ring inline-flex items-center justify-center gap-2 rounded-[10px] border border-white/40 px-7 py-3 font-semibold text-white transition hover:bg-white/10"
               >
                 <Phone size={16} />
                 Call +977 9843468715

@@ -44,14 +44,14 @@ function CardLink({ card, className }: { card: (typeof stackingCards)[number]; c
 function StackCard({ card, index, product }: { card: (typeof stackingCards)[number]; index: number; product?: StackProduct }) {
   return (
     <article
-      className="sticky mx-auto min-h-[420px] w-full max-w-5xl overflow-hidden rounded-[24px] border border-primary-blue/12 bg-white p-7 shadow-[0_10px_30px_rgba(4,18,63,0.06)] md:min-h-[470px] md:p-10"
+      className="sticky mx-auto min-h-[420px] w-full max-w-5xl overflow-hidden rounded-2xl border border-primary-blue/12 bg-white p-7 md:min-h-[470px] md:p-10"
       // Each card stops 14px below the previous one, so the stack reads as a deck.
       style={{ top: `calc(6rem + ${index * 14}px)`, zIndex: index + 1 }}
     >
       <div className="brand-radial absolute inset-0" />
       <div className="relative z-10 flex h-full min-h-[340px] flex-col justify-between">
         <div className="flex items-center justify-between gap-4">
-          <span className="rounded-full border border-primary-green/30 bg-soft-green px-4 py-2 text-sm font-semibold text-deep-navy">
+          <span className="rounded-lg border border-primary-green/30 bg-soft-green px-4 py-2 text-sm font-semibold text-deep-navy">
             {card.product}
           </span>
           <span className="text-sm font-semibold text-primary-blue">0{index + 1}</span>
@@ -81,7 +81,7 @@ export default function StackingCards({ products }: { products: StackProduct[] }
   return (
     <section className="page-x relative z-0 bg-soft-blue py-20 md:pb-28 md:pt-28">
       <div className="mx-auto mb-12 max-w-5xl">
-        <p className="text-sm font-semibold uppercase text-primary-blue">Workflows</p>
+        <p className="text-sm font-semibold text-primary-blue">Workflows</p>
         <h2 className="mt-3 max-w-3xl text-3xl font-semibold text-deep-navy md:text-5xl">
           Focused products for the workflows teams need to keep clear.
         </h2>
@@ -97,9 +97,9 @@ export default function StackingCards({ products }: { products: StackProduct[] }
           const product = productForCard(products, card.product);
           return (
             <Reveal key={card.title}>
-              <article className="brand-radial rounded-[20px] border border-primary-blue/12 bg-white p-6 shadow-[0_18px_45px_rgba(4,18,63,0.08)]">
+              <article className="brand-radial rounded-2xl border border-primary-blue/12 bg-white p-6">
                 <div className="flex items-center justify-between">
-                  <span className="rounded-full bg-soft-green px-3 py-1 text-sm font-semibold text-deep-navy">{card.product}</span>
+                  <span className="rounded-lg bg-soft-green px-3 py-1 text-sm font-semibold text-deep-navy">{card.product}</span>
                   <span className="text-sm font-semibold text-primary-blue">0{index + 1}</span>
                 </div>
                 {product ? (

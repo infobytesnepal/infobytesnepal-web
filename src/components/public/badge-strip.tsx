@@ -41,7 +41,7 @@ export default function BadgeStrip({ className = "page-x bg-white pb-12 pt-4" }:
                 href={badge.href}
                 target="_blank"
                 rel="noopener"
-                className="focus-ring group flex items-center gap-4 rounded-2xl border border-primary-blue/10 bg-white px-4 py-3 shadow-[0_10px_28px_rgba(4,18,63,0.05)] transition hover:-translate-y-0.5 hover:border-primary-green/40 hover:shadow-[0_16px_36px_rgba(4,18,63,0.1)]"
+                className="focus-ring group flex items-center gap-4 rounded-xl border border-primary-blue/10 bg-white px-4 py-3 transition hover:border-primary-blue/30"
               >
                 <Image
                   src={badge.src}

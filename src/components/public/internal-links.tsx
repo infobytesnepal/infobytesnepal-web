@@ -20,7 +20,7 @@ export function SiteDirectory({
   return (
     <section className={className}>
       <div className="mx-auto max-w-7xl">
-        <p className="text-sm font-semibold uppercase text-primary-blue">Everything in one place</p>
+        <p className="text-sm font-semibold text-primary-blue">Everything in one place</p>
         <h2 className="mt-3 max-w-3xl text-3xl font-semibold text-deep-navy md:text-4xl">{heading}</h2>
         <p className="mt-4 max-w-3xl leading-8 text-dark-text/72">{intro}</p>
         <div className="mt-10 grid gap-10 md:grid-cols-2 xl:grid-cols-3">
@@ -61,7 +61,7 @@ function LinkCard({ href, anchor, blurb }: { href: string; anchor: string; blurb
   return (
     <Link
       href={href}
-      className="focus-ring group flex h-full flex-col rounded-2xl border border-primary-blue/10 bg-white/86 p-4 transition hover:border-primary-green/40 hover:shadow-[0_14px_36px_rgba(4,18,63,0.07)]"
+      className="focus-ring group flex h-full flex-col rounded-xl border border-primary-blue/10 bg-white p-4 transition hover:border-primary-blue/30"
     >
       <span className="inline-flex items-start gap-2 font-semibold capitalize text-primary-blue">
         {anchor}
@@ -108,7 +108,7 @@ export default function InternalLinkHub({
   return (
     <section className={className}>
       <div className="mx-auto max-w-7xl">
-        <p className="text-sm font-semibold uppercase text-primary-blue">Keep reading</p>
+        <p className="text-sm font-semibold text-primary-blue">Keep reading</p>
         <h2 className="mt-3 max-w-3xl text-3xl font-semibold text-deep-navy md:text-4xl">{heading}</h2>
         <div className="mt-10 grid gap-12">
           {blocks.map((block) => (

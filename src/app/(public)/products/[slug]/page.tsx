@@ -185,7 +185,7 @@ export default async function ProductDetailPage({ params }: Props) {
       <article className="page-x brand-radial bg-white pt-32">
         <div className="mx-auto max-w-5xl">
           <Breadcrumbs crumbs={crumbs} />
-          <section className="rounded-[32px] border border-primary-blue/12 bg-white p-7 shadow-[0_28px_90px_rgba(4,18,63,0.09)] md:p-12">
+          <section className="rounded-2xl border border-primary-blue/12 bg-white p-7  md:p-12">
             <ProductLogo src={product.logoUrl} name={product.name} size="detail" priority />
             {/* Brand and category in one heading: people search for the category. */}
             <h1 className="mt-7 text-4xl font-semibold leading-tight text-deep-navy md:text-6xl">
@@ -209,7 +209,7 @@ export default async function ProductDetailPage({ params }: Props) {
 
           {profile && profile.capabilities.length > 0 && (
             <section className="mt-6 pb-4">
-              <p className="text-sm font-semibold uppercase text-primary-blue">What it covers</p>
+              <p className="text-sm font-semibold text-primary-blue">What it covers</p>
               <h2 className="mt-3 text-3xl font-semibold text-deep-navy md:text-4xl">
                 {product.name} module by module
               </h2>
@@ -235,7 +235,7 @@ export default async function ProductDetailPage({ params }: Props) {
                 {profile.capabilities.map((capability) => (
                   <div
                     key={capability}
-                    className="flex items-start gap-3 rounded-2xl border border-primary-blue/10 bg-white px-4 py-3 text-sm font-semibold text-deep-navy shadow-[0_12px_28px_rgba(4,18,63,0.04)]"
+                    className="flex items-start gap-3 rounded-xl border border-primary-blue/10 bg-white px-4 py-3 text-sm font-semibold text-deep-navy"
                   >
                     <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-soft-green text-primary-green">
                       <Check size={15} strokeWidth={2.4} />
@@ -249,7 +249,7 @@ export default async function ProductDetailPage({ params }: Props) {
 
           {faqs.length > 0 && (
             <section className="mt-14 pb-16">
-              <p className="text-sm font-semibold uppercase text-primary-blue">FAQ</p>
+              <p className="text-sm font-semibold text-primary-blue">FAQ</p>
               <h2 className="mt-3 text-3xl font-semibold text-deep-navy md:text-4xl">
                 Common questions about {product.name}
               </h2>
@@ -257,7 +257,7 @@ export default async function ProductDetailPage({ params }: Props) {
                 {faqs.map((faq) => (
                   <article
                     key={faq.question}
-                    className="rounded-[24px] border border-primary-blue/10 bg-soft-blue/35 p-5 shadow-[0_18px_55px_rgba(4,18,63,0.05)]"
+                    className="rounded-2xl border border-primary-blue/10 bg-soft-blue/35 p-5"
                   >
                     <h3 className="text-lg font-semibold text-deep-navy">{faq.question}</h3>
                     <p className="mt-3 leading-7 text-dark-text/72">{faq.answer}</p>

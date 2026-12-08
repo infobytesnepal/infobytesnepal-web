@@ -184,9 +184,9 @@ export default function PostBody({ blocks }: { blocks: PostBlock[] }) {
 
           case "code":
             return (
-              <div key={key} className="overflow-hidden rounded-2xl border border-primary-blue/12 bg-deep-navy">
+              <div key={key} className="overflow-hidden rounded-xl border border-primary-blue/12 bg-deep-navy">
                 <div className="flex items-center justify-between border-b border-white/10 px-4 py-2">
-                  <span className="text-xs font-semibold uppercase tracking-wider text-white/55">{block.language}</span>
+                  <span className="text-xs font-semibold text-white/55">{block.language}</span>
                 </div>
                 <pre className="overflow-x-auto px-4 py-4 text-sm leading-6">
                   <code className="font-mono text-white/88">{block.code}</code>
@@ -214,7 +214,7 @@ export default function PostBody({ blocks }: { blocks: PostBlock[] }) {
                   <caption className="sr-only">{block.caption}</caption>
                   <thead>
                     {/* Same contrast fix as the pricing table on the home page. */}
-                    <tr className="border-b border-primary-blue/12 text-sm uppercase tracking-wider text-dark-text/65">
+                    <tr className="border-b border-primary-blue/12 text-sm text-dark-text/65">
                       {block.head.map((cell) => (
                         <th key={cell} scope="col" className="py-3 pr-4 font-semibold">
                           {cell}

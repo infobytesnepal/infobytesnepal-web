@@ -27,9 +27,9 @@ export default function CtaBand({
 }) {
   return (
     <section className={className}>
-      <div className="relative mx-auto max-w-6xl overflow-hidden rounded-[20px] bg-deep-navy px-7 py-14 text-center text-white md:px-12 md:py-16">
+      <div className="relative mx-auto max-w-6xl overflow-hidden rounded-2xl bg-deep-navy px-7 py-14 text-center text-white md:px-12 md:py-16">
         <div className="relative">
-          <span className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider">
+          <span className="inline-flex items-center gap-2 rounded-lg border border-white/30 bg-white/10 px-4 py-1.5 text-xs font-semibold">
             <ShieldCheck size={14} /> {eyebrow}
           </span>
           <h2 className="mx-auto mt-5 max-w-2xl text-3xl font-semibold leading-tight md:text-5xl">{title}</h2>
@@ -37,14 +37,14 @@ export default function CtaBand({
           <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
             <Link
               href={primaryHref}
-              className="focus-ring inline-flex items-center justify-center gap-2 rounded-full bg-white px-7 py-3 font-semibold text-primary-blue transition hover:-translate-y-0.5 hover:shadow-[0_18px_42px_rgba(0,0,0,0.18)]"
+              className="focus-ring inline-flex items-center justify-center gap-2 rounded-[10px] bg-white px-7 py-3 font-semibold text-primary-blue transition"
             >
               {primaryLabel}
               <ArrowRight size={16} />
             </Link>
             <a
               href="tel:+9779843468715"
-              className="focus-ring inline-flex items-center justify-center gap-2 rounded-full border border-white/40 px-7 py-3 font-semibold text-white transition hover:bg-white/10"
+              className="focus-ring inline-flex items-center justify-center gap-2 rounded-[10px] border border-white/40 px-7 py-3 font-semibold text-white transition hover:bg-white/10"
             >
               <Phone size={16} />
               Call +977 9843468715

@@ -89,7 +89,7 @@ export default function FaqPage() {
                 <a
                   key={group.id}
                   href={`#${group.id}`}
-                  className="focus-ring rounded-full border border-primary-blue/15 bg-white px-4 py-2 text-sm font-semibold text-primary-blue shadow-[0_10px_26px_rgba(4,18,63,0.05)] transition hover:border-primary-green/40 hover:text-deep-navy"
+                  className="focus-ring rounded-lg border border-primary-blue/15 bg-white px-4 py-2 text-sm font-semibold text-primary-blue transition hover:border-primary-blue/30 hover:text-deep-navy"
                 >
                   {group.title}
                 </a>
@@ -102,14 +102,14 @@ export default function FaqPage() {
           <div className="mx-auto max-w-4xl">
             {faqGroups.map((group) => (
               <section key={group.id} id={group.id} className="mt-14 scroll-mt-28 first:mt-0">
-                <h2 className="text-sm font-semibold uppercase tracking-wider text-primary-blue">{group.title}</h2>
+                <h2 className="text-sm font-semibold text-primary-blue">{group.title}</h2>
                 <p className="mt-3 max-w-2xl leading-7 text-dark-text/70">{group.intro}</p>
                 <div className="mt-6 grid gap-3">
                   {group.faqs.map((faq) => (
                     <details
                       key={faq.id}
                       id={faq.id}
-                      className="group scroll-mt-28 rounded-2xl border border-primary-blue/10 bg-white/86 p-5 shadow-[0_12px_36px_rgba(4,18,63,0.04)] transition open:border-primary-green/30 open:shadow-[0_18px_50px_rgba(4,18,63,0.07)]"
+                      className="group scroll-mt-28 rounded-xl border border-primary-blue/10 bg-white p-5 transition open:border-primary-green/30"
                     >
                       <summary className="focus-ring flex cursor-pointer list-none items-start justify-between gap-4">
                         <h3 className="faq-question text-lg font-semibold text-deep-navy">{faq.question}</h3>
@@ -130,7 +130,7 @@ export default function FaqPage() {
                             <Link
                               key={link.href}
                               href={link.href}
-                              className="focus-ring inline-flex items-center gap-1.5 rounded-full bg-soft-blue/60 px-3 py-1.5 text-sm font-semibold text-primary-blue transition hover:bg-soft-green/70 hover:text-deep-navy"
+                              className="focus-ring inline-flex items-center gap-1.5 rounded-lg bg-soft-blue/60 px-3 py-1.5 text-sm font-semibold text-primary-blue transition hover:bg-soft-green/70 hover:text-deep-navy"
                             >
                               {link.label}
                               <ArrowRight size={14} />
@@ -153,7 +153,7 @@ export default function FaqPage() {
         />
 
         <section className="page-x bg-white py-24">
-          <div className="mx-auto max-w-4xl rounded-[20px] border border-primary-blue/10 bg-soft-blue/60 p-8 text-center shadow-[0_22px_70px_rgba(4,18,63,0.07)] md:p-10">
+          <div className="mx-auto max-w-4xl rounded-2xl border border-primary-blue/10 bg-soft-blue/60 p-8 text-center md:p-10">
             <h2 className="text-2xl font-semibold text-deep-navy md:text-3xl">Still have a question?</h2>
             <p className="mx-auto mt-3 max-w-xl leading-7 text-dark-text/70">
               Tell us about your requirement or current workflow, and we&apos;ll come back with a clear scope, an
@@ -161,7 +161,7 @@ export default function FaqPage() {
             </p>
             <Link
               href="/contact"
-              className="focus-ring site-button-gradient mt-7 inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 font-semibold shadow-[0_18px_42px_rgba(3,66,197,0.18)]"
+              className="focus-ring site-button-gradient mt-7 inline-flex items-center justify-center gap-2 rounded-[10px] px-6 py-3 font-semibold"
             >
               Contact Infobytes Nepal
               <ArrowRight size={16} />

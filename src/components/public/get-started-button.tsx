@@ -22,8 +22,8 @@ export default function GetStartedButton({
       type="button"
       onClick={() => open(interest)}
       className={cn(
-        "focus-ring inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold",
-        variant === "light" ? "site-button-light" : "site-button shadow-[0_18px_42px_rgba(4,18,63,0.18)]",
+        "focus-ring inline-flex items-center justify-center gap-2 rounded-[10px] px-5 py-3 text-sm font-semibold",
+        variant === "light" ? "site-button-light" : "site-button",
         className,
       )}
     >

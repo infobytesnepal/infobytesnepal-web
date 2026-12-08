@@ -113,7 +113,7 @@ export default async function TeamMemberPage({ params }: Props) {
             </Link>
           </nav>
 
-          <section className="mt-6 grid items-end gap-8 rounded-[32px] border-2 border-transparent p-6 shadow-[0_28px_80px_rgba(4,18,63,0.10)] sm:p-8 md:grid-cols-[0.85fr_1.15fr] md:gap-10"
+          <section className="mt-6 grid items-end gap-8 rounded-2xl border-2 border-transparent p-6 sm:p-8 md:grid-cols-[0.85fr_1.15fr] md:gap-10"
             style={{
               background:
                 "linear-gradient(160deg,#e8f1ff,#ffffff 55%,#e8fff3) padding-box, linear-gradient(140deg,#00bb5c,#19c0ff 60%,#0342c5) border-box",
@@ -126,7 +126,7 @@ export default async function TeamMemberPage({ params }: Props) {
                 width={460}
                 height={560}
                 priority
-                className="h-[360px] w-auto object-contain object-bottom drop-shadow-[0_20px_28px_rgba(4,18,63,0.20)] md:h-[420px]"
+                className="h-[360px] w-auto object-contain object-bottom md:h-[420px]"
               />
             </div>
             <div className="pb-2">
@@ -158,7 +158,7 @@ export default async function TeamMemberPage({ params }: Props) {
             </div>
             <div className="mt-8 flex flex-wrap gap-3">
               <GetStartedButton />
-              <Link href="/contact" className="focus-ring site-button-light inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 font-semibold">
+              <Link href="/contact" className="focus-ring site-button-light inline-flex items-center justify-center gap-2 rounded-[10px] px-6 py-3 font-semibold">
                 Contact Infobytes Nepal
                 <ArrowRight size={16} />
               </Link>
@@ -167,13 +167,13 @@ export default async function TeamMemberPage({ params }: Props) {
 
           {others.length ? (
             <section className="mt-16">
-              <h2 className="text-sm font-semibold uppercase tracking-wider text-primary-blue">More from the team</h2>
+              <h2 className="text-sm font-semibold text-primary-blue">More from the team</h2>
               <div className="mt-5 flex flex-wrap gap-3">
                 {others.map((person) => (
                   <Link
                     key={person.slug}
                     href={`/team/${person.slug}`}
-                    className="focus-ring inline-flex items-center gap-3 rounded-2xl border border-primary-blue/12 bg-white px-4 py-3 shadow-[0_10px_28px_rgba(4,18,63,0.05)] transition hover:border-primary-green/40"
+                    className="focus-ring inline-flex items-center gap-3 rounded-xl border border-primary-blue/12 bg-white px-4 py-3 transition hover:border-primary-blue/30"
                   >
                     <CmsImage src={person.image} alt={person.name} width={80} height={80} className="h-10 w-10 rounded-full object-cover object-top" />
                     <span>

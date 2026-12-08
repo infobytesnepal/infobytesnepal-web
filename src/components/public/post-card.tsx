@@ -50,13 +50,13 @@ export default function PostCard({
           <SectionImage
             src={post.coverImage}
             alt={post.coverAlt}
-            className="aspect-[16/10] h-full rounded-none border-0 shadow-none lg:aspect-auto lg:min-h-[22rem]"
+            className="aspect-[16/10] h-full rounded-none border-0 lg:aspect-auto lg:min-h-[22rem]"
             sizes="(min-width: 1024px) 52vw, 100vw"
           />
         </Link>
         <div className="flex flex-col justify-center p-6 md:p-9">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="text-xs font-semibold uppercase tracking-wider text-primary-green">Latest</span>
+            <span className="text-xs font-semibold text-primary-green">Latest</span>
             {pill}
           </div>
           <Heading className="mt-4 text-2xl font-semibold leading-tight text-deep-navy md:text-4xl">
@@ -83,7 +83,7 @@ export default function PostCard({
         <SectionImage
           src={post.coverImage}
           alt={post.coverAlt}
-          className={`${isWide ? "aspect-[16/9]" : "aspect-[16/10]"} rounded-none border-0 shadow-none`}
+          className={`${isWide ? "aspect-[16/9]" : "aspect-[16/10]"} rounded-none border-0`}
           sizes={isWide ? "(min-width: 1024px) 50vw, 100vw" : "(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"}
         />
       </Link>

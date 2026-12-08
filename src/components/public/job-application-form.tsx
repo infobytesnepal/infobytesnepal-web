@@ -7,9 +7,9 @@ import { submitJobApplication, type FormState } from "@/lib/actions/public";
 const initialState: FormState = { ok: false, message: "" };
 
 const inputClass =
-  "focus-ring w-full rounded-2xl border border-primary-blue/15 px-4 py-3 text-dark-text placeholder:text-dark-text/35";
+  "focus-ring w-full rounded-xl border border-primary-blue/15 px-4 py-3 text-dark-text placeholder:text-dark-text/35";
 const inputErrorClass =
-  "focus-ring w-full rounded-2xl border border-red-500/60 bg-red-50/40 px-4 py-3 text-dark-text placeholder:text-dark-text/35";
+  "focus-ring w-full rounded-xl border border-red-500/60 bg-red-50/40 px-4 py-3 text-dark-text placeholder:text-dark-text/35";
 
 const MAX_CV_BYTES = 5 * 1024 * 1024;
 const ACCEPTED = ".pdf,.doc,.docx";
@@ -37,7 +37,7 @@ export default function JobApplicationForm({ jobSlug, jobTitle }: { jobSlug: str
   if (state.ok) {
     return (
       <div
-        className="rounded-[28px] border border-primary-green/35 bg-soft-green/40 p-7 text-center"
+        className="rounded-2xl border border-primary-green/35 bg-soft-green/40 p-7 text-center"
         role="status"
         aria-live="polite"
       >
@@ -55,7 +55,7 @@ export default function JobApplicationForm({ jobSlug, jobTitle }: { jobSlug: str
       ref={formRef}
       action={action}
       noValidate={false}
-      className="rounded-[28px] border border-primary-blue/12 bg-white p-5 shadow-[0_24px_70px_rgba(4,18,63,0.08)] md:p-7"
+      className="rounded-2xl border border-primary-blue/12 bg-white p-5 md:p-7"
     >
       <h3 className="text-xl font-semibold text-deep-navy">Apply for this role</h3>
       <p className="mt-2 text-sm leading-6 text-dark-text/64">
@@ -187,7 +187,7 @@ export default function JobApplicationForm({ jobSlug, jobTitle }: { jobSlug: str
             setFileError("");
             setFileName(file.name);
           }}
-          className={`${fieldError("cv") || fileError ? inputErrorClass : inputClass} file:mr-4 file:rounded-full file:border-0 file:bg-soft-blue file:px-4 file:py-2 file:text-sm file:font-semibold file:text-primary-blue`}
+          className={`${fieldError("cv") || fileError ? inputErrorClass : inputClass} file:mr-4 file:rounded-lg file:border-0 file:bg-soft-blue file:px-4 file:py-2 file:text-sm file:font-semibold file:text-primary-blue`}
         />
         {fieldError("cv") || fileError ? (
           <p id={`${baseId}-cv-error`} className="text-sm font-medium text-red-600">
@@ -242,7 +242,7 @@ export default function JobApplicationForm({ jobSlug, jobTitle }: { jobSlug: str
       </div>
 
       {state.message && !state.ok && (
-        <p role="alert" aria-live="assertive" className="mt-5 rounded-2xl border border-red-500/30 bg-red-50/60 px-4 py-3 text-sm font-medium text-red-700">
+        <p role="alert" aria-live="assertive" className="mt-5 rounded-xl border border-red-500/30 bg-red-50/60 px-4 py-3 text-sm font-medium text-red-700">
           {state.message}
         </p>
       )}
@@ -250,7 +250,7 @@ export default function JobApplicationForm({ jobSlug, jobTitle }: { jobSlug: str
       <button
         type="submit"
         disabled={pending}
-        className="focus-ring site-button-gradient mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full px-8 py-3 font-semibold shadow-[0_18px_42px_rgba(3,66,197,0.18)] disabled:cursor-wait disabled:opacity-70 sm:w-auto"
+        className="focus-ring site-button-gradient mt-6 inline-flex w-full items-center justify-center gap-2 rounded-lg px-8 py-3 font-semibold disabled:cursor-wait disabled:opacity-70 sm:w-auto"
       >
         <Paperclip size={16} aria-hidden="true" />
         {pending ? "Sending your application..." : "Submit application"}

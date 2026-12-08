@@ -43,16 +43,16 @@ function ServiceImage({ service }: { service: (typeof services)[number] }) {
   return (
     <div
       data-trail-anchor
-      className="relative z-10 mx-auto flex w-full max-w-xl items-center justify-center rounded-[22px] bg-soft-blue/35 p-3 md:p-5 lg:max-w-none lg:rounded-[28px] lg:border lg:border-primary-blue/10 lg:bg-white/78 lg:p-7 lg:shadow-[0_24px_70px_rgba(4,18,63,0.08)] lg:backdrop-blur"
+      className="relative z-10 mx-auto flex w-full max-w-xl items-center justify-center rounded-2xl bg-soft-blue/35 p-3 md:p-5 lg:max-w-none lg:rounded-2xl lg:border lg:border-primary-blue/10 lg:bg-white lg:p-7"
     >
-      <div className="absolute inset-4 rounded-[22px] bg-[radial-gradient(circle_at_30%_20%,rgba(3,66,197,0.12),transparent_42%),radial-gradient(circle_at_80%_78%,rgba(0,187,92,0.14),transparent_38%)]" />
+      <div className="absolute inset-4 rounded-2xl bg-[radial-gradient(circle_at_30%_20%,rgba(3,66,197,0.12),transparent_42%),radial-gradient(circle_at_80%_78%,rgba(0,187,92,0.14),transparent_38%)]" />
       <div className="relative aspect-[4/3] w-full">
         <Image
           src={service.image}
           alt={service.imageAlt}
           fill
           sizes="(min-width: 1024px) 42vw, 90vw"
-          className="object-contain drop-shadow-[0_22px_34px_rgba(4,18,63,0.12)]"
+          className="object-contain"
           priority={service.number === "01"}
         />
       </div>
@@ -70,7 +70,7 @@ function ServiceCopy({ service }: { service: (typeof services)[number] }) {
         {service.features.map((feature) => (
           <div
             key={feature}
-            className="flex items-center gap-3 rounded-2xl border border-primary-blue/10 bg-white/82 px-4 py-3 text-sm font-semibold text-deep-navy shadow-[0_12px_28px_rgba(4,18,63,0.04)] backdrop-blur"
+            className="flex items-center gap-3 rounded-xl border border-primary-blue/10 bg-white px-4 py-3 text-sm font-semibold text-deep-navy"
           >
             <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-soft-green text-primary-green">
               <Check size={15} strokeWidth={2.4} />
@@ -140,7 +140,7 @@ export default function ServicesPage() {
       <section className="page-x relative overflow-hidden bg-soft-blue/45 pb-16 pt-32 md:pb-20 md:pt-36">
         <div className="absolute inset-0 bg-[linear-gradient(135deg,rgba(255,255,255,0.86),rgba(232,255,243,0.42)),radial-gradient(circle_at_18%_18%,rgba(3,66,197,0.14),transparent_32%),radial-gradient(circle_at_82%_18%,rgba(0,187,92,0.16),transparent_30%)]" />
         <div className="relative z-10 mx-auto max-w-5xl text-center">
-          <p className="text-sm font-semibold uppercase text-primary-blue">What we do</p>
+          <p className="text-sm font-semibold text-primary-blue">What we do</p>
           <h1 className="mt-4 text-4xl font-semibold leading-tight text-deep-navy md:text-6xl">
             IT Services in Nepal, all under one team.
           </h1>
@@ -151,10 +151,10 @@ export default function ServicesPage() {
             <span data-trail-anchor className="relative inline-block h-2 w-2 align-baseline" />
           </p>
           <div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
-            <Link href="/contact" className="focus-ring site-button inline-flex items-center justify-center gap-2 rounded-full px-7 py-3 font-semibold">
+            <Link href="/contact" className="focus-ring site-button inline-flex items-center justify-center gap-2 rounded-[10px] px-7 py-3 font-semibold">
               Get a free quote
             </Link>
-            <Link href="/website-cost-in-nepal" className="focus-ring site-button-light inline-flex items-center justify-center gap-2 rounded-full px-7 py-3 font-semibold">
+            <Link href="/website-cost-in-nepal" className="focus-ring site-button-light inline-flex items-center justify-center gap-2 rounded-[10px] px-7 py-3 font-semibold">
               What affects the cost
             </Link>
           </div>
@@ -165,7 +165,7 @@ export default function ServicesPage() {
           answer engines quote it when asked how a Nepali IT company works. */}
       <section className="page-x relative z-10 border-y border-primary-blue/10 bg-white py-12 md:py-14">
         <div className="mx-auto max-w-7xl">
-          <h2 className="text-center text-sm font-semibold uppercase tracking-wider text-primary-blue">
+          <h2 className="text-center text-sm font-semibold text-primary-blue">
             What comes with every project
           </h2>
           <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
@@ -187,7 +187,7 @@ export default function ServicesPage() {
                 text: "We stay reachable once you go live, when the real questions turn up during a busy morning.",
               },
             ].map((item) => (
-              <div key={item.title} className="rounded-2xl border border-primary-blue/10 bg-soft-blue/30 p-5">
+              <div key={item.title} className="rounded-xl border border-primary-blue/10 bg-soft-blue/30 p-5">
                 <div className="flex items-start gap-3">
                   <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-soft-green text-primary-green">
                     <Check size={14} strokeWidth={2.5} />
@@ -212,7 +212,7 @@ export default function ServicesPage() {
             return (
               <article
                 key={service.number}
-                className="grid gap-7 rounded-[28px] border border-primary-blue/10 bg-white/72 p-5 shadow-[0_22px_70px_rgba(4,18,63,0.06)] backdrop-blur md:p-7 lg:grid-cols-2 lg:items-center lg:gap-12 lg:rounded-none lg:border-0 lg:bg-transparent lg:p-0 lg:shadow-none lg:backdrop-blur-0"
+                className="grid gap-7 rounded-2xl border border-primary-blue/10 bg-white p-5 md:p-7 lg:grid-cols-2 lg:items-center lg:gap-12 lg:rounded-none lg:border-0 lg:bg-transparent lg:p-0"
               >
                 <div className={imageFirst ? "lg:order-1" : "lg:order-2"}>
                   <ServiceImage service={service} />

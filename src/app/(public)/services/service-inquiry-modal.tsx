@@ -8,11 +8,11 @@ import { serviceInquiryOptions } from "@/lib/services";
 
 const initialState: FormState = { ok: false, message: "" };
 const fieldShellClass =
-  "focus-within:ring-2 focus-within:ring-primary-blue/25 flex h-12 w-full items-center gap-3 rounded-full border border-white/70 bg-white/88 px-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.8),0_10px_24px_rgba(4,18,63,0.06)]";
+  "focus-within:ring-2 focus-within:ring-primary-blue/25 flex h-12 w-full items-center gap-3 rounded-[10px] border border-primary-blue/15 bg-white px-4";
 const fieldInputClass =
   "min-w-0 flex-1 border-0 bg-transparent p-0 text-sm font-medium text-dark-text outline-none placeholder:text-dark-text/45";
 const textareaShellClass =
-  "focus-within:ring-2 focus-within:ring-primary-blue/25 flex min-h-24 w-full items-start gap-3 rounded-2xl border border-white/70 bg-white/88 px-4 py-3 shadow-[inset_0_1px_0_rgba(255,255,255,0.8),0_10px_24px_rgba(4,18,63,0.06)]";
+  "focus-within:ring-2 focus-within:ring-primary-blue/25 flex min-h-24 w-full items-start gap-3 rounded-xl border border-primary-blue/15 bg-white px-4 py-3";
 const textareaInputClass =
   "min-h-16 flex-1 resize-y border-0 bg-transparent p-0 text-sm font-medium text-dark-text outline-none placeholder:text-dark-text/45";
 const iconClass = "shrink-0 text-primary-blue";
@@ -46,8 +46,8 @@ export default function ServiceInquiryModal() {
   return (
     <>
       <section className="page-x relative bg-white pb-20">
-        <div className="mx-auto max-w-4xl rounded-[20px] border border-primary-blue/10 bg-soft-blue/60 p-7 text-center shadow-[0_22px_70px_rgba(4,18,63,0.07)] md:p-9">
-          <p className="text-sm font-semibold uppercase text-primary-blue">Ready to build?</p>
+        <div className="mx-auto max-w-4xl rounded-2xl border border-primary-blue/10 bg-soft-blue/60 p-7 text-center md:p-9">
+          <p className="text-sm font-semibold text-primary-blue">Ready to build?</p>
           <h2 className="mt-3 text-3xl font-semibold text-deep-navy md:text-4xl">Let us shape the right service plan.</h2>
           <p className="mx-auto mt-4 max-w-2xl leading-7 text-dark-text/70">
             Share the service you need and the Infobytes Nepal team will follow up with a focused next step.
@@ -56,7 +56,7 @@ export default function ServiceInquiryModal() {
             type="button"
             onClick={() => setIsOpen(true)}
             data-trail-anchor="top-center"
-            className="focus-ring site-button-gradient mt-7 inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 font-semibold shadow-[0_18px_42px_rgba(3,66,197,0.18)]"
+            className="focus-ring site-button-gradient mt-7 inline-flex items-center justify-center gap-2 rounded-[10px] px-6 py-3 font-semibold"
           >
             Inquire About Services
             <Send size={17} />
@@ -67,7 +67,7 @@ export default function ServiceInquiryModal() {
       <AnimatePresence>
         {isOpen && (
           <motion.div
-            className="fixed inset-0 z-[90] flex items-center justify-center bg-deep-navy/28 p-4 backdrop-blur-xl"
+            className="fixed inset-0 z-[90] flex items-center justify-center bg-deep-navy/28 p-4"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -81,7 +81,7 @@ export default function ServiceInquiryModal() {
               aria-modal="true"
               aria-labelledby={titleId}
               tabIndex={-1}
-              className="max-h-[86dvh] w-full max-w-[34rem] overflow-y-auto rounded-[24px] border border-white/55 bg-white/64 p-4 shadow-[0_28px_90px_rgba(4,18,63,0.26)] backdrop-blur-2xl md:p-5"
+              className="max-h-[86dvh] w-full max-w-[34rem] overflow-y-auto rounded-2xl border border-white/55 bg-white p-4 shadow-[0_8px_24px_rgba(0,0,0,0.12)] md:p-5"
               style={{ width: "min(34rem, calc(100vw - 2rem))" }}
               initial={{ y: 22, opacity: 0, scale: 0.98 }}
               animate={{ y: 0, opacity: 1, scale: 1 }}
@@ -90,7 +90,7 @@ export default function ServiceInquiryModal() {
             >
               <div className="mb-3 flex items-start justify-between gap-4">
                 <div>
-                  <p className="text-xs font-semibold uppercase text-primary-blue">Service inquiry</p>
+                  <p className="text-xs font-semibold text-primary-blue">Service inquiry</p>
                   <h2 id={titleId} className="mt-1 text-xl font-semibold text-deep-navy">
                     Tell us what you need
                   </h2>
@@ -98,7 +98,7 @@ export default function ServiceInquiryModal() {
                 <button
                   type="button"
                   onClick={() => setIsOpen(false)}
-                  className="focus-ring rounded-full border border-white/70 bg-white/90 p-2 text-deep-navy shadow-[0_12px_28px_rgba(4,18,63,0.12)] transition hover:border-primary-blue/35"
+                  className="focus-ring rounded-lg border border-primary-blue/15 bg-white p-2 text-deep-navy transition hover:border-primary-blue/35"
                   aria-label="Close service inquiry form"
                 >
                   <X size={17} />
@@ -174,7 +174,7 @@ export default function ServiceInquiryModal() {
                 <button
                   type="submit"
                   disabled={pending}
-                  className="focus-ring site-button-gradient inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold shadow-[0_18px_42px_rgba(3,66,197,0.18)] disabled:cursor-wait disabled:opacity-70"
+                  className="focus-ring site-button-gradient inline-flex items-center justify-center gap-2 rounded-lg px-5 py-2.5 text-sm font-semibold disabled:cursor-wait disabled:opacity-70"
                 >
                   <Send size={16} />
                   {pending ? "Sending..." : "Send"}

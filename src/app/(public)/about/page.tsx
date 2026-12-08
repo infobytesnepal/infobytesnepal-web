@@ -158,11 +158,11 @@ export default async function AboutPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(founderSchema) }} />
       <section className="mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-2">
         <div>
-          <p className="text-sm font-semibold uppercase text-primary-blue">About</p>
+          <p className="text-sm font-semibold text-primary-blue">About</p>
           <h1 className="mt-4 text-4xl font-semibold text-deep-navy md:text-6xl">{section1.title}</h1>
           <p className="mt-6 text-lg leading-8 text-dark-text/76">{section1.text}</p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <Link href={section1.buttonUrl} className="focus-ring site-button rounded-full px-6 py-3 font-semibold">
+            <Link href={section1.buttonUrl} className="focus-ring site-button rounded-[10px] px-6 py-3 font-semibold">
               {section1.buttonLabel}
             </Link>
             <GetStartedButton />
@@ -173,7 +173,7 @@ export default async function AboutPage() {
           alt="The Infobytes Nepal team building custom software and websites at the office in Bhaktapur Nepal"
           width={900}
           height={620}
-          className="rounded-[32px] border border-primary-blue/12 object-cover shadow-[0_24px_70px_rgba(4,18,63,0.1)]"
+          className="rounded-2xl border border-primary-blue/12 object-cover"
         />
       </section>
 
@@ -183,7 +183,7 @@ export default async function AboutPage() {
         it does, so the answers are written to stand on their own.
       */}
       <section className="mx-auto mt-20 max-w-7xl">
-        <div className="rounded-[32px] border border-primary-blue/12 bg-soft-blue/35 p-7 md:p-10">
+        <div className="rounded-2xl border border-primary-blue/12 bg-soft-blue/35 p-7 md:p-10">
           <h2 className="text-2xl font-semibold text-deep-navy md:text-4xl">What is Infobytes Nepal?</h2>
           <p className="mt-5 max-w-4xl text-lg leading-8 text-dark-text/78">
             Infobytes Nepal Pvt. Ltd. is a registered IT company in Nepal. We build custom software, websites, and business
@@ -198,7 +198,7 @@ export default async function AboutPage() {
               { term: "Email", value: "inquiry@infobytesnepal.com", icon: Mail, href: "mailto:inquiry@infobytesnepal.com" },
             ].map((fact) => (
               <div key={fact.term}>
-                <dt className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-dark-text/55">
+                <dt className="flex items-center gap-2 text-xs font-semibold text-dark-text/55">
                   <fact.icon size={14} className="text-primary-blue" />
                   {fact.term}
                 </dt>
@@ -223,7 +223,7 @@ export default async function AboutPage() {
               "Mobile and progressive web apps",
               "Graphic design and IT training",
             ].map((item) => (
-              <p key={item} className="rounded-2xl border border-primary-blue/10 bg-white/85 px-4 py-3 text-sm font-semibold text-deep-navy">
+              <p key={item} className="rounded-xl border border-primary-blue/10 bg-white px-4 py-3 text-sm font-semibold text-deep-navy">
                 {item}
               </p>
             ))}
@@ -232,9 +232,9 @@ export default async function AboutPage() {
       </section>
 
       <section className="mx-auto mt-20 grid max-w-7xl items-center gap-10 lg:grid-cols-2">
-        <div className="order-2 grid grid-cols-3 gap-3 rounded-[32px] border border-primary-blue/12 bg-soft-blue/45 p-4 shadow-[0_24px_70px_rgba(4,18,63,0.08)] sm:grid-cols-5 md:gap-4 md:p-6 lg:order-1">
+        <div className="order-2 grid grid-cols-3 gap-3 rounded-2xl border border-primary-blue/12 bg-soft-blue/45 p-4 sm:grid-cols-5 md:gap-4 md:p-6 lg:order-1">
           {techLogos.map((logo, index) => (
-            <div key={`${logo}-${index}`} className="flex aspect-square items-center justify-center rounded-2xl border border-primary-blue/10 bg-white/88 p-4 shadow-[0_10px_28px_rgba(4,18,63,0.05)]">
+            <div key={`${logo}-${index}`} className="flex aspect-square items-center justify-center rounded-xl border border-primary-blue/10 bg-white p-4">
               <CmsImage
                 src={logo}
                 alt="Technology used by Infobytes Nepal to build software and websites in Nepal"
@@ -252,7 +252,7 @@ export default async function AboutPage() {
             {section2.buttonUrl === "#get-started" ? (
               <GetStartedButton label={section2.buttonLabel} />
             ) : (
-              <Link href={section2.buttonUrl} className="focus-ring site-button rounded-full px-6 py-3 font-semibold">
+              <Link href={section2.buttonUrl} className="focus-ring site-button rounded-[10px] px-6 py-3 font-semibold">
                 {section2.buttonLabel}
               </Link>
             )}
@@ -261,7 +261,7 @@ export default async function AboutPage() {
       </section>
 
       <section className="mx-auto mt-24 grid max-w-7xl gap-8 md:mt-28 md:gap-16">
-        <article id="rajesh-pandey" className="relative overflow-hidden rounded-[24px] border-2 border-primary-green bg-gradient-to-r from-[#dfeaff] via-white to-soft-green px-6 py-6 text-primary-blue md:ml-4 md:min-h-[300px] md:overflow-visible md:px-12 md:py-9 lg:ml-10 lg:pl-[45%]">
+        <article id="rajesh-pandey" className="relative overflow-hidden rounded-2xl border-2 border-primary-green bg-gradient-to-r from-[#dfeaff] via-white to-soft-green px-6 py-6 text-primary-blue md:ml-4 md:min-h-[300px] md:overflow-visible md:px-12 md:py-9 lg:ml-10 lg:pl-[45%]">
           <CmsImage
             src="/assets/about/rajesh-pandey.webp"
             alt="Rajesh Pandey"
@@ -282,7 +282,7 @@ export default async function AboutPage() {
 
 
 {/*  
-        <article id="shiwam-paudel" className="relative overflow-hidden rounded-[24px] border-2 border-primary-green bg-gradient-to-r from-[#dfeaff] via-white to-soft-green px-6 py-6 text-primary-blue md:mr-4 md:min-h-[300px] md:overflow-visible md:px-12 md:py-9 lg:mr-10 lg:pr-[45%]">
+        <article id="shiwam-paudel" className="relative overflow-hidden rounded-2xl border-2 border-primary-green bg-gradient-to-r from-[#dfeaff] via-white to-soft-green px-6 py-6 text-primary-blue md:mr-4 md:min-h-[300px] md:overflow-visible md:px-12 md:py-9 lg:mr-10 lg:pr-[45%]">
           <CmsImage
             src="/assets/about/shiwam-paudel.webp"
             alt="Shiwam Paudel"
@@ -321,7 +321,7 @@ export default async function AboutPage() {
             next, so problems surface early and the finished system matches how people really work.
           </p>
           <div className="mt-8">
-            <Link href="/services" className="focus-ring site-button rounded-full px-6 py-3 font-semibold">
+            <Link href="/services" className="focus-ring site-button rounded-[10px] px-6 py-3 font-semibold">
               See what we build
             </Link>
           </div>
@@ -336,7 +336,7 @@ export default async function AboutPage() {
             ["Vision", goals.vision],
             ["Mission", goals.mission],
           ].map(([title, text]) => (
-            <article key={title} className="rounded-[24px] border border-primary-blue/12 bg-white p-6 shadow-[0_18px_55px_rgba(4,18,63,0.07)]">
+            <article key={title} className="rounded-2xl border border-primary-blue/12 bg-white p-6">
               <h3 className="text-xl font-semibold text-primary-blue">{title}</h3>
               <p className="mt-4 leading-7 text-dark-text/72">{text}</p>
             </article>

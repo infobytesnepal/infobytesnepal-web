@@ -19,7 +19,6 @@ export type Customer = {
 
 export const customers: Customer[] = [
   { name: "Buddhi Ganesh Polyclinic Pvt. Ltd.", logo: "/assets/customers/buddhi-ganesh-polyclinic.webp", width: 160, height: 160, sector: "health" },
-  { name: "Web Trading Concern Pvt. Ltd.", logo: "/assets/customers/web-trading-concern.webp", width: 415, height: 160, sector: "business" },
   { name: "Koshi Aarogya Healthcare Pvt. Ltd.", logo: "/assets/customers/koshi-aarogya-healthcare.webp", width: 440, height: 138, sector: "health" },
   { name: "National Health Pathology Center Pvt. Ltd.", logo: "/assets/customers/national-health-pathology-center.webp", width: 160, height: 160, sector: "health" },
   { name: "Namo Om Aarogya Healthcare Pvt. Ltd.", logo: "/assets/customers/namo-om-aarogya-healthcare.webp", width: 338, height: 160, sector: "health" },

@@ -37,7 +37,7 @@ function ComparisonTable({ comparison }: { comparison: Comparison }) {
       <h2 className="text-2xl font-semibold text-deep-navy md:text-4xl">{comparison.title}</h2>
       <p className="mt-3 max-w-3xl leading-7 text-dark-text/72">{comparison.intro}</p>
       <div
-        className="focus-ring mt-6 overflow-x-auto rounded-2xl border border-primary-blue/12"
+        className="focus-ring mt-6 overflow-x-auto rounded-xl border border-primary-blue/12"
         role="region"
         aria-label={comparison.title}
         tabIndex={0}

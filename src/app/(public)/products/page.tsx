@@ -32,7 +32,7 @@ export default async function ProductsPage() {
     <section className="page-x brand-radial bg-white pb-20 pt-32">
       <div className="mx-auto max-w-7xl">
         <Reveal className="max-w-3xl">
-          <p className="text-sm font-semibold uppercase text-primary-blue">Our Products</p>
+          <p className="text-sm font-semibold text-primary-blue">Our Products</p>
           <h1 className="mt-4 text-4xl font-semibold text-deep-navy md:text-6xl">Business software made in Nepal.</h1>
           <p className="mt-6 text-lg leading-8 text-dark-text/74">
             Six systems we built, run, and support ourselves. ClinicNP runs clinics and their pharmacies, Nidanyo runs
@@ -56,7 +56,7 @@ export default async function ProductsPage() {
             <Reveal key={product.slug}>
               <Link
                 href={`/products/${product.slug}`}
-                className="@container group block h-full overflow-hidden rounded-[28px] border border-primary-blue/12 bg-white p-6 shadow-[0_24px_70px_rgba(4,18,63,0.08)] transition hover:-translate-y-1 hover:border-primary-green/40 hover:shadow-[0_28px_84px_rgba(4,18,63,0.13)] sm:p-7"
+                className="@container group block h-full overflow-hidden rounded-2xl border border-primary-blue/12 bg-white p-6 transition hover:border-primary-blue/30 sm:p-7"
               >
                 {/*
                   The logo frame (12rem) and the pill (about 7rem) need roughly
@@ -68,7 +68,7 @@ export default async function ProductsPage() {
                 */}
                 <div className="flex items-start justify-between gap-6">
                   <ProductLogo src={product.logoUrl} name={product.name} />
-                  <span className="site-button-light hidden shrink-0 rounded-full px-4 py-2 text-sm font-semibold @[22rem]:inline-block">
+                  <span className="site-button-light hidden shrink-0 rounded-lg px-4 py-2 text-sm font-semibold @[22rem]:inline-block">
                     Learn More
                   </span>
                 </div>

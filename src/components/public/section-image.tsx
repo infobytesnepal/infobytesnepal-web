@@ -51,7 +51,7 @@ export default function SectionImage({
 
   return (
     <div
-      className={`relative overflow-hidden rounded-[28px] border border-primary-blue/10 bg-[linear-gradient(135deg,#e8f0ff_0%,#f4f9ff_45%,#e9fff4_100%)] shadow-[0_24px_70px_rgba(4,18,63,0.08)] ${className}`}
+      className={`relative overflow-hidden rounded-2xl border border-primary-blue/10 bg-[linear-gradient(135deg,#e8f0ff_0%,#f4f9ff_45%,#e9fff4_100%)] ${className}`}
     >
       {optimizable ? (
         <Image
