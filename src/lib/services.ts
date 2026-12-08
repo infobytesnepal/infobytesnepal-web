@@ -32,7 +32,7 @@ export const serviceCatalog = [
     title: "Web Design and Development",
     subtitle: "Websites that load fast, look right on every phone, and bring in real inquiries.",
     description:
-      "We design and build websites that are quick, easy to update, and built on clean code. Company websites, landing pages, online stores, or a full web platform. Whatever you need, the structure is set up for Google from the first day rather than patched on later. Most business websites take 2 to 4 weeks and start around NPR 50,000.",
+      "We design and build websites that are quick, easy to update, and built on clean code. Company websites, landing pages, online stores, or a full web platform. Whatever you need, the structure is set up for Google from the first day rather than patched on later. Most business websites take 2 to 4 weeks.",
     image: "/assets/services/1web-design-and-development-ibn.webp",
     imageAlt: "Web design and development service by Infobytes Nepal shown on a laptop and mobile phone",
     imagePosition: "left",

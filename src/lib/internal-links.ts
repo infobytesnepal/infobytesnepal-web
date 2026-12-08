@@ -1,7 +1,7 @@
 /**
  * Site-wide internal linking map.
  *
- * The site is organised as five topical clusters. Each cluster has one pillar
+ * The site is organised as six topical clusters. Each cluster has one pillar
  * page that owns the broad head term, and a set of member pages that own the
  * long-tail terms underneath it. Every page in a cluster links up to its
  * pillar, sideways to its siblings, and across to a small number of pages in
@@ -15,7 +15,7 @@
  * the same exact-match anchor on 40 pages reads as manipulation, not structure.
  */
 
-export type ClusterId = "company" | "software" | "web" | "marketing" | "products";
+export type ClusterId = "company" | "software" | "clinic" | "web" | "marketing" | "products";
 
 export type LinkNode = {
   /** Route, always root-relative and without a trailing slash. */
@@ -152,6 +152,7 @@ export const clusters: Cluster[] = [
       "/software-development-company-in-nepal",
       "/web-development-company-in-nepal",
       "/digital-marketing-company-in-nepal",
+      "/clinic-management-software-in-nepal",
       "/products",
     ],
   },
@@ -356,150 +357,6 @@ export const clusters: Cluster[] = [
         "What moves the quotation, and the charges that appear after go live.",
         "software",
       ),
-      /*
-        The ClinicNP cluster, in `software` alongside the Nidanyo pages for the
-        same reason: a clinic owner searches "clinic management software in
-        Nepal" long before they search "ClinicNP". Each of the six links down to
-        /products/clinicnp.
-
-        These six and the Nidanyo four sit next to each other and must not be
-        allowed to blur, because they are two of our own products competing for
-        adjacent queries. The boundary is the bench: ClinicNP runs the counter
-        around a laboratory (billed, collected, sent, back, owed) and Nidanyo
-        runs the laboratory itself (results, reference ranges, verification,
-        analysers). The anchors are written to keep that line visible, and both
-        clusters bridge to each other rather than pretending the other is not
-        there.
-      */
-      node(
-        "/clinic-management-software-in-nepal",
-        "Clinic Management Software",
-        [
-          "clinic management software in Nepal",
-          "clinic software in Nepal",
-          "polyclinic management software in Nepal",
-          "patient and visit management for clinics in Nepal",
-        ],
-        "ClinicNP: patients, visits, doctors, samples, medicines, and one bill.",
-        "software",
-      ),
-      node(
-        "/pharmacy-software-in-nepal",
-        "Pharmacy Software",
-        [
-          "pharmacy software in Nepal",
-          "pharmacy management system in Nepal",
-          "medical shop billing software in Nepal",
-        ],
-        "Stock by batch and expiry, a shelf map, and what the month actually cost.",
-        "software",
-      ),
-      node(
-        "/clinic-and-pharmacy-software-in-nepal",
-        "Clinic & Pharmacy Software",
-        [
-          "clinic and pharmacy software in Nepal",
-          "one counter for a clinic and its pharmacy",
-          "clinic pharmacy billing on one invoice",
-        ],
-        "Both halves on one counter, one invoice, and one set of books.",
-        "software",
-      ),
-      node(
-        "/best-clinic-management-software-in-nepal",
-        "Choosing Clinic Software",
-        [
-          "best clinic management software in Nepal",
-          "how to choose clinic software in Nepal",
-          "clinic, hospital, and retail systems compared",
-        ],
-        "Which category you are shopping in, and where ClinicNP is the wrong fit.",
-        "software",
-      ),
-      node(
-        "/clinic-software-price-in-nepal",
-        "Clinic Software Price",
-        [
-          "clinic software price in Nepal",
-          "medical software price in Nepal",
-          "what clinic software costs in Nepal",
-        ],
-        "The four price bands, one-time against recurring, and what appears later.",
-        "software",
-      ),
-      node(
-        "/pharmacy-software-price-in-nepal",
-        "Pharmacy Software Price",
-        [
-          "pharmacy software price in Nepal",
-          "how much pharmacy software costs in Nepal",
-          "why the cheapest billing package costs more",
-        ],
-        "What moves a pharmacy quotation, and what the free version costs on the shelf.",
-        "software",
-      ),
-      /*
-        ClinicNP by specialty. The hub owns "clinic software in Nepal", which the
-        general pages above never targeted, and each specialty page owns its own
-        term. Anchors name the specialty first because that is what a clinic
-        owner searches for, and the product second.
-      */
-      node(
-        "/clinic-software-in-nepal",
-        "Clinic Software by Specialty",
-        ["clinic software in Nepal", "clinic software for every specialty", "specialty clinic software in Nepal"],
-        "Dental, derma, aesthetic, physio, pediatric, and neuromodulation clinics.",
-        "software",
-      ),
-      node(
-        "/dental-clinic-software-in-nepal",
-        "Dental Clinic Software",
-        ["dental clinic software in Nepal", "software for dental clinics in Nepal", "dental practice software in Nepal"],
-        "Procedures, dental-lab jobs, specialist shares, and X-rays on the visit.",
-        "software",
-      ),
-      node(
-        "/best-dental-clinic-software-in-nepal",
-        "Choosing Dental Software",
-        ["best dental clinic software in Nepal", "how to choose dental software in Nepal"],
-        "Chart-first or counter-first, and the four demo requests that decide it.",
-        "software",
-      ),
-      node(
-        "/derma-clinic-software-in-nepal",
-        "Derma Clinic Software",
-        ["derma clinic software in Nepal", "dermatology clinic software in Nepal", "skin clinic software in Nepal"],
-        "Procedures, biopsies, and a dispensary on the same bill.",
-        "software",
-      ),
-      node(
-        "/aesthetic-clinic-software-in-nepal",
-        "Aesthetic Clinic Software",
-        ["aesthetic clinic software in Nepal", "cosmetic clinic software in Nepal"],
-        "Treatments, injectables traced by batch, and retail skincare.",
-        "software",
-      ),
-      node(
-        "/physiotherapy-clinic-software-in-nepal",
-        "Physiotherapy Clinic Software",
-        ["physiotherapy clinic software in Nepal", "physio clinic software in Nepal"],
-        "Sessions, therapist pay, and the patients who stop coming.",
-        "software",
-      ),
-      node(
-        "/pediatric-clinic-software-in-nepal",
-        "Pediatric Clinic Software",
-        ["pediatric clinic software in Nepal", "child health clinic software in Nepal"],
-        "Infant ages, guardians, and vaccines by batch and expiry.",
-        "software",
-      ),
-      node(
-        "/neuromodulation-clinic-software-in-nepal",
-        "Neuromodulation Clinic Software",
-        ["neuromodulation clinic software in Nepal", "rTMS clinic software in Nepal"],
-        "Session courses for rTMS, tDCS, and related therapies.",
-        "software",
-      ),
       node(
         "/ai-development-company-in-nepal",
         "AI Development",
@@ -524,9 +381,165 @@ export const clusters: Cluster[] = [
     ],
     bridges: [
       "/products",
+      "/clinic-management-software-in-nepal",
       "/web-development-company-in-nepal",
       "/best-it-company-in-nepal",
       "/business-automation-software-nepal",
+    ],
+  },
+  /*
+    ClinicNP's own cluster, split out of `software` in December 2026.
+
+    A clinic owner searches "clinic management software in Nepal" long before
+    they search "ClinicNP", so these pages used to sit with the other software
+    categories. The cost was that their pillar was the software development
+    page: every clinic page linked up to custom development, and only 27 of 127
+    pages linked to the one meant to rank for the category. Here they all link
+    up to it, and the bridges below point back in from the other clusters.
+
+    These pages and the Nidanyo ones must not blur, because they are two of our
+    own products on adjacent queries. The boundary is the bench: ClinicNP runs
+    the counter around a laboratory and Nidanyo runs the laboratory itself.
+  */
+  {
+    id: "clinic",
+    title: "Clinic, dental, and pharmacy software",
+    intro: "ClinicNP for clinics, polyclinics, dental practices, and pharmacies in Nepal, by the kind of clinic you run.",
+    pillar: node(
+      "/clinic-management-software-in-nepal",
+      "Clinic Management Software in Nepal",
+      [
+        "clinic management software in Nepal",
+        "clinic management system in Nepal",
+        "polyclinic management software in Nepal",
+      ],
+      "ClinicNP: patients, visits, doctors, samples, medicines, and one bill.",
+      "clinic",
+    ),
+    members: [
+      node(
+        "/pharmacy-software-in-nepal",
+        "Pharmacy Software",
+        [
+          "pharmacy software in Nepal",
+          "pharmacy management system in Nepal",
+          "medical shop billing software in Nepal",
+        ],
+        "Stock by batch and expiry, a shelf map, and what the month actually cost.",
+        "clinic",
+      ),
+      node(
+        "/clinic-and-pharmacy-software-in-nepal",
+        "Clinic & Pharmacy Software",
+        [
+          "clinic and pharmacy software in Nepal",
+          "one counter for a clinic and its pharmacy",
+          "clinic pharmacy billing on one invoice",
+        ],
+        "Both halves on one counter, one invoice, and one set of books.",
+        "clinic",
+      ),
+      node(
+        "/best-clinic-management-software-in-nepal",
+        "Choosing Clinic Software",
+        [
+          "best clinic management software in Nepal",
+          "how to choose clinic software in Nepal",
+          "clinic, hospital, and retail systems compared",
+        ],
+        "Which category you are shopping in, and where ClinicNP is the wrong fit.",
+        "clinic",
+      ),
+      node(
+        "/clinic-software-price-in-nepal",
+        "Clinic Software Price",
+        [
+          "clinic software price in Nepal",
+          "medical software price in Nepal",
+          "what clinic software costs in Nepal",
+        ],
+        "The four kinds of purchase, one-time against recurring cost, and what appears later.",
+        "clinic",
+      ),
+      node(
+        "/pharmacy-software-price-in-nepal",
+        "Pharmacy Software Price",
+        [
+          "pharmacy software price in Nepal",
+          "how much pharmacy software costs in Nepal",
+          "why the cheapest billing package costs more",
+        ],
+        "What moves a pharmacy quotation, and what the free version costs on the shelf.",
+        "clinic",
+      ),
+      /*
+        ClinicNP by specialty. The hub owns "clinic software in Nepal", which the
+        general pages above never targeted, and each specialty page owns its own
+        term. Anchors name the specialty first because that is what a clinic
+        owner searches for, and the product second.
+      */
+      node(
+        "/clinic-software-in-nepal",
+        "Clinic Software by Specialty",
+        ["clinic software in Nepal", "clinic software for every specialty", "specialty clinic software in Nepal"],
+        "Dental, derma, aesthetic, physio, pediatric, and neuromodulation clinics.",
+        "clinic",
+      ),
+      node(
+        "/dental-clinic-software-in-nepal",
+        "Dental Clinic Software",
+        ["dental clinic software in Nepal", "software for dental clinics in Nepal", "dental practice software in Nepal"],
+        "Tooth chart, treatment notes, dental-lab jobs, and dentist commission.",
+        "clinic",
+      ),
+      node(
+        "/best-dental-clinic-software-in-nepal",
+        "Choosing Dental Software",
+        ["best dental clinic software in Nepal", "how to choose dental software in Nepal"],
+        "What to check in a dental system, and the demo requests that decide it.",
+        "clinic",
+      ),
+      node(
+        "/derma-clinic-software-in-nepal",
+        "Derma Clinic Software",
+        ["derma clinic software in Nepal", "dermatology clinic software in Nepal", "skin clinic software in Nepal"],
+        "Procedures, biopsies, and a dispensary on the same bill.",
+        "clinic",
+      ),
+      node(
+        "/aesthetic-clinic-software-in-nepal",
+        "Aesthetic Clinic Software",
+        ["aesthetic clinic software in Nepal", "cosmetic clinic software in Nepal"],
+        "Treatments, injectables traced by batch, and retail skincare.",
+        "clinic",
+      ),
+      node(
+        "/physiotherapy-clinic-software-in-nepal",
+        "Physiotherapy Clinic Software",
+        ["physiotherapy clinic software in Nepal", "physio clinic software in Nepal"],
+        "Sessions, therapist pay, and the patients who stop coming.",
+        "clinic",
+      ),
+      node(
+        "/pediatric-clinic-software-in-nepal",
+        "Pediatric Clinic Software",
+        ["pediatric clinic software in Nepal", "child health clinic software in Nepal"],
+        "Infant ages, guardians, and vaccines by batch and expiry.",
+        "clinic",
+      ),
+      node(
+        "/neuromodulation-clinic-software-in-nepal",
+        "Neuromodulation Clinic Software",
+        ["neuromodulation clinic software in Nepal", "rTMS clinic software in Nepal"],
+        "Session courses for rTMS, tDCS, and related therapies.",
+        "clinic",
+      ),
+    ],
+    bridges: [
+      "/products/clinicnp",
+      "/lab-software-in-nepal",
+      "/hospital-management-software-in-nepal",
+      "/software-development-company-in-nepal",
     ],
   },
   {
@@ -639,7 +652,7 @@ export const clusters: Cluster[] = [
         "/website-cost-in-nepal",
         "Website Cost in Nepal",
         ["website cost in Nepal", "what a website costs in Nepal", "website pricing in Nepal"],
-        "Real price ranges and the five things that move them.",
+        "The things that decide what a website costs, and how to compare quotes.",
         "web",
       ),
       node(

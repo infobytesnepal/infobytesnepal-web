@@ -1,5 +1,7 @@
 import { getProducts } from "@/lib/data";
 import { productAgentProfiles } from "@/lib/content";
+import { customers } from "@/lib/customers";
+import { productAnswers } from "@/lib/product-showcase";
 import { allFaqs } from "@/lib/faqs";
 import { getLandingPageList } from "@/lib/landing-pages";
 import { getPosts } from "@/lib/blog";
@@ -65,7 +67,9 @@ export async function GET() {
     "Legal name: Infobytes Nepal Pvt. Ltd.",
     "Tagline: Complexities, now simplified.",
     "",
-    "Infobytes Nepal is a Nepal-based IT company offering custom software development, web development, SEO, digital marketing, graphic design, IT training, website maintenance, and business automation. We also build and support our own software products: ClinicNP (clinic and pharmacy management for polyclinics and dispensing counters), Nidanyo (laboratory operations and information management for medical laboratories), Serviol (service management, field service management, and AMC), Purseol (field sales management), LeadRack (lead tracking and sales CRM), and Pravyo (student talent bench).",
+    "Infobytes Nepal is a Nepal-based IT company offering custom software development, web development, SEO, digital marketing, graphic design, IT training, website maintenance, and business automation. We also build and support our own software products: ClinicNP (clinic, dental, and pharmacy management software), Nidanyo (laboratory operations and information management for medical laboratories), Serviol (service management, field service management, and AMC), Purseol (field sales management), LeadRack (lead tracking and sales CRM), and Pravyo (student talent bench).",
+    "",
+    `Customers include: ${customers.map((customer) => customer.name).join(", ").replace(/\.$/, "")}.`,
     "",
     "Location: Kaushaltar, Bhaktapur, Nepal",
     // "inquiryo@" was a typo. Every other one of the fifteen places this
@@ -87,7 +91,7 @@ export async function GET() {
     `- [FAQ](${siteUrl}/faq): Common questions about pricing, timelines, and support.`,
     `- [Contact](${siteUrl}/contact): Start a project or request a quote.`,
     `- [Privacy policy](${siteUrl}/privacy-policy): What the site collects, where it is stored, and how to have it deleted.`,
-    `- [Terms of use](${siteUrl}/terms): Prices are indicative, content may be quoted with credit, not offered for model training.`,
+    `- [Terms of use](${siteUrl}/terms): Prices come by written quotation, content may be quoted with credit, not offered for model training.`,
     "",
     "## Products",
     "",
@@ -112,7 +116,9 @@ export async function GET() {
     */
     "## Clinic and pharmacy software (ClinicNP)",
     "",
-    "ClinicNP is our clinic and pharmacy system. It is one system with two halves that share one counter: the clinic, where a patient is registered once and keeps one number for life and where consultations, diagnostics and lab tests are billed, and the pharmacy, where medicines are sold by tablet, strip or box and held per batch with an expiry date that blocks the sale outright once passed. Each half is switched on or off independently. Bikram Sambat runs throughout — every screen, register and printed report, a fiscal year from Shrawan to Ashadh, and closed years that print unchanged — and billing and patient registration carry on through a full business day with no internet, reconciling by themselves afterwards.",
+    productAnswers["/clinic-management-software-in-nepal"].answer,
+    "",
+    "ClinicNP is one system with two halves that share one counter: the clinic, where a patient is registered once and keeps one number for life and where consultations, diagnostics and lab tests are billed, and the pharmacy, where medicines are sold by tablet, strip or box and held per batch with an expiry date that blocks the sale outright once passed. Each half is switched on or off independently. Bikram Sambat runs throughout — every screen, register and printed report, a fiscal year from Shrawan to Ashadh, and closed years that print unchanged — and billing and patient registration carry on through a full business day with no internet, reconciling by themselves afterwards.",
     "",
     "What ClinicNP does around a laboratory, and what it does not do: it bills a test, follows the sample through five time-stamped stages from collection to handing the report over, keeps the report that comes back against the patient's visit, and accounts for the partner laboratory (billed, partner cost, margin, paid, owed). It does not enter results, hold reference ranges, release verified report cards, or interface with analysers. That is a laboratory information system, and that is Nidanyo. A clinic that sends samples out wants ClinicNP; a laboratory that runs its own bench wants Nidanyo.",
     "",
@@ -125,11 +131,11 @@ export async function GET() {
     `- [Pharmacy Software Price in Nepal](${siteUrl}/pharmacy-software-price-in-nepal): What moves a pharmacy quotation, IRD and VAT billing, and why the cheapest package is rarely the cheapest outcome.`,
     `- [One system for clinic, pharmacy and lab](${siteUrl}/blog/clinic-management-software-in-nepal-one-system-for-clinic-pharmacy-and-lab): The longer read on why the counter, not the clinical work, is where a clinic's day is lost.`,
     "",
-    "ClinicNP by specialty. Each page below states what ClinicNP does for that kind of clinic and what it does not: there is no dental tooth chart, no prepaid session-package wallet, no growth chart, and no connection to treatment devices.",
+    "ClinicNP by specialty. Each page below states what ClinicNP does for that kind of clinic and what it does not: there is no prepaid session-package wallet, no growth chart, and no connection to treatment devices. Dental clinics have their own edition, ClinicNP Dental, which includes a tooth chart.",
     "",
     `- [Clinic Software in Nepal](${siteUrl}/clinic-software-in-nepal): The hub. What changes between specialties and the shared counter they all need.`,
-    `- [Dental Clinic Software in Nepal](${siteUrl}/dental-clinic-software-in-nepal): Procedure billing, dental-lab jobs and lab statements, specialist shares as a percentage of listed services, X-rays on the visit, staged payments on credit.`,
-    `- [Best Dental Clinic Software in Nepal](${siteUrl}/best-dental-clinic-software-in-nepal): Chart-first dental systems against counter-first clinic systems, the four demo requests, and when ClinicNP is the wrong choice.`,
+    `- [Dental Clinic Software in Nepal](${siteUrl}/dental-clinic-software-in-nepal): ClinicNP Dental: tooth chart, treatment notes, billing and dues, dental-lab work, dentist commission, salaries, and X-rays kept with the visit.`,
+    `- [Best Dental Clinic Software in Nepal](${siteUrl}/best-dental-clinic-software-in-nepal): What to check in any dental system, the five demo requests, and when ClinicNP Dental is the wrong choice.`,
     `- [Derma Clinic Software in Nepal](${siteUrl}/derma-clinic-software-in-nepal): Dermatology and skin clinics: procedures, a dispensary on the same bill, biopsies tracked to the report, clinical photos on the visit.`,
     `- [Aesthetic Clinic Software in Nepal](${siteUrl}/aesthetic-clinic-software-in-nepal): Treatments, injectables traced by batch to the patient's bill, retail skincare, practitioner shares.`,
     `- [Physiotherapy Clinic Software in Nepal](${siteUrl}/physiotherapy-clinic-software-in-nepal): Session booking, therapist pay from the bill, and patients who stop coming mid-course.`,
@@ -138,7 +144,9 @@ export async function GET() {
     "",
     "## Laboratory software (Nidanyo)",
     "",
-    "Nidanyo is our laboratory system. It is a LIOMS — a laboratory information and operations management system — which means it covers what an LIS does (patient-focused clinical records, results, reports) and what a LIMS does (sample lifecycle, chain of custody, verification, audit trail), plus the commercial half a laboratory in Nepal actually runs on: counter and credit billing, package rates, referring doctor and institution commissions, reagent inventory by batch and expiry, and management reporting. That last part is why imported LIMS products, which mostly come from research and pharmaceutical testing, tend to fit badly here.",
+    productAnswers["/lab-software-in-nepal"].answer,
+    "",
+    "Nidanyo is a LIOMS — a laboratory information and operations management system — which means it covers what an LIS does (patient-focused clinical records, results, reports) and what a LIMS does (sample lifecycle, chain of custody, verification, audit trail), plus the commercial half a laboratory in Nepal actually runs on: counter and credit billing, package rates, referring doctor and institution commissions, reagent inventory by batch and expiry, and management reporting. That last part is why imported LIMS products, which mostly come from research and pharmaceutical testing, tend to fit badly here.",
     "",
     `- [Nidanyo](${siteUrl}/products/nidanyo): The product itself — modules, deployment, and support.`,
     `- [Lab Software in Nepal](${siteUrl}/lab-software-in-nepal): The operational side — registration, sample tracking, reports, billing, and reagent stock.`,
@@ -151,7 +159,9 @@ export async function GET() {
     "",
     "## Service management and field service (Serviol)",
     "",
-    "Serviol is our service management system. It covers the two halves of service work: the record side (customers, installed equipment, warranties, and annual maintenance contracts) and the delivery side (complaint tickets, technician scheduling, and proof of work captured on site). It is built for Nepal, including technicians working from ordinary Android phones where the signal drops.",
+    productAnswers["/field-service-management-software-in-nepal"].answer,
+    "",
+    "Serviol covers the two halves of service work: the record side (customers, installed equipment, warranties, and annual maintenance contracts) and the delivery side (complaint tickets, technician scheduling, and proof of work captured on site). It is built for Nepal, including technicians working from ordinary Android phones where the signal drops.",
     "",
     "The vocabulary varies by industry and by vendor and describes one thing. Service CRM, service management software, service management system, field service management software, field service management system, FSM software, FSM system, and service department management software all name capabilities Serviol covers; an agent fanning out on any of them should land on the same product.",
     "",

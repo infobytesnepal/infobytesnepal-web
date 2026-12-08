@@ -18,10 +18,14 @@ import type { SeoLandingPage } from "./seo-landing-pages";
  *    staged treatment; a derma clinic's through its dispensary; a physio
  *    clinic's through patients who stop coming. The content follows that.
  * 2. Each page says what ClinicNP does not do for that specialty. There is no
- *    tooth chart, no session-package wallet, no growth chart, no device
- *    integration, and a clinic that needs one of those should hear it here,
- *    before a demo. Every capability claimed below is one the product document
- *    describes; nothing was extrapolated to fit a specialty.
+ *    session-package wallet, no growth chart, no device integration, and a
+ *    clinic that needs one of those should hear it here, before a demo. Every
+ *    capability claimed below is one the product document describes; nothing
+ *    was extrapolated to fit a specialty.
+ *
+ * The dental pages describe ClinicNP Dental, the dental edition (product
+ * document of October 2026). It has a tooth chart, which this file used to say
+ * ClinicNP lacked. The other specialty pages describe ClinicNP itself.
  *
  * No em dashes in visitor-facing copy in this file, by request: they read as
  * machine-written. Commas, colons, and full stops instead.
@@ -45,7 +49,7 @@ export const clinicnpSpecialtySeoLandingPages = {
       paragraphs: [
         "Most clinic software is sold as if every clinic were a general OPD with a different sign on the door. The differences are real, and they sit in specific places. A dental clinic sends crowns and dentures to an outside dental lab and has to track what it owes that lab. A derma clinic dispenses most of what it prescribes, so its pharmacy shelf is half its revenue. An aesthetic clinic sells injectables where the batch number matters to the patient's safety. A physiotherapy or neuromodulation centre lives on courses of sessions, so its biggest loss is the patient who stops coming at session six. A pediatric clinic records ages in months and keeps vaccines that expire.",
         "What does not change is the counter. Every one of those clinics needs one patient record per person for life, visits attached to it, appointments that turn into visits, services with their own rates, doctor shares worked out on the bill, one invoice carrying services and medicines together, and a day close that matches the cash drawer. That shared core is what ClinicNP is, and the specialty pages below set out how each kind of clinic uses it.",
-        "They also say what it does not do. ClinicNP has no dental tooth chart, no prepaid session-package wallet, no growth chart, and no connection to treatment devices. A clinic whose daily work depends on one of those needs a specialist system for that part, and we would rather you read that here than discover it in a demo.",
+        "They also say what it does not do. ClinicNP has no prepaid session-package wallet, no growth chart, and no connection to treatment devices. A clinic whose daily work depends on one of those needs a specialist system for that part, and we would rather you read that here than discover it in a demo. Dental clinics have their own edition, ClinicNP Dental, which adds a tooth chart.",
         "Under every specialty sit the same local realities: dates in Bikram Sambat on every screen and printed report, a fiscal year from Shrawan to Ashadh that closes properly, billing and registration that carry on through a full day with no internet, and support on the phone in Nepali from the team that wrote the software.",
       ],
     },
@@ -111,14 +115,14 @@ export const clinicnpSpecialtySeoLandingPages = {
       "Built and supported in Nepal, on the phone, in Nepali.",
     ],
     related: [
+      { href: "/clinic-management-software-in-nepal", label: "clinic management software in Nepal", text: "The general clinic and polyclinic day in depth." },
       { href: "/products/clinicnp", label: "ClinicNP", text: "The product itself: every module, the four roles, and how it is deployed." },
-      { href: "/dental-clinic-software-in-nepal", label: "dental clinic software in Nepal", text: "Staged treatment, dental-lab work, and visiting specialists." },
+      { href: "/dental-clinic-software-in-nepal", label: "dental clinic software in Nepal", text: "Tooth chart, dental-lab work, dues, and dentist commission." },
       { href: "/derma-clinic-software-in-nepal", label: "derma clinic software in Nepal", text: "Procedures, biopsies, and a dispensary that is half the revenue." },
       { href: "/aesthetic-clinic-software-in-nepal", label: "aesthetic clinic software in Nepal", text: "Treatments, injectables traced by batch, and retail skincare." },
       { href: "/physiotherapy-clinic-software-in-nepal", label: "physiotherapy clinic software in Nepal", text: "Courses of sessions and the patients who stop coming." },
       { href: "/pediatric-clinic-software-in-nepal", label: "pediatric clinic software in Nepal", text: "Ages in months, guardians, and vaccines by batch and expiry." },
       { href: "/neuromodulation-clinic-software-in-nepal", label: "neuromodulation clinic software in Nepal", text: "Session courses for rTMS, tDCS, and related therapies." },
-      { href: "/clinic-management-software-in-nepal", label: "clinic management software in Nepal", text: "The general clinic and polyclinic day in depth." },
     ],
     faqs: [
       {
@@ -134,7 +138,7 @@ export const clinicnpSpecialtySeoLandingPages = {
       {
         question: "Can one clinic software work for different specialties?",
         answer:
-          "Yes, for the shared core, which is most of the work: patients, visits, appointments, services and rates, doctor shares, outside-lab tracking, pharmacy stock, billing, and reports. The catalogue, doctors, and rules are set up for your specialty. Where a specialty needs a dedicated clinical tool, such as a dental tooth chart, ClinicNP does not provide it, and we say so.",
+          "Yes, for the shared core, which is most of the work: patients, visits, appointments, services and rates, doctor shares, outside-lab tracking, pharmacy stock, billing, and reports. The catalogue, doctors, and rules are set up for your specialty. Dental clinics have their own edition, ClinicNP Dental, with a tooth chart.",
       },
       {
         question: "Which specialties does ClinicNP suit?",
@@ -144,7 +148,7 @@ export const clinicnpSpecialtySeoLandingPages = {
       {
         question: "What does clinic software cost in Nepal?",
         answer:
-          "ClinicNP is quoted by the size of the clinic and the modules you switch on, and licensed by users and counters rather than per patient, so a busier clinic does not pay more. For comparison, commissioning custom software in Nepal typically starts around NPR 200,000 for a focused first version. Tell us your specialty, daily patient count, and counters, and you get a written quotation at no charge.",
+          "ClinicNP is quoted by the size of the clinic and the modules you switch on, and licensed by users and counters rather than per patient, so a busier clinic does not pay more. Tell us your specialty, daily patient count, and counters, and you get a written quotation at no charge.",
       },
       {
         question: "Does it work without internet?",
@@ -159,126 +163,133 @@ export const clinicnpSpecialtySeoLandingPages = {
     path: "/dental-clinic-software-in-nepal",
     metaTitle: "Dental Clinic Software in Nepal | ClinicNP by Infobytes Nepal",
     metaDescription:
-      "Dental clinic software built in Nepal. ClinicNP bills procedures from scaling to crowns, follows dental-lab work to the patient and accounts for what the lab is owed, pays visiting specialists their share per procedure, attaches X-rays to the visit, and tracks staged payments on credit.",
-    ogTitle: "Dental Clinic Software in Nepal | ClinicNP",
+      "ClinicNP Dental is dental clinic software made in Nepal: tooth chart, treatment notes, billing and dues, appointments, dental lab work, dentist commission, and salaries in one system. Bikram Sambat dates, and billing that works offline.",
+    ogTitle: "Dental Clinic Software in Nepal | ClinicNP Dental",
     ogDescription:
-      "Procedures, staged treatment, dental-lab jobs, visiting orthodontists and endodontists, X-rays on the visit, and one bill. Built in Nepal, in Bikram Sambat.",
+      "Tooth chart, treatment notes, billing and dues, dental lab work, dentist commission, and salaries in one system. Made in Nepal, in Bikram Sambat.",
     keyword: "Dental Clinic Software in Nepal",
     heroTitle: "Dental Clinic Software in Nepal",
     heroIntro:
-      "A dental clinic loses money in three quiet places: lab work that was billed but never reconciled with the dental lab, specialist shares worked out from memory at month end, and treatment spread over several sittings where nobody is sure what has been paid. ClinicNP by Infobytes Nepal runs the counter of a dental clinic around all three, in Bikram Sambat, with the patient's X-rays kept on the visit they belong to.",
+      "It follows the way a dental clinic already works: a patient card that reads like the paper one, a tooth chart the dentist opens when needed, and a bill that knows which dentist did the work and which lab is making the crown.",
     overview: {
-      title: "A dental clinic's day, seen from the counter",
+      title: "A dental clinic's day, from the chair to the books",
       paragraphs: [
-        "Dentistry is billed by procedure, and a dental catalogue is long: consultation, scaling, fillings by surface, root canal treatment by canal, extraction, crowns and bridges by material, dentures, orthodontic stages, whitening. In ClinicNP each of those is a service with its own short code, group, and rate, so the person at the counter finds it by typing a few letters, and the service revenue report later shows exactly how many root canals the clinic did this month and what they earned.",
-        "Treatment rarely finishes in one sitting. A root canal takes three or four visits, orthodontics takes months. Each sitting is a visit on the same patient record with its own number inside the fiscal year, its findings and advice written as free text the way dentists already write them, and the patient's X-rays or OPG attached to that visit as files. A patient who pays in stages is billed on credit and settles later from the bill register, so the balance on a long treatment is a figure on a screen rather than a note in a diary.",
-        "The dental lab is where money most often goes missing. A crown, bridge, or denture is billed to the patient and made by an outside lab that charges the clinic. ClinicNP marks such services as going to an outside laboratory with their partner cost, follows each job on the outside-lab worklist from sent to back to handed over, and keeps a statement per lab: what you billed patients, what the lab charges, your margin, what you have paid the lab, and what you still owe it. The worklist was built for laboratory samples, and a dental-lab job moves through it the same way.",
-        "Many clinics in Nepal run on visiting specialists: an orthodontist on Thursdays, an endodontist for root canals, an oral surgeon for extractions. Each doctor is paid on their own basis, and one of ClinicNP's four bases is a percentage of listed services, which is how most dental specialist arrangements work. The share is calculated on each billed line as it is raised, and totals into a payout sheet per doctor for the month.",
+        "The tooth chart is drawn the way the dentist faces the patient, for adult teeth, milk teeth, or both, with FDI numbering. Tap one tooth or several, choose from thirteen findings such as caries, filled, root canal, crown, bridge, implant, or missing, and mark the surfaces. Every mark is dated and signed, so a tooth that went from caries to root canal to crown shows that history. A wrong mark is undone and stays on record.",
+        "Treatment rarely finishes in one sitting, so the patient card is laid out like the paper card: the date, what was done, the charge, what was paid, and what is still due, with a running balance underneath. X-rays, photos, and reports are kept with the visit they belong to, and a known allergy shows in red every time the card opens.",
+        "The dental lab is where money most often goes missing. When a crown or denture is billed, the lab is chosen on the same line and the work appears on the lab list straight away. It then moves through five stages: to collect, to send, at the lab, back, and given out. Each lab has a monthly statement of the work sent, what you have paid, and what you still owe.",
+        "Each dentist's terms are set once: a percentage of all their work, a percentage of consultations, or a fixed amount per consultation. Their share is fixed on every bill line as it is billed, and each payout is matched to the oldest unpaid bills, so a dentist can see exactly which treatments they have been paid for. Staff salaries, with SSF or the 1% tax, bonuses, and advances, are worked out in the same system.",
       ],
     },
     problems: [
-      "Crowns, bridges, and dentures are billed to patients but the dental lab's invoices are reconciled by hand, if at all.",
+      "The tooth chart is on paper, so the next dentist has to find the card before they can see what was done.",
+      "Crowns, bridges, and dentures are billed to patients, but the dental lab's invoices are checked by hand, if at all.",
       "Nobody can say at a glance which lab jobs are still out and which patients are waiting for their fitting.",
-      "Visiting specialists are paid from a month-end tally of procedures that the clinic and the dentist count differently.",
-      "Staged treatment and orthodontic payments are tracked in a diary, so a patient's real balance is a guess.",
-      "X-rays and OPGs live on a separate computer or a phone, not on the visit they belong to.",
-      "Dental consumables and anaesthetic cartridges with expiry dates are checked by reading the box.",
+      "Visiting specialists are paid from a month-end tally that the clinic and the dentist count differently.",
+      "Payments over several sittings are tracked in a diary, so a patient's real balance is a guess.",
+      "X-rays live on a separate computer or a phone, away from the visit they belong to.",
       "The internet drops during a busy evening and the counter writes bills on paper.",
     ],
     solutions: [
-      "Every procedure is a service with a code, group, and rate, and the service revenue report counts and totals each one.",
-      "Lab services carry their partner cost, so each dental lab has a statement of billed, cost, margin, paid, and owed.",
-      "The outside-lab worklist shows every job that is out, back, or waiting to be handed over, with how long it has been waiting.",
-      "Specialists are paid a percentage of the services they perform, calculated per line and totalled into a payout sheet.",
-      "Staged payments go on credit and are settled later from the bill register, with the balance always visible.",
-      "X-rays and photos are attached to the visit as files, served only to logged-in staff.",
-      "Consumables are stocked by batch and expiry, used stock is recorded as used in the clinic, and expired stock cannot be issued.",
+      "A tooth chart on every patient card, with findings and surfaces marked on the tooth and a dated history for each one.",
+      "Treatment notes, charge, payment, and due on one line per visit, with a running balance.",
+      "A lab list that shows every crown and denture waiting, at the lab, or back, and how long it has been there.",
+      "A statement for each dental lab: work sent at the lab's price, payments made, and what is owed.",
+      "Dentist commission worked out on each bill line and paid out bill by bill.",
+      "Part payments kept as dues against the patient and collected later, oldest bill first.",
+      "An income and expenses report that takes off refunds, VAT, dentists, labs, supplies, and salaries.",
     ],
     features: [
-      "Procedure catalogue with codes, groups, and rates",
-      "Multi-sitting treatment as visits on one record",
-      "X-rays and OPGs attached to the visit",
-      "Dental-lab jobs tracked from sent to handed over",
-      "Per-lab statements: billed, cost, margin, paid, owed",
-      "Specialist shares as a percentage of listed services",
-      "Staged payments on credit with later settlement",
-      "Consumable stock by batch and expiry",
-      "Appointments with alerts to the dentist's phone",
-      "Service revenue by procedure and by group",
-      "Bikram Sambat dates and fiscal-year closing",
-      "Offline billing and registration",
+      "Tooth chart for adult and milk teeth, FDI numbering",
+      "Dated history for every tooth",
+      "Patient card with notes, charges, and dues",
+      "X-rays, photos, and reports kept with the visit",
+      "Billing with the dentist and the lab on each line",
+      "Cash, QR, and part payment",
+      "Dental lab work tracked in five stages",
+      "Statements for each dental lab",
+      "Appointments per dentist, also on their phone",
+      "Dentist commission and payouts",
+      "Salaries with SSF, tax, bonus, and advances",
+      "PAN or VAT bills on 80 mm or A5 paper",
+      "Bikram Sambat dates and fiscal years",
+      "Billing that works offline",
     ],
     process: [
       {
-        title: "Write the procedure list once",
-        text: "We load your procedures with codes, groups, and rates, mark the ones made by an outside lab with what the lab charges, and set which ones need a doctor on the line.",
+        title: "Load your treatments and rates",
+        text: "Your treatment list goes in with short codes and rates. We mark which treatments need a dentist on the line, and which go to a dental lab and at what cost.",
       },
       {
         title: "Set up each dentist's share",
-        text: "Resident dentists and visiting specialists are loaded with qualification, NMC number, and their own share basis, so payouts are calculated from the first bill.",
+        text: "Resident dentists and visiting specialists are added with their own terms, so commission is right from the first bill.",
       },
       {
-        title: "Add your dental labs",
-        text: "Each lab is recorded with its contact and settlement terms and gets a ledger of its own, so lab statements are right from day one.",
+        title: "Add your dental labs and staff",
+        text: "Each lab gets its own statement, and each staff member gets a salary record if you want salaries in the same system.",
       },
       {
-        title: "Bring in patients and consumables",
-        text: "Active patients are imported, and consumables go in by batch and expiry if you track them.",
+        title: "Train the front desk and the dentists",
+        text: "The front desk learns billing, dues, and lab work. The dentists learn the tooth chart, treatment notes, and their own list on the phone.",
       },
       {
-        title: "Go live and check the first lab statement",
-        text: "After the first few weeks we read a dental-lab statement and a payout sheet with you, because those two reports are where a dental clinic sees the difference.",
+        title: "Go live with us on the phone",
+        text: "After the first few weeks we read a lab statement and a dentist's statement with you, because those two reports are where a dental clinic sees the difference.",
       },
     ],
     reasons: [
-      "Built around where a dental clinic's money actually leaks: lab work, specialist shares, and staged payments.",
-      "Lab jobs are followed to the patient's chair, not just billed.",
-      "X-rays stay on the visit they belong to.",
+      "The tooth chart, the bill, the lab, and the commission are one system, so nothing is typed twice.",
+      "The patient card follows the paper card your dentists already know.",
+      "Lab work is followed until it is fitted for the patient.",
       "Bikram Sambat throughout, with billing that survives a day offline.",
-      "Clear about what it does not do: there is no tooth chart, and we tell you before you buy.",
+      "Built and supported in Nepal, on the phone, in Nepali.",
     ],
     related: [
-      { href: "/best-dental-clinic-software-in-nepal", label: "choosing dental clinic software in Nepal", text: "Dental-specific systems against clinic systems, and the questions to ask." },
-      { href: "/clinic-software-in-nepal", label: "clinic software in Nepal", text: "How ClinicNP works across every kind of clinic." },
-      { href: "/products/clinicnp", label: "ClinicNP", text: "The product itself, both modules, and how it is deployed." },
+      { href: "/clinic-management-software-in-nepal", label: "clinic management software in Nepal", text: "ClinicNP for general clinics and polyclinics." },
+      { href: "/best-dental-clinic-software-in-nepal", label: "choosing dental clinic software in Nepal", text: "What to check, and the requests to make in a demo." },
+      { href: "/products/clinicnp", label: "ClinicNP", text: "The product itself, and how it is deployed." },
       { href: "/clinic-software-price-in-nepal", label: "clinic software price in Nepal", text: "What moves the quotation, and what appears after go-live." },
-      { href: "/clinic-and-pharmacy-software-in-nepal", label: "clinic and pharmacy software", text: "If your clinic also runs a dispensing counter." },
+      { href: "/clinic-software-in-nepal", label: "clinic software by specialty", text: "How ClinicNP works across every kind of clinic." },
     ],
     faqs: [
       {
         question: "What is dental clinic software?",
         answer:
-          "Dental clinic software runs the non-clinical half of a dental practice: patient records, appointments, billing by procedure, staged payments, dental-lab jobs and their costs, specialist shares, consumable stock, and reports. ClinicNP by Infobytes Nepal covers all of that on one counter, in Bikram Sambat.",
+          "Dental clinic software keeps a dental practice's patient records, tooth charts, appointments, billing, dues, and dental lab work in one system. ClinicNP Dental by Infobytes Nepal also works out dentist commission and staff salaries, with dates in Bikram Sambat.",
       },
       {
         question: "Does ClinicNP have a dental tooth chart?",
         answer:
-          "No. ClinicNP has no odontogram, no per-tooth charting, and no treatment-plan builder. Findings are written as free text on each visit and X-rays are attached as files. If per-tooth charting is central to how your dentists work, you need a dental-specific system for that part, and ClinicNP is a better fit for the counter, lab, and billing side.",
+          "Yes. ClinicNP Dental has a tooth chart for adult and milk teeth with FDI numbering. The dentist taps a tooth, chooses one of thirteen findings, marks the surfaces, and adds a note. Every tooth keeps its own dated history.",
       },
       {
         question: "Can it track crowns and dentures sent to a dental lab?",
         answer:
-          "Yes. Services made by an outside lab carry the lab's cost, each job is followed on the outside-lab worklist from sent to back to handed over, and each lab has a statement showing what you billed, what it charges, your margin, what you have paid, and what you owe.",
+          "Yes. Billing a crown or denture puts it on the lab list, where it moves through five stages: to collect, to send, at the lab, back, and given out. Each lab also has a statement showing the work sent, what you have paid, and what you owe.",
       },
       {
         question: "How are visiting dentists and specialists paid?",
         answer:
-          "Each dentist has their own share basis: nothing, a percentage of the consultation, a fixed amount per consultation, or a percentage of listed services. The share is calculated on every billed line and totals into a monthly payout sheet, so the clinic and the specialist see the same figure.",
+          "Each dentist is set to a percentage of all their work, a percentage of consultations, or a fixed amount per consultation. The share is worked out on every bill line, and each payout is matched to the oldest unpaid bills, so the clinic and the dentist see the same figure.",
       },
       {
         question: "Can patients pay for treatment in instalments?",
         answer:
-          "Yes. Each sitting can be billed on credit and settled later from the bill register, so the outstanding balance on a long treatment such as orthodontics is always visible.",
+          "Yes. A bill can be part paid or left on dues and collected later, oldest bill first. The patient's card shows the charge, the payment, and the balance for every visit.",
       },
       {
         question: "Where are X-rays kept?",
         answer:
-          "On the visit they belong to, attached as files. Files are served only to logged-in staff through an authenticated route, never through a public link.",
+          "With the visit they belong to, as photos, scans, or PDFs. They open in the browser and only people signed in to your clinic can see them.",
+      },
+      {
+        question: "Does it work without internet?",
+        answer:
+          "Yes. Billing carries on without internet. Bills are kept on the device and sent when the connection comes back.",
       },
       {
         question: "How much does dental clinic software cost in Nepal?",
         answer:
-          "ClinicNP is quoted by clinic size and modules and licensed by users and counters, not per patient. Tell us your chair count, how many dentists take a share, and whether you dispense, and you get a written quotation at no charge.",
+          "ClinicNP is quoted by the size of the clinic and the modules you need. Tell us how many chairs and dentists you have and you get a written quotation at no charge.",
       },
     ],
   },
@@ -288,46 +299,46 @@ export const clinicnpSpecialtySeoLandingPages = {
     path: "/best-dental-clinic-software-in-nepal",
     metaTitle: "Best Dental Clinic Software in Nepal: How to Choose | ClinicNP",
     metaDescription:
-      "How to choose dental clinic software in Nepal: dental-specific charting systems against clinic systems, the demo requests that separate them, why dental-lab accounting and specialist shares matter more than features lists, and when ClinicNP is the wrong choice.",
+      "How to choose dental clinic software in Nepal: check the tooth chart, dental lab accounts, dentist commission, and dues, then make five requests in every demo. Includes when ClinicNP Dental is the wrong choice.",
     ogTitle: "How to choose the best dental clinic software in Nepal",
     ogDescription:
-      "There is no single best dental software. There is a best one for how your dentists chart, how your lab work flows, and how your specialists are paid.",
+      "Four things to check in any dental system, five requests to make in a demo, and the clinics our own product does not suit.",
     keyword: "Best Dental Clinic Software in Nepal",
     heroTitle: "Choosing the best dental clinic software in Nepal",
     heroIntro:
-      "There is no single best dental clinic software in Nepal, and a vendor who answers that question with their own name is selling, not advising. There is a best one for how your dentists record treatment, how much of your work goes through an outside dental lab, and how your specialists are paid. This is how we would choose if we were buying, including the clinics our own product is wrong for.",
+      "The best dental clinic software in Nepal is the one that handles both halves of your day: the tooth chart and notes in the surgery, and the dues, lab bills, and dentist shares at the counter. We make one of the options, ClinicNP Dental, so this page also says which clinics it does not suit.",
     overview: {
-      title: "Two kinds of dental software, and the question that splits them",
+      title: "Four things to check in any dental system",
       paragraphs: [
-        "Dental software falls into two families. Dental-specific systems are built around the chart: a picture of the mouth, findings per tooth, and a treatment plan per tooth that the dentist works through. Clinic systems are built around the counter: patients, visits, procedures billed, lab work, doctor shares, stock, and the day's money. Some products try to be both and are usually stronger at one.",
-        "The question that splits them is simple. Do your dentists chart per tooth on a screen today, or want to? If yes, a dental-specific system is the core purchase and its billing side needs scrutiny. If your dentists write findings by hand or as notes, which is how most clinics in Nepal work, the chart is a feature you will not use and the counter is where the clinic's money is actually decided.",
-        "ClinicNP is a clinic system. It has no tooth chart. What it does well is the side most dental clinics here struggle with: dental-lab jobs followed to the patient and reconciled against each lab's charges, specialists paid a percentage of the procedures they performed, calculated on the bill, and staged treatment payments on credit with a balance that is always visible. Judge it on that, and judge a dental-specific system on whether its billing can do the same.",
-        "Whatever you shortlist, test it on your own day rather than a prepared demo. Ask for one bill with a consultation, an X-ray, and a crown sent to your dental lab, with the visiting dentist's share shown on it. Ask for that lab's statement afterwards. Ask to take a partial payment on a root canal and settle the rest a week later. Ask them to disconnect the internet and keep billing. Those four requests separate a shortlist faster than any feature comparison.",
+        "The tooth chart. Ask whether it covers milk teeth as well as adult teeth, uses the numbering your dentists use, and keeps a dated history for each tooth. A chart that only shows today's state loses the story of how the tooth got there. If your dentists will not chart on a screen, give this less weight.",
+        "The dental lab. A crown or denture is billed to the patient and made by someone who bills you. Ask to see which jobs are out, how long each has been out, and what each lab is owed this month. Many systems bill the crown and stop there.",
+        "The dentists' shares. Many clinics in Nepal run on visiting specialists. Ask for the share to be worked out on the bill, and ask to see which treatments a payout covered. A share worked out at month end is a share that gets disputed.",
+        "The dues. Root canals and orthodontics are paid over weeks or months. Ask to take part of a payment today and the rest next week, then look at what the patient's card says. Whatever you shortlist, test it on your own day rather than on prepared data.",
       ],
     },
     problems: [
-      "A system is chosen for its tooth chart and turns out to have weak billing, no lab accounting, and no specialist shares.",
-      "A general billing package is chosen because it is cheap, and lab work and staged payments live in a diary beside it.",
-      "Demos run on prepared data, so nobody sees a partial payment, a lab job, or a cancelled bill.",
-      "Specialist shares are promised as a feature and turn out to be a report someone fills in by hand.",
+      "A system is chosen for its tooth chart and turns out to have weak billing, no lab accounts, and no dentist shares.",
+      "A general billing package is chosen because it is cheap, and charts, lab work, and dues live on paper beside it.",
+      "Demos run on prepared data, so nobody sees a part payment, a lab job, or a cancelled bill.",
+      "Dentist shares are promised as a feature and turn out to be a report someone fills in by hand.",
       "Dates are in AD only, so the fiscal year and printed registers do not match how the clinic files.",
       "Nobody asks what happens to years of patient records if you change vendor.",
     ],
     solutions: [
-      "Decide first whether per-tooth charting is a daily need. That decides which family you are shopping in.",
-      "Bring your own procedures, one dental lab, and one visiting specialist to every demo.",
-      "Ask for a bill with a lab-made crown and the specialist's share shown on it, then that lab's statement.",
-      "Ask for a partial payment on a staged treatment, settled later.",
+      "Bring your own treatments, one dental lab, and one visiting specialist to every demo.",
+      "Ask for a tooth to be marked with caries, then a root canal, then a crown, and look at its history.",
+      "Ask for a bill with a lab-made crown and the dentist's share worked out, then that lab's statement.",
+      "Ask for a part payment on a root canal, with the rest collected later.",
       "Ask for a report in Bikram Sambat and a reprint from a closed fiscal year.",
       "Ask them to disconnect the internet and keep billing.",
       "Confirm in writing that your patient and billing data can be exported.",
     ],
     features: [
-      "The right family: chart-first or counter-first",
-      "Dental-lab jobs and per-lab statements",
-      "Specialist shares calculated on the bill",
-      "Staged payments with a visible balance",
-      "X-rays attached to the visit",
+      "Tooth chart with a history for each tooth",
+      "Dental lab jobs and per-lab statements",
+      "Dentist shares worked out on the bill",
+      "Part payments with a visible balance",
+      "X-rays kept with the visit",
       "Bikram Sambat in registers and reports",
       "Billing that survives a day offline",
       "Data export confirmed before signing",
@@ -335,64 +346,59 @@ export const clinicnpSpecialtySeoLandingPages = {
     process: [
       {
         title: "Write down how your clinic works",
-        text: "Chairs, dentists and specialists, how each is paid, which labs you use and how often, and whether anyone charts per tooth today.",
+        text: "Chairs, dentists, and specialists, how each is paid, which labs you use and how often, and whether your dentists will chart on a screen.",
       },
       {
-        title: "Pick the family before the vendor",
-        text: "Chart-first if per-tooth charting is daily work. Counter-first if your problem is lab money, shares, and staged payments.",
+        title: "Shortlist two or three systems",
+        text: "Include at least one with a tooth chart and proper lab accounts. Leave out anything that cannot show dates in Bikram Sambat.",
       },
       {
-        title: "Run the four requests on every shortlist",
-        text: "The lab-made crown with a specialist share, the lab statement, the staged payment, and the disconnected internet.",
+        title: "Make the same requests of each",
+        text: "The tooth history, the lab-made crown with the dentist's share, the lab statement, the part payment, and the disconnected internet.",
       },
       {
-        title: "Price year two before signing year one",
+        title: "Compare year two as well as year one",
         text: "Get one-time setup and recurring cost as separate totals, and the figure for adding a chair or a dentist.",
       },
       {
         title: "Pilot for a few weeks",
-        text: "Run real patients through the counter alongside what you do now, and read the first lab statement and payout sheet before committing.",
+        text: "Run real patients through it alongside what you do now, and read the first lab statement and dentist's statement before committing.",
       },
     ],
     reasons: [
-      "We tell you which family of software you need before we tell you about ours.",
-      "We say plainly that ClinicNP has no tooth chart.",
-      "The four demo requests above are ones we invite, because they test what ClinicNP was built for.",
+      "The checks on this page work for any vendor, including us.",
+      "ClinicNP Dental covers all four: tooth chart, lab accounts, dentist shares, and dues.",
+      "We say which clinics it does not suit.",
       "Built and supported in Nepal, on the phone, in Nepali.",
       "Your data stays exportable.",
     ],
     related: [
-      { href: "/dental-clinic-software-in-nepal", label: "dental clinic software in Nepal", text: "What ClinicNP does for a dental clinic, in detail." },
+      { href: "/dental-clinic-software-in-nepal", label: "dental clinic software in Nepal", text: "What ClinicNP Dental does, with screenshots." },
+      { href: "/clinic-management-software-in-nepal", label: "clinic management software in Nepal", text: "ClinicNP for general clinics and polyclinics." },
       { href: "/best-clinic-management-software-in-nepal", label: "choosing clinic software in Nepal", text: "The same decision for clinics of every kind." },
       { href: "/clinic-software-price-in-nepal", label: "clinic software price in Nepal", text: "What moves a quotation in this category." },
       { href: "/products/clinicnp", label: "ClinicNP", text: "The product itself, so you can judge it against the above." },
-      { href: "/clinic-software-in-nepal", label: "clinic software by specialty", text: "How the same core serves different clinics." },
     ],
     faqs: [
       {
         question: "What is the best dental clinic software in Nepal?",
         answer:
-          "The best dental clinic software in Nepal depends on one question: whether your dentists chart per tooth on a screen. If they do, a dental-specific charting system is the core purchase. If your clinic's real problems are dental-lab costs, specialist shares, and staged payments, a clinic system such as ClinicNP by Infobytes Nepal handles those better.",
+          "The best dental clinic software in Nepal combines a tooth chart with dental lab accounts, dentist commission, dues, and Bikram Sambat dates. ClinicNP Dental by Infobytes Nepal is built for that combination. Test any option on your own treatments before choosing.",
       },
       {
         question: "Do I need a tooth chart in my dental software?",
         answer:
-          "Only if your dentists will use it daily. Most dental clinics in Nepal record findings by hand or as notes, and for them a chart is a feature that goes unused while billing, lab accounting, and shares decide whether the clinic makes money.",
+          "You need one if your dentists will use it. It saves the next dentist from searching for a paper card, and it keeps a dated history for each tooth. If your dentists prefer written notes, give more weight to billing, lab accounts, and dentist shares.",
       },
       {
         question: "What should I ask for in a dental software demo?",
         answer:
-          "Four things on your own data: a bill with an X-ray and a lab-made crown showing the visiting dentist's share, the dental lab's statement afterwards, a partial payment on a root canal settled a week later, and billing with the internet disconnected.",
+          "Ask for five things on your own data: a tooth marked through caries, root canal, and crown; a bill with a lab-made crown and the dentist's share; that lab's statement; a part payment collected later; and billing with the internet disconnected.",
       },
       {
-        question: "When is ClinicNP the wrong choice for a dental clinic?",
+        question: "When is ClinicNP Dental the wrong choice?",
         answer:
-          "When per-tooth charting and treatment planning on screen are central to how your dentists work, because ClinicNP has neither. It is also the wrong choice for a dental hospital that admits patients. We would rather say that before a quotation than after an implementation.",
-      },
-      {
-        question: "Can we use a charting system and ClinicNP together?",
-        answer:
-          "Yes, some clinics do: the charting system for clinical records and ClinicNP for the counter, lab accounting, shares, and stock. The trade-off is registering patients in two places, which is worth discussing honestly before choosing.",
+          "It is the wrong choice for a dental hospital that admits patients. If you need the software to connect directly to an X-ray sensor, raise it before the demo, because ClinicNP Dental keeps X-rays as uploaded files.",
       },
     ],
   },

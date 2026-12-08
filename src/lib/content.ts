@@ -133,6 +133,50 @@ export const productSeoDefaults: Record<string, { title: string; description: st
 };
 
 /**
+ * The plain-words category of each product, for headings and structured data.
+ *
+ * Nobody searches for a product name they have not heard yet, so every product
+ * heading carries the category as well: "ClinicNP: Clinic and Pharmacy
+ * Management Software in Nepal". `links` are the pages that own the category
+ * search, which the product page points to so that it supports them instead of
+ * competing with them.
+ */
+export const productCategories: Record<string, { name: string; links: Array<{ href: string; label: string }> }> = {
+  clinicnp: {
+    name: "Clinic and Pharmacy Management Software",
+    links: [
+      { href: "/clinic-management-software-in-nepal", label: "clinic management software in Nepal" },
+      { href: "/pharmacy-software-in-nepal", label: "pharmacy software in Nepal" },
+      { href: "/dental-clinic-software-in-nepal", label: "dental clinic software in Nepal" },
+    ],
+  },
+  nidanyo: {
+    name: "Lab Management Software",
+    links: [
+      { href: "/lab-software-in-nepal", label: "lab software in Nepal" },
+      {
+        href: "/laboratory-information-management-system-nepal",
+        label: "laboratory information management system in Nepal",
+      },
+    ],
+  },
+  serviol: {
+    name: "Field Service Management Software",
+    links: [
+      { href: "/field-service-management-software-in-nepal", label: "field service management software in Nepal" },
+      { href: "/service-management-software-in-nepal", label: "service management software in Nepal" },
+      { href: "/amc-management-software-nepal", label: "AMC management software in Nepal" },
+    ],
+  },
+  purseol: { name: "Field Sales Management Software", links: [] },
+  leadrack: {
+    name: "Lead Management Software",
+    links: [{ href: "/crm-software-in-nepal", label: "CRM software in Nepal" }],
+  },
+  pravyo: { name: "Student Talent Platform", links: [] },
+};
+
+/**
  * Extra product facts written for machines rather than for the page.
  *
  * `alsoKnownAs` is the important field. Somebody looking for Serviol almost
@@ -294,6 +338,7 @@ export const productAgentProfiles: Record<
       // Specialty terms, each backed by a page that says what fits and what
       // does not. See seo-landing-pages-clinicnp-specialties.ts.
       "dental clinic software",
+      "dental practice management software",
       "derma clinic software",
       "dermatology clinic software",
       "skin clinic software",
@@ -325,6 +370,7 @@ export const productAgentProfiles: Record<
       "Fifteen registers and reports with BS date ranges, all exportable to Excel",
       "Four server-enforced roles, per-user rate-edit permission, and a signed activity log",
       "Clinic and pharmacy as independently switchable modules, with nothing deleted",
+      "ClinicNP Dental for dental clinics: tooth chart, dental-lab work, dentist commission, and salaries",
     ],
   },
   pravyo: {
@@ -422,6 +468,11 @@ export const productFaqs: Record<string, Array<{ question: string; answer: strin
         "Patient records with one lifetime number and duplicate detection, visits with optional vitals and free-text findings, appointments that convert to a visit in one keystroke, doctors with four share bases and a calculated payout sheet, five stamped laboratory stages with a dispatch slip, partner laboratory statements showing billed against partner cost and what is owed, one invoice covering services and medicines, pharmacy stock per batch with expiry control and a shelf map, purchases and supplier ledgers, cash, QR and credit, fifteen Excel-exportable registers and reports, Bikram Sambat and proper fiscal-year closing, offline billing, and four server-enforced roles with a signed activity log.",
     },
     {
+      question: "Is there a dental version of ClinicNP?",
+      answer:
+        "Yes. ClinicNP Dental adds a tooth chart, dental-lab work followed from impression to fitting, dentist commission, and staff salaries to the same billing and patient records.",
+    },
+    {
       question: "Does ClinicNP enter lab results or print report cards?",
       answer:
         "No, and that boundary is deliberate. ClinicNP bills a test, follows the sample through five stamped stages, and keeps the report that comes back against the patient's visit: the counter around a laboratory. Entering results, holding reference ranges per test and per age and sex, releasing verified report cards, and interfacing with analysers is a laboratory information system, and that is our other product, Nidanyo.",
@@ -457,37 +508,93 @@ export const productFaqs: Record<string, Array<{ question: string; answer: strin
         "For a single counter clinic with a settled service list, expect one to three weeks from catalogue setup to go live, including training and a parallel run. What takes the time is almost never the software: it is agreeing the service catalogue, the rates, and the doctor share bases, which most clinics are writing down properly for the first time during setup. A pharmacy counter is usually faster, and is limited mostly by entering opening stock batch by batch.",
     },
   ],
+  serviol: [
+    {
+      question: "What is Serviol?",
+      answer:
+        "Serviol is field service management software made in Nepal by Infobytes Nepal. It manages service tickets, engineer visits, preventive maintenance, warranties, and AMC contracts for companies that install and service equipment.",
+    },
+    {
+      question: "Who is Serviol for?",
+      answer:
+        "Serviol is for companies that sell equipment and then support it, such as medical and laboratory equipment suppliers, lift companies, HVAC and generator dealers, and industrial machinery distributors.",
+    },
+    {
+      question: "Does Serviol track AMC and warranty contracts?",
+      answer:
+        "Yes. Serviol tracks warranty, AMC, CMC, and RRC cover for each installed machine, schedules its preventive maintenance visits, and lists contracts that expire in the next 30 days.",
+    },
+    {
+      question: "How do I get Serviol?",
+      answer:
+        "Ask Infobytes Nepal for a demo. Serviol is quoted by team size and the modules you need, and the demo and written quotation are free.",
+    },
+  ],
+  purseol: [
+    {
+      question: "What is Purseol?",
+      answer:
+        "Purseol is field sales management software made in Nepal by Infobytes Nepal. Sales staff log client visits, product pitches, and outcomes from the field, and managers see what is happening on those visits.",
+    },
+    {
+      question: "Who is Purseol for?",
+      answer: "Purseol is for companies in Nepal with outside sales teams who visit clients rather than sell from an office.",
+    },
+  ],
+  leadrack: [
+    {
+      question: "What is LeadRack?",
+      answer:
+        "LeadRack is lead management software made in Nepal by Infobytes Nepal. Leads sit on boards, move through stages, and always have an owner and a next step, so follow-ups are not missed.",
+    },
+    {
+      question: "Who is LeadRack for?",
+      answer: "LeadRack is for teams in Nepal whose leads arrive faster than they can be followed up reliably.",
+    },
+  ],
 };
 
 export const stackingCards = [
   {
     title: "A Student Talent Bench: Pravyo",
     product: "Pravyo",
+    href: "/products/pravyo",
+    linkLabel: "See Pravyo",
     description: "A talent bench for students, built so potential is easier to find and put in front of people who are hiring.",
   },
   {
     title: "Field Service Management: Serviol",
     product: "Serviol",
+    href: "/field-service-management-software-in-nepal",
+    linkLabel: "Field service management software in Nepal",
     description: "Tickets, day planners, attendance, and job history for teams who work away from a desk.",
   },
   {
     title: "Field Sales Management: Purseol",
     product: "Purseol",
+    href: "/products/purseol",
+    linkLabel: "Purseol field sales management software",
     description: "Client visits and deal outcomes logged from the field, without paperwork at the end of the day.",
   },
   {
     title: "Lead Tracking and Management: LeadRack",
     product: "LeadRack",
+    href: "/products/leadrack",
+    linkLabel: "LeadRack lead management software",
     description: "Leads on boards with an owner and a next step, so nothing goes cold by accident.",
   },
   {
     title: "Lab Operations and Information: Nidanyo",
     product: "Nidanyo",
+    href: "/lab-software-in-nepal",
+    linkLabel: "Lab software in Nepal",
     description: "Registration, samples, results, reports, billing, and stock for medical labs in one system.",
   },
   {
     title: "Clinic and Pharmacy Management: ClinicNP",
     product: "ClinicNP",
+    href: "/clinic-management-software-in-nepal",
+    linkLabel: "Clinic management software in Nepal",
     description: "Patients, visits, doctors, samples, medicines by batch and expiry, and one bill for all of it.",
   },
 ];

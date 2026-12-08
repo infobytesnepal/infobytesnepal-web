@@ -28,8 +28,10 @@ import DeferredVideo from "@/components/public/deferred-video";
 import Reveal from "@/components/public/reveal";
 import SectionImage from "@/components/public/section-image";
 import StackingCards from "@/components/public/stacking-cards";
+import TrustedBy from "@/components/public/trusted-by";
 import { getPosts } from "@/lib/blog";
 import { defaultPageContent } from "@/lib/content";
+import { customers } from "@/lib/customers";
 import { getPageSection, getProducts } from "@/lib/data";
 import { organizationSchema, professionalServiceSchema, websiteSchema } from "@/lib/seo";
 import { getCanonicalSiteUrl } from "@/lib/utils";
@@ -122,9 +124,8 @@ const proofPoints = [
 
 // The price table that used to live here has been removed from the home page:
 // leading with a rate card frames the first visit as a shopping comparison
-// before we have said what we do. The same figures are still published, and
-// still consistent with each other, on /website-cost-in-nepal, on the per
-// service pages, and in the /faq answers.
+// before we have said what we do. In December 2026 the rupee figures came out of
+// the FAQ below as well, at the owner's request.
 
 const differentiators = [
   {
@@ -166,13 +167,13 @@ const homeFaqs = [
     id: "website-cost-nepal",
     question: "How much does a website cost in Nepal?",
     answer:
-      "A simple professional business website in Nepal usually costs NPR 50,000 to NPR 150,000. A custom design with a content management system and a proper SEO structure runs NPR 100,000 to NPR 250,000. Online stores start around NPR 80,000, and larger custom platforms are quoted by scope. Domain and hosting are separate yearly costs, and we put the full number in writing before you commit.",
+      "It depends on the number of pages, whether the design is custom, and features such as a content management system or online payments. Domain and hosting are separate yearly costs. Tell us what you need and we send a free written quotation with the full amount before you commit.",
   },
   {
     id: "software-development-nepal",
     question: "How do I choose a software development company in Nepal?",
     answer:
-      "Choose the company that will still pick up the phone a year after launch. Infobytes Nepal builds custom software for teams in Nepal that have outgrown spreadsheets and chat groups: CRM and lead systems, inventory, school and hospital management, laboratory software, and field service tools. A focused first version typically costs NPR 200,000 to NPR 600,000 and takes 6 to 12 weeks, delivered module by module so your team starts using it early.",
+      "Choose the company that will still pick up the phone a year after launch. Infobytes Nepal builds custom software for teams in Nepal that have outgrown spreadsheets and chat groups: CRM and lead systems, inventory, school and hospital management, laboratory software, and field service tools. A focused first version typically takes 6 to 12 weeks, delivered module by module so your team starts using it early.",
   },
   {
     id: "infobytes-nepal-location",
@@ -219,12 +220,21 @@ const techLogos = [
  * into a wall of near-identical "... Company in Nepal" anchors, which reads as
  * keyword stuffing to a visitor.
  *
- * These six cover the four pillars named in `heroChips` (software, web and
+ * The service links cover the four pillars named in `heroChips` (software, web and
  * mobile, marketing, automation) plus ecommerce. The location, industry, and
  * cost pages keep their footer links and their contextual cluster links, so
  * nothing is orphaned.
+ *
+ * The software categories listed first were added in December 2026. They are the
+ * pages that sell our own products, and the home page linked to none of them.
  */
 const exploreLinks = [
+  { href: "/clinic-management-software-in-nepal", label: "Clinic Management Software in Nepal" },
+  { href: "/pharmacy-software-in-nepal", label: "Pharmacy Software in Nepal" },
+  { href: "/dental-clinic-software-in-nepal", label: "Dental Clinic Software in Nepal" },
+  { href: "/lab-software-in-nepal", label: "Lab Software in Nepal" },
+  { href: "/field-service-management-software-in-nepal", label: "Field Service Management Software in Nepal" },
+  { href: "/crm-software-in-nepal", label: "CRM Software in Nepal" },
   { href: "/software-development-company-in-nepal", label: "Software Development Company in Nepal" },
   { href: "/web-development-company-in-nepal", label: "Web Development Company in Nepal" },
   { href: "/mobile-app-development-company-in-nepal", label: "Mobile App Development Company in Nepal" },
@@ -273,14 +283,14 @@ const partners: Partner[] = [
   {
     name: "Himal Health Clinic",
     role: "Health Partner",
-    logo: "/assets/partners/himal-health-clinic-logo.png",
+    logo: "/assets/customers/himal-health-clinic.webp",
     // Must match the real pixel dimensions of the file: next/image reserves the
     // box from this ratio, so a stale value renders the logo at the wrong size.
-    logoWidth: 500,
-    logoHeight: 168,
+    logoWidth: 475,
+    logoHeight: 260,
     description:
       "Himal Health Clinic Pvt. Ltd. is our health partner in Bhaktapur, looking after the wellbeing of the people behind the work we deliver.",
-    location: "Sallaghari, Bhaktapur",
+    location: "Katunje, Bhaktapur",
   },
 ];
 
@@ -498,6 +508,13 @@ export default async function HomePage() {
         </div>
       </section>
 
+      {/* ---------- Customers ---------- */}
+      <TrustedBy
+        customers={customers}
+        heading="Trusted by clinics, labs, and businesses in Nepal"
+        className="page-x border-b border-primary-blue/10 bg-white py-14 md:py-16"
+      />
+
       {/* ---------- Direct answer block (featured snippets, AI Overviews, voice) ---------- */}
       <section className="page-x bg-white py-20 md:py-24">
         <div className="mx-auto max-w-7xl">
@@ -644,7 +661,7 @@ export default async function HomePage() {
               Answers before you call<span className="accent-dot">.</span>
             </h2>
             <p className="mx-auto mt-5 max-w-2xl leading-8 text-dark-text/72">
-              The questions we get on almost every first call, answered plainly and with real numbers.
+              The questions we get on almost every first call, answered plainly.
             </p>
           </div>
           {/*
@@ -691,7 +708,7 @@ export default async function HomePage() {
                 Notes from the people building it<span className="accent-dot">.</span>
               </h2>
               <p className="mt-5 leading-8 text-dark-text/72">
-                What things cost, how long they take, and what usually goes wrong. Written for business owners in Nepal who
+                What affects cost, how long things take, and what usually goes wrong. Written for business owners in Nepal who
                 want a straight answer before they spend money.
               </p>
             </div>
@@ -847,7 +864,7 @@ export default async function HomePage() {
             <span className="eyebrow">Explore by need</span>
             <h2 className="mt-3 text-3xl font-semibold text-deep-navy md:text-5xl">Find the right starting point.</h2>
             <p className="mt-5 leading-8 text-dark-text/72">
-              Dedicated pages for the services and questions businesses in Nepal search for most.
+              The software and services businesses in Nepal ask us for most.
             </p>
           </div>
           <div className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-2">

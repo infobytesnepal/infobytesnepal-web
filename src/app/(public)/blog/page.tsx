@@ -16,7 +16,7 @@ export function generateMetadata(): Metadata {
     route: "/blog",
     title: "Blog | Practical IT Advice for Nepal | Infobytes Nepal",
     description:
-      "Straight answers on website cost, custom software, SEO, and automation in Nepal, written by the team that builds them. No jargon, real numbers.",
+      "Straight answers on website cost, custom software, SEO, and automation in Nepal, written by the team that builds them. No jargon.",
     ogTitle: "The Infobytes Nepal Blog",
     ogDescription:
       "Practical writing on websites, custom software, SEO, and business automation for companies in Nepal.",
@@ -102,7 +102,7 @@ export default async function BlogPage({ searchParams }: { searchParams: SearchP
             Notes from the people building it.
           </h1>
           <p className="mt-6 max-w-2xl text-lg leading-8 text-dark-text/74">
-            What things cost, how long they take, and what usually goes wrong. Written for business owners in Nepal who
+            What affects cost, how long things take, and what usually goes wrong. Written for business owners in Nepal who
             want a straight answer before they spend money.
           </p>
         </div>

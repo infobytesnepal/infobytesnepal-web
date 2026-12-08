@@ -27,10 +27,9 @@ import type { SeoLandingPage } from "./seo-landing-pages";
  * 1. Every FAQ answers in its first sentence. An answer engine lifts a sentence,
  *    not a section, so an answer that opens with throat-clearing is an answer
  *    that loses the citation to whoever got to the point first.
- * 2. Nothing claims a number we cannot stand behind. The price ranges here are
- *    the same ones the FAQ and the cost pages already publish; invented
- *    precision is the fastest way to be quoted wrongly and then corrected
- *    publicly.
+ * 2. Nothing claims a number we cannot stand behind, and no page gives a price;
+ *    invented precision is the fastest way to be quoted wrongly and then
+ *    corrected publicly.
  *
  * Kept in their own file because the main `seo-landing-pages.ts` is already
  * ~3,900 lines, and a cluster that will keep growing is easier to reason about
@@ -173,7 +172,7 @@ export const serviolSeoLandingPages = {
       {
         question: "How much does a service CRM cost in Nepal?",
         answer:
-          "Adopting Serviol is quoted by team size and the modules you need, and it is substantially cheaper than commissioning custom software, which typically starts around NPR 200,000 for a focused first version. Tell us your user count and service workflow and we will send a written quotation at no charge.",
+          "Adopting Serviol is quoted by team size and the modules you need, and it is substantially cheaper than commissioning custom software. Tell us your user count and service workflow and we will send a written quotation at no charge.",
       },
       {
         question: "Can it work when technicians have no internet?",
@@ -357,7 +356,7 @@ export const serviolSeoLandingPages = {
       {
         question: "What does an FSM system cost in Nepal?",
         answer:
-          "Serviol is quoted by field team size and the modules you need rather than sold at a list price, and it is substantially cheaper than commissioning custom software, which in Nepal typically runs from around NPR 200,000 to NPR 600,000 for a focused first version. Tell us your technician count and how jobs reach them today and you get a written quotation at no charge.",
+          "Serviol is quoted by field team size and the modules you need rather than sold at a list price, and it is substantially cheaper than commissioning custom software. Tell us your technician count and how jobs reach them today and you get a written quotation at no charge.",
       },
     ],
   },
@@ -492,7 +491,7 @@ export const serviolSeoLandingPages = {
       {
         question: "How much does a service management system cost?",
         answer:
-          "Global per-user subscriptions typically run several thousand rupees per user per month, which compounds quickly for a field team. A locally supported product such as Serviol is quoted by team size and modules, and custom-building an equivalent system starts around NPR 200,000 for a focused first version.",
+          "Many global products charge per user every month, which adds up quickly for a field team. A locally supported product such as Serviol is quoted by team size and modules, and costs less than custom-building an equivalent system.",
       },
       {
         question: "How long does it take to implement?",
@@ -972,7 +971,7 @@ export const serviolSeoLandingPages = {
       {
         question: "How much does service management software cost in Nepal?",
         answer:
-          "Adopting Serviol is quoted by team size and the modules you need, and it is substantially cheaper than commissioning custom software, which in Nepal typically runs from around NPR 200,000 to NPR 600,000 for a focused first version. Tell us your field staff count, how many contracts you carry, and how complaints reach you today, and you get a written quotation at no charge.",
+          "Adopting Serviol is quoted by team size and the modules you need, and it is substantially cheaper than commissioning custom software. Tell us your field staff count, how many contracts you carry, and how complaints reach you today, and you get a written quotation at no charge.",
       },
       {
         question: "Can it work when technicians have no internet?",
@@ -1133,7 +1132,7 @@ export const serviolSeoLandingPages = {
       {
         question: "How much does a service CRM cost in Nepal?",
         answer:
-          "Adopting Serviol is quoted by team size and modules rather than sold at a list price, and it is substantially cheaper than commissioning custom software, which in Nepal typically runs from around NPR 200,000 to NPR 600,000 for a focused first version. Ask for any quotation split into one-time implementation and recurring annual cost, because that is the only form in which two quotes are comparable.",
+          "Adopting Serviol is quoted by team size and modules rather than sold at a list price, and it is substantially cheaper than commissioning custom software. Ask for any quotation split into one-time implementation and recurring annual cost, because that is the only form in which two quotes are comparable.",
       },
       {
         question: "When is Serviol the wrong choice?",

@@ -1,9 +1,11 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { after } from "next/server";
 import { contactInquiries, getStartedRequests, jobApplications, serviceInquiries } from "@/lib/db/schema";
 import { db } from "@/lib/db/client";
 import { getJob } from "@/lib/careers";
+import { sendLeadAlert } from "@/lib/lead-alerts";
 import {
   contactInquirySchema,
   getStartedSchema,
@@ -41,8 +43,9 @@ export async function submitContactInquiry(_: FormState, formData: FormData): Pr
   }
 
   try {
+    const id = newId();
     await db.insert(contactInquiries).values({
-      id: newId(),
+      id,
       name: parsed.data.name,
       organizationName: parsed.data.organizationName,
       contactNumber: parsed.data.contactNumber,
@@ -50,6 +53,18 @@ export async function submitContactInquiry(_: FormState, formData: FormData): Pr
       remarks: parsed.data.remarks,
       isRead: false,
     });
+    after(() =>
+      sendLeadAlert({
+        id,
+        form: "Contact",
+        name: parsed.data.name,
+        organizationName: parsed.data.organizationName,
+        contactNumber: parsed.data.contactNumber,
+        email: parsed.data.email,
+        message: parsed.data.remarks,
+        adminPath: "/admin-infobytesnepal/inquiries",
+      }),
+    );
     revalidatePath("/admin-infobytesnepal");
     return { ok: true, message: "Thanks, your inquiry has been received. Our team will contact you shortly." };
   } catch {
@@ -77,8 +92,9 @@ export async function submitGetStarted(_: FormState, formData: FormData): Promis
   }
 
   try {
+    const id = newId();
     await db.insert(getStartedRequests).values({
-      id: newId(),
+      id,
       name: parsed.data.name,
       organizationName: parsed.data.organizationName,
       contactNumber: parsed.data.contactNumber,
@@ -88,6 +104,19 @@ export async function submitGetStarted(_: FormState, formData: FormData): Promis
       consentChecked: parsed.data.consentChecked,
       isRead: false,
     });
+    after(() =>
+      sendLeadAlert({
+        id,
+        form: "Get started",
+        name: parsed.data.name,
+        organizationName: parsed.data.organizationName,
+        contactNumber: parsed.data.contactNumber,
+        email: parsed.data.email,
+        interest: parsed.data.productInterest,
+        message: parsed.data.remarks,
+        adminPath: "/admin-infobytesnepal/requests",
+      }),
+    );
     revalidatePath("/admin-infobytesnepal");
     return { ok: true, message: "Thank you, your request has been received. Infobytes Nepal will get back to you soon." };
   } catch {
@@ -114,8 +143,9 @@ export async function submitServiceInquiry(_: FormState, formData: FormData): Pr
   }
 
   try {
+    const id = newId();
     await db.insert(serviceInquiries).values({
-      id: newId(),
+      id,
       name: parsed.data.name,
       organizationName: parsed.data.organizationName,
       contactNumber: parsed.data.contactNumber,
@@ -124,6 +154,19 @@ export async function submitServiceInquiry(_: FormState, formData: FormData): Pr
       remarks: parsed.data.remarks,
       isRead: false,
     });
+    after(() =>
+      sendLeadAlert({
+        id,
+        form: "Service inquiry",
+        name: parsed.data.name,
+        organizationName: parsed.data.organizationName,
+        contactNumber: parsed.data.contactNumber,
+        email: parsed.data.email,
+        interest: parsed.data.serviceType,
+        message: parsed.data.remarks,
+        adminPath: "/admin-infobytesnepal/service-inquiries",
+      }),
+    );
     revalidatePath("/admin-infobytesnepal");
     revalidatePath("/admin-infobytesnepal/service-inquiries");
     return { ok: true, message: "Thank you - your service inquiry has been received. We will get back to you soon." };

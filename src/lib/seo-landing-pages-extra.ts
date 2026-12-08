@@ -120,7 +120,7 @@ export const extraSeoLandingPages = {
       {
         question: "How much does social media marketing cost in Nepal?",
         answer:
-          "Management retainers for a small business typically run from around NPR 20,000 to NPR 60,000 per month depending on how much content is produced, and ad spend is separate and paid directly to Meta or TikTok. Most businesses starting out put a modest amount into ads for the first two months to learn what converts before committing a larger budget.",
+          "Management is charged monthly and depends on how much content is produced and how many channels we run. Ad spend is separate and paid directly to Meta or TikTok. Most businesses starting out put a modest amount into ads for the first two months to learn what converts before committing a larger budget.",
       },
       {
         question: "Is TikTok worth it for a business in Nepal?",
@@ -386,7 +386,7 @@ export const extraSeoLandingPages = {
       {
         question: "How much does website maintenance cost in Nepal?",
         answer:
-          "A small business brochure site typically runs from around NPR 3,000 to NPR 8,000 per month, a larger content or corporate site from around NPR 8,000 to NPR 20,000, and an ecommerce store with payments and daily orders higher again depending on volume. Hosting and domain renewals are separate and paid to the provider directly.",
+          "It depends on the kind of site. A small business brochure site costs the least, a larger content or corporate site costs more, and an ecommerce store with payments and daily orders costs more again. Hosting and domain renewals are separate and paid to the provider directly. The written quotation is free.",
       },
       {
         question: "Can you maintain a site another company built?",
@@ -533,7 +533,7 @@ export const extraSeoLandingPages = {
       {
         question: "What does a website cost for a Butwal business?",
         answer:
-          "A professional business website in Nepal generally runs from around NPR 50,000 to NPR 150,000, with custom builds and ecommerce higher depending on features. The full breakdown of what moves that number is on our website cost guide, and we quote against your actual requirement rather than a package.",
+          "It depends on the number of pages, whether the design is custom, and features such as ecommerce. Our website cost guide explains what moves the price, and we send a free written quotation for your actual requirement.",
       },
     ],
   },

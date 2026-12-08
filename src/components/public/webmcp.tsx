@@ -111,7 +111,7 @@ const tools: WebMcpTool[] = [
   {
     name: "list_infobytes_services",
     description:
-      "List the services Infobytes Nepal sells — web design and development, SEO, digital marketing, IT training, graphic design — with what each includes and indicative timelines and prices.",
+      "List the services Infobytes Nepal sells — web design and development, SEO, digital marketing, IT training, graphic design — with what each includes and indicative timelines.",
     inputSchema: noArgs,
     execute: async () => getJson("/api/v1/services"),
   },
@@ -124,7 +124,7 @@ const tools: WebMcpTool[] = [
   {
     name: "list_infobytes_faqs",
     description:
-      "Get answered questions about pricing, timelines, process, and support, including the indicative rupee ranges quoted publicly. Pass a topic such as \"pricing\" to narrow it.",
+      "Get answered questions about pricing, timelines, process, and support. Prices are not published; every project is quoted. Pass a topic such as \"pricing\" to narrow it.",
     inputSchema: {
       type: "object",
       properties: { topic: { type: "string", description: "Optional topic id, e.g. \"pricing\"." } },

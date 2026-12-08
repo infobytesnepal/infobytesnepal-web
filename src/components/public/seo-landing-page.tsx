@@ -5,7 +5,11 @@ import InternalLinkHub from "@/components/public/internal-links";
 import { anchorFor, getBreadcrumbs, getCluster, getLinkNode, priorityPaths } from "@/lib/internal-links";
 import GetStartedButton from "@/components/public/get-started-button";
 import { LandingGuides, WebDesignAcrossNepal } from "@/components/public/landing-extras";
+import { ProductAtAGlance, ProductScreens } from "@/components/public/product-showcase";
+import TrustedBy from "@/components/public/trusted-by";
 import { company } from "@/lib/company";
+import { healthCustomers } from "@/lib/customers";
+import { getProductAnswer } from "@/lib/product-showcase";
 import { getLandingCity, getLandingProduct, type SeoLandingPage as SeoLandingPageData } from "@/lib/seo-landing-pages";
 import { getCanonicalSiteUrl } from "@/lib/utils";
 
@@ -13,8 +17,39 @@ function buildSchemas(page: SeoLandingPageData, crumbs: ReturnType<typeof getBre
   const siteUrl = getCanonicalSiteUrl();
   const pageUrl = `${siteUrl}${page.path}`;
   const city = getLandingCity(page.path);
+  const product = getLandingProduct(page.path);
+  const screens = getProductAnswer(page.path)?.screens ?? [];
   return [
     breadcrumbSchema(crumbs),
+    /*
+      Ties a category page ("clinic management software in Nepal") to the product
+      it is about, using the same @id the product page publishes. Without it the
+      two pages read as describing unrelated things.
+    */
+    ...(product
+      ? [
+          {
+            "@context": "https://schema.org",
+            "@type": "WebPage",
+            "@id": `${pageUrl}#webpage`,
+            url: pageUrl,
+            name: page.heroTitle,
+            description: page.metaDescription,
+            inLanguage: "en",
+            isPartOf: { "@id": `${siteUrl}/#website` },
+            publisher: { "@id": `${siteUrl}/#organization` },
+            about: {
+              "@type": "SoftwareApplication",
+              "@id": `${siteUrl}/products/${product.slug}#software`,
+              name: product.name,
+              applicationCategory: "BusinessApplication",
+              operatingSystem: "Web, Android, iOS",
+              url: `${siteUrl}/products/${product.slug}`,
+            },
+            ...(screens.length ? { image: screens.map((screen) => `${siteUrl}${screen.src}`) } : {}),
+          },
+        ]
+      : []),
     {
       "@context": "https://schema.org",
       "@type": "Service",
@@ -85,6 +120,8 @@ export default function SeoLandingPage({ page }: { page: SeoLandingPageData }) {
   const schemas = buildSchemas(page, crumbs);
   const contextual = contextualLinksFor(page.path);
   const product = getLandingProduct(page.path);
+  const answer = getProductAnswer(page.path);
+  const isHealthcare = product?.slug === "clinicnp" || product?.slug === "nidanyo";
   const phoneHref = `tel:${company.phone.replace(/[^+\d]/g, "")}`;
   const demoMaterial =
     product?.slug === "clinicnp"
@@ -105,7 +142,15 @@ export default function SeoLandingPage({ page }: { page: SeoLandingPageData }) {
                 {product ? `${product.name} by Infobytes Nepal` : "Infobytes Nepal Services"}
               </p>
               <h1 className="mt-4 text-4xl font-semibold leading-tight text-deep-navy md:text-6xl">{page.heroTitle}</h1>
-              <p className="mt-6 max-w-3xl text-lg leading-8 text-dark-text/76">{page.heroIntro}</p>
+              {/* The direct answer first, where there is one: see lib/product-showcase.ts. */}
+              {answer ? (
+                <>
+                  <p className="mt-6 max-w-3xl text-lg font-medium leading-8 text-deep-navy">{answer.answer}</p>
+                  <p className="mt-4 max-w-3xl leading-7 text-dark-text/72">{page.heroIntro}</p>
+                </>
+              ) : (
+                <p className="mt-6 max-w-3xl text-lg leading-8 text-dark-text/76">{page.heroIntro}</p>
+              )}
               <div className="mt-9 flex flex-col gap-3 sm:flex-row">
                 {product ? (
                   <>
@@ -136,6 +181,21 @@ export default function SeoLandingPage({ page }: { page: SeoLandingPageData }) {
             </div>
           </div>
         </section>
+
+        {answer && (
+          <>
+            <ProductAtAGlance entry={answer} />
+            <ProductScreens screens={answer.screens} productName={answer.productName} />
+          </>
+        )}
+
+        {isHealthcare && (
+          <TrustedBy
+            customers={healthCustomers}
+            heading="Healthcare organisations we work with"
+            className="page-x border-b border-primary-blue/10 bg-white py-12 md:py-14"
+          />
+        )}
 
         <section className="page-x bg-white py-16 md:py-20">
           <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[1.05fr_0.95fr]">

@@ -11,10 +11,10 @@ export function generateMetadata(): Metadata {
     route: "/faq",
     title: "Website Cost and IT FAQs in Nepal | Infobytes Nepal",
     description:
-      "How much does a website cost in Nepal in 2026? How do you choose an IT company? Real price ranges and straight answers on websites, apps, custom software, SEO, and support in Nepal.",
+      "What decides the cost of a website in Nepal? How do you choose an IT company? Straight answers on websites, apps, custom software, SEO, and support in Nepal.",
     ogTitle: "Frequently Asked Questions | Infobytes Nepal",
     ogDescription:
-      "Real price ranges and practical answers on website cost, app cost, custom software, SEO, hosting, and choosing an IT company in Nepal.",
+      "Practical answers on website cost, app cost, custom software, SEO, hosting, and choosing an IT company in Nepal.",
   });
 }
 
@@ -76,7 +76,7 @@ export default function FaqPage() {
               Questions, answered<span className="accent-dot">.</span>
             </h1>
             <p className="mx-auto mt-6 max-w-2xl text-lg leading-8 text-dark-text/74">
-              Straight answers on what things cost in Nepal, how to choose an IT company, and what working with
+              Straight answers on what decides cost in Nepal, how to choose an IT company, and what working with
               Infobytes Nepal actually involves. {allFaqs.length} questions, no vague replies.
             </p>
           </div>
@@ -167,8 +167,7 @@ export default function FaqPage() {
               <ArrowRight size={16} />
             </Link>
             <p className="mt-6 text-sm leading-6 text-dark-text/60">
-              Prices on this page are indicative market ranges in Nepal for 2026 and are shared to help you budget.
-              Your exact quote depends on scope. Infobytes Nepal Pvt. Ltd., Kaushaltar, Bhaktapur.
+              Infobytes Nepal Pvt. Ltd., Kaushaltar, Bhaktapur.
             </p>
           </div>
         </section>

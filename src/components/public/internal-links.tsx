@@ -10,7 +10,7 @@ import { clusters, getLinkBlocks, type LinkBlock } from "@/lib/internal-links";
  */
 export function SiteDirectory({
   heading = "The full directory of what Infobytes Nepal works on",
-  intro = "Five areas, each with the pages that go into detail. The pillar page at the top of each group is the place to start if you are still working out what you need.",
+  intro = "Six areas, each with the pages that go into detail. The pillar page at the top of each group is the place to start if you are still working out what you need.",
   className = "page-x border-t border-primary-blue/10 bg-white py-16 md:py-20",
 }: {
   heading?: string;

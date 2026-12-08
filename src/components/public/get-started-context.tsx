@@ -8,8 +8,7 @@ import { createContext, useContext, useMemo, useState } from "react";
  *
  * This provider wraps the whole public site, so a static import put the modal,
  * its form, and the animation library it uses into the bundle of every page —
- * for a dialog most visitors never open. Deferring it is the same treatment
- * `custom-cursor.tsx` already gets, and for the same reason.
+ * for a dialog most visitors never open.
  *
  * `ssr: false` because a dialog that is closed on load has nothing to
  * contribute to the server-rendered HTML.

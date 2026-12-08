@@ -3,11 +3,13 @@ import { careersEmail, getJob, getJobs } from "./careers";
 import { company, companyAddressLine } from "./company";
 import { faqGroups } from "./faqs";
 import { legalLastUpdated, legalSectionsToMarkdown, privacySections, termsSections } from "./legal";
-import { defaultPageContent } from "./content";
+import { defaultPageContent, productAgentProfiles, productCategories, productFaqs } from "./content";
+import { customers } from "./customers";
 import { getPageSection, getProductBySlug, getProducts } from "./data";
 import { getLandingPageByPath } from "./landing-pages";
 import { getLandingGuides } from "./landing-guides";
 import { getCluster } from "./internal-links";
+import { getProductAnswer, productAnswerToMarkdown } from "./product-showcase";
 import { webDesignLocations } from "./seo-landing-pages-web";
 import { serviceCatalog } from "./services";
 import { team, getTeamMember } from "./team";
@@ -66,10 +68,14 @@ async function renderHome(): Promise<Rendered> {
       "",
       products.map((product) => `- **[${product.name}](${siteUrl(`/products/${product.slug}`)})** — ${product.shortDescription}`).join("\n"),
       "",
+      "## Trusted by",
+      "",
+      bullets(customers.map((customer) => customer.name)),
+      "",
       "## More",
       "",
       bullets([
-        `[Services](${siteUrl("/services")}) — what each service includes and what it costs`,
+        `[Services](${siteUrl("/services")}) — what each service includes`,
         `[Products](${siteUrl("/products")}) — software built and supported in Nepal`,
         `[Blog](${siteUrl("/blog")}) — cost, process, and technology choices in Nepal`,
         `[FAQ](${siteUrl("/faq")}) — pricing, timelines, and support`,
@@ -130,15 +136,23 @@ async function renderProducts(): Promise<Rendered> {
 async function renderProduct(slug: string): Promise<Rendered | null> {
   const product = await getProductBySlug(slug);
   if (!product) return null;
+  const category = productCategories[product.slug];
+  const profile = productAgentProfiles[product.slug];
+  const faqs = productFaqs[product.slug] ?? [];
   return {
     title: `${product.name} — ${company.name}`,
     body: [
-      heading(product.name, `/products/${product.slug}`),
+      heading(category ? `${product.name}: ${category.name} in Nepal` : product.name, `/products/${product.slug}`),
       "",
       `> ${product.shortDescription}`,
       "",
       product.fullDescription,
       "",
+      ...(profile ? ["## What it covers", "", profile.audience, "", bullets(profile.capabilities), ""] : []),
+      ...(category?.links.length
+        ? ["## Read more", "", bullets(category.links.map((link) => `[${link.label}](${siteUrl(link.href)})`)), ""]
+        : []),
+      ...(faqs.length ? ["## Questions", "", faqs.map((faq) => `### ${faq.question}\n\n${faq.answer}`).join("\n\n"), ""] : []),
       contactBlock(),
     ].join("\n"),
   };
@@ -401,13 +415,16 @@ async function renderLandingPage(path: string): Promise<Rendered | null> {
   // same links a visitor sees. See components/public/landing-extras.tsx.
   const guides = await getLandingGuides(page.path, page.related.map((link) => link.href));
   const areas = getCluster(page.path)?.id === "web" ? webDesignLocations.filter((item) => item.href !== page.path) : [];
+  const answer = getProductAnswer(page.path);
   return {
     title: `${page.keyword} — ${company.name}`,
     body: [
       heading(page.heroTitle, page.path),
       "",
+      ...(answer ? [answer.answer, ""] : []),
       page.heroIntro,
       "",
+      ...(answer ? productAnswerToMarkdown(answer) : []),
       `## ${page.overview.title}`,
       "",
       page.overview.paragraphs.join("\n\n"),

@@ -18,9 +18,8 @@ import type { SeoLandingPage } from "./seo-landing-pages";
  * - Outside the valley, projects run over calls, screen shares, and a review
  *   link, and someone travels for a kickoff or training on larger projects.
  *   No page claims a local office or past clients in a city.
- * - Prices and timelines are the ones `services.ts` and `faqs.ts` already
- *   publish: business websites from around NPR 50,000 in 2 to 4 weeks, custom
- *   CMS builds around NPR 100,000 to 250,000 in 4 to 8 weeks.
+ * - Timelines are the ones `services.ts` already publishes: business websites
+ *   in 2 to 4 weeks, custom CMS builds in 4 to 8 weeks. No page gives a price.
  *
  * Kathmandu has its own page in `seo-landing-pages.ts` from before this file
  * existed; its key is what the CMS stores, so it stays where it is.
@@ -49,7 +48,7 @@ export const webSeoLandingPages = {
     path: webServicesHubPath,
     metaTitle: "Website Design & Development Services in Nepal | Infobytes Nepal",
     metaDescription:
-      "Website design and development services for businesses anywhere in Nepal: business websites, online stores, and web apps from NPR 50,000, with a written quote.",
+      "Website design and development services for businesses anywhere in Nepal: business websites, online stores, and web apps, with a free written quote.",
     ogTitle: "Website Design and Development Services in Nepal",
     ogDescription:
       "Design, development, SEO setup, hosting, and handover for business websites across Nepal, from Biratnagar to Dhangadhi.",
@@ -63,7 +62,7 @@ export const webSeoLandingPages = {
         "Most businesses in Nepal now get their first enquiry through a phone search. Someone types what they need and the name of their town, opens two or three results, and calls the one that looks most trustworthy and answers their question fastest. A website decides whether you are one of those calls. That is true for a hotel in Pokhara, a distributor in Butwal, a clinic in Bharatpur, and a school in Biratnagar alike.",
         "Our service covers the whole job. We plan the pages around what your customers search for, design them to your brand, build them to load quickly on mobile data, and set up the parts that are easy to forget: the Google Business Profile, Search Console, analytics, contact forms that reach the right person, and a .com.np domain if you want one, which Nepal's registry issues free of charge once your documents are verified.",
         "We are based in Kaushaltar, Bhaktapur. Clients inside the Kathmandu valley can meet us in person. For the rest of Nepal, discovery happens over calls and screen shares, you review the design and the working site on your own phone through a private link, and on larger projects someone from the team travels to you for the kickoff or for staff training. Updates come on a fixed schedule, so you do not have to chase them.",
-        "A simple business website usually takes 2 to 4 weeks and starts around NPR 50,000. A custom designed site with a content management system usually takes 4 to 8 weeks and costs around NPR 100,000 to NPR 250,000. Online stores and web applications are quoted on scope. The first conversation and the written quotation are free, and when the final payment is made, the code, domain, hosting, and every account move to your name in writing.",
+        "A simple business website usually takes 2 to 4 weeks, and a custom designed site with a content management system usually takes 4 to 8 weeks. Online stores and web applications are quoted on scope. The first conversation and the written quotation are free, and when the final payment is made, the code, domain, hosting, and every account move to your name in writing.",
       ],
     },
     problems: [
@@ -125,7 +124,7 @@ export const webSeoLandingPages = {
     reasons: [
       "One team for design, development, SEO setup, and support, so nothing falls between two vendors.",
       "Projects outside the Kathmandu valley run on a fixed update schedule, with travel for larger projects.",
-      "Published price ranges and a free written quotation before you commit.",
+      "A free written quotation before you commit.",
       "You own the code, domain, hosting, and accounts at the end, confirmed in writing.",
       "Sites built and tested for the phones and connections your customers actually use.",
     ],
@@ -143,7 +142,7 @@ export const webSeoLandingPages = {
       {
         href: "/website-cost-in-nepal",
         label: "website cost in Nepal",
-        text: "Typical price ranges and the five things that move them.",
+        text: "The five things that decide what a website costs.",
       },
       {
         href: "/ecommerce-website-development-nepal",
@@ -170,7 +169,7 @@ export const webSeoLandingPages = {
       {
         question: "How much do website design and development cost in Nepal?",
         answer:
-          "A simple business website usually starts around NPR 50,000. A custom designed site with a content management system usually costs around NPR 100,000 to NPR 250,000. Online stores and web applications are quoted on scope. The quotation is free and in writing.",
+          "It depends on the number of pages, whether you need a content management system, and features such as online payments. Online stores and web applications are quoted on scope. The quotation is free and in writing.",
       },
       {
         question: "How long does it take to build a website?",
@@ -268,7 +267,7 @@ export const webSeoLandingPages = {
       "A valley based team that can meet you in Lalitpur for every stage of the project.",
       "Experience structuring sites for two audiences, including bilingual Nepali and English.",
       "A content management setup built for the staff who will actually update it.",
-      "Published price ranges and a free written quotation.",
+      "A free written quotation.",
       "You own the domain, hosting, code, and accounts at the end.",
     ],
     related: [
@@ -317,7 +316,7 @@ export const webSeoLandingPages = {
       {
         question: "How much does a website cost for an organisation in Lalitpur?",
         answer:
-          "A simple organisation or business website usually starts around NPR 50,000. A larger site with a content management system, a publications library, and two languages usually costs around NPR 100,000 to NPR 250,000. The quotation is free.",
+          "It depends on the size of the site. A content management system, a publications library, and a second language each add to the work. Tell us what you need and we send a free written quotation.",
       },
       {
         question: "Can you redesign our existing website?",
@@ -400,7 +399,7 @@ export const webSeoLandingPages = {
       "Our office is in Kaushaltar, Bhaktapur, so meeting in person is easy and quick.",
       "We can visit your premises before designing and take what we need on the spot.",
       "Experience with both visitor facing and local customer websites.",
-      "Published price ranges and a free written quotation.",
+      "A free written quotation.",
       "Support from a team in the same district after launch.",
     ],
     related: [
@@ -417,7 +416,7 @@ export const webSeoLandingPages = {
       {
         href: "/website-cost-in-nepal",
         label: "website cost in Nepal",
-        text: "Typical price ranges for the kind of site you need.",
+        text: "What decides the price for the kind of site you need.",
       },
       {
         href: "/seo-company-in-nepal",
@@ -444,7 +443,7 @@ export const webSeoLandingPages = {
       {
         question: "We only have a Facebook page. Do we need a website?",
         answer:
-          "If customers search for your kind of business on Google, a website helps you appear there and gives you a page you control. A simple business website usually starts around NPR 50,000 and takes 2 to 4 weeks.",
+          "If customers search for your kind of business on Google, a website helps you appear there and gives you a page you control. A simple business website usually takes 2 to 4 weeks.",
       },
       {
         question: "Can you build a product catalogue for our factory?",
@@ -532,7 +531,7 @@ export const webSeoLandingPages = {
       "Website design built around how travellers compare and book.",
       "Photo optimisation so galleries look good without slowing the site.",
       "Remote collaboration on a fixed schedule, with travel to Pokhara for larger projects.",
-      "Published price ranges and a free written quotation.",
+      "A free written quotation.",
       "You own the domain, hosting, and accounts, so direct bookings stay yours.",
     ],
     related: [
@@ -664,7 +663,7 @@ export const webSeoLandingPages = {
       "Website structures planned for hospitals, colleges, tourism, and agribusiness.",
       "Content management your own staff can use for schedules, notices, and packages.",
       "Remote collaboration on a fixed schedule, with travel to Chitwan for larger projects.",
-      "Published price ranges and a free written quotation.",
+      "A free written quotation.",
       "You own the domain, hosting, code, and accounts at the end.",
     ],
     related: [
@@ -718,7 +717,7 @@ export const webSeoLandingPages = {
       {
         question: "How much does a website cost in Chitwan?",
         answer:
-          "Prices are the same wherever you are. A simple website usually starts around NPR 50,000, and a larger site with a content management system around NPR 100,000 to NPR 250,000. The quotation is free.",
+          "It depends on the number of pages and whether you need a content management system, and the price is the same wherever you are in Nepal. The quotation is free.",
       },
     ],
   },
@@ -796,7 +795,7 @@ export const webSeoLandingPages = {
       "Catalogue first websites for trading and manufacturing businesses.",
       "Visitor facing sites for hotels and tours around Lumbini and Bhairahawa.",
       "Remote collaboration on a fixed schedule, with travel to Butwal for larger projects.",
-      "Published price ranges and a free written quotation.",
+      "A free written quotation.",
       "You own the domain, hosting, code, and accounts at the end.",
     ],
     related: [
@@ -850,7 +849,7 @@ export const webSeoLandingPages = {
       {
         question: "How much does a business website cost in Butwal?",
         answer:
-          "A simple business website usually starts around NPR 50,000. A catalogue site with a content management system usually costs around NPR 100,000 to NPR 250,000 depending on the number of products. The quotation is free.",
+          "It depends on the number of pages, the number of products in your catalogue, and whether you need a content management system. The quotation is free.",
       },
     ],
   },
@@ -928,7 +927,7 @@ export const webSeoLandingPages = {
       "Websites planned as sales documents for manufacturers and exporters.",
       "Experience structuring hospital, college, and local business sites.",
       "Remote collaboration on a fixed schedule, with travel to Biratnagar for larger projects.",
-      "Published price ranges and a free written quotation.",
+      "A free written quotation.",
       "You own the domain, hosting, code, and accounts at the end.",
     ],
     related: [
@@ -982,7 +981,7 @@ export const webSeoLandingPages = {
       {
         question: "How much does a website cost in Biratnagar?",
         answer:
-          "Prices are the same wherever you are. A simple website usually starts around NPR 50,000, and a catalogue site with a content management system around NPR 100,000 to NPR 250,000. The quotation is free.",
+          "It depends on the number of pages and whether you need a product catalogue, and the price is the same wherever you are in Nepal. The quotation is free.",
       },
     ],
   },

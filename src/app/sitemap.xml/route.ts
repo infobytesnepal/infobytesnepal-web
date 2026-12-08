@@ -165,6 +165,52 @@ for (const path of [...Object.values(webSeoLandingPages).map((page) => page.path
   }
 }
 
+/*
+  2026-12-08: every ClinicNP, Nidanyo, and Serviol landing page gained customer
+  logos, a direct answer, screenshots, or had its price references removed;
+  product pages and the pages below changed headings, copy, or customer logos,
+  or stopped quoting prices.
+*/
+for (const path of [
+  ...seoLandingPageList.map((page) => page.path).filter((path) => {
+    const product = getLandingProduct(path)?.slug;
+    return product === "clinicnp" || product === "nidanyo";
+  }),
+  "/field-service-management-software-in-nepal",
+  "/service-management-software-in-nepal",
+  "/amc-management-software-nepal",
+  "/best-service-crm-in-nepal",
+  "/best-service-management-system",
+  "/service-crm-in-nepal",
+  "/website-cost-in-nepal",
+  "/mobile-app-development-cost-in-nepal",
+  "/social-media-marketing-agency-in-nepal",
+  "/website-maintenance-services-in-nepal",
+  "/it-company-in-butwal",
+  "/website-design-and-development-services-in-nepal",
+  "/web-design-company-in-lalitpur",
+  "/web-design-company-in-bhaktapur",
+  "/web-design-company-in-pokhara",
+  "/web-design-company-in-chitwan",
+  "/web-design-company-in-butwal",
+  "/web-design-company-in-biratnagar",
+  "/privacy-policy",
+  "/terms",
+  "/blog",
+  "/",
+  "/products",
+  "/products/clinicnp",
+  "/products/nidanyo",
+  "/products/serviol",
+  "/products/purseol",
+  "/products/leadrack",
+  "/products/pravyo",
+  "/faq",
+  "/services",
+]) {
+  PAGE_CONTENT_UPDATED[path] = "2026-12-08";
+}
+
 /**
  * The later of what the repo knows and what the database knows.
  *

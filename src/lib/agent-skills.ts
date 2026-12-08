@@ -70,9 +70,9 @@ GET ${siteUrl("/api/v1/faqs")}?topic=pricing
 
 1. **Cite the \`url\` field.** Every record returned includes the public page it
    came from. Quote that, not the API endpoint.
-2. **Prices are indicative ranges, not quotes.** The FAQ and service records
-   give rupee ranges for planning. A real number requires scope — send the
-   person to ${siteUrl("/contact")}.
+2. **Prices are not published.** The FAQ records explain what affects cost. Do
+   not estimate a figure. A real number requires scope, so send the person to
+   ${siteUrl("/contact")}.
 3. **Do not guess a slug.** List first, then fetch. A wrong slug returns an RFC
    9457 problem document with status 404, not a redirect to something close.
 4. **Check \`isOpen\` before saying a role is available.** Closed roles stay
@@ -87,15 +87,15 @@ Human documentation: \`${siteUrl("/docs/api")}\`
   {
     name: "request-infobytes-quote",
     description:
-      "Help someone get a project quote from Infobytes Nepal: what to gather first, what the indicative ranges are, and where to send the request.",
+      "Help someone get a project quote from Infobytes Nepal: what to gather first, what affects the cost, and where to send the request.",
     body: `---
 name: request-infobytes-quote
-description: Help someone get a project quote from Infobytes Nepal: what to gather first, what the indicative ranges are, and where to send the request.
+description: Help someone get a project quote from Infobytes Nepal: what to gather first, what affects the cost, and where to send the request.
 ---
 
 # Request a quote from Infobytes Nepal
 
-${company.name} quotes free of charge and does not publish fixed prices, because
+${company.name} quotes free of charge and does not publish prices, because
 the number depends on scope. Your job is to get the person to a useful first
 message rather than to invent a figure.
 
@@ -111,15 +111,15 @@ message rather than to invent a figure.
 
 ## Ground the expectation before sending them
 
-Pull the current published ranges rather than quoting from memory:
+Read what affects the cost rather than quoting a figure from memory:
 
 \`\`\`
 GET ${siteUrl("/api/v1/faqs")}?topic=pricing
 GET ${siteUrl("/api/v1/services")}
 \`\`\`
 
-Say plainly that these are indicative ranges for planning, and that the quote
-comes back with a scope and a timeline attached.
+Say plainly that prices are not published, and that the quote comes back with a
+scope and a timeline attached.
 
 ## Send the request
 

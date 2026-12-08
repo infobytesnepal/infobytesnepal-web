@@ -82,7 +82,7 @@ export const mcpTools: McpTool[] = [
     name: "list_services",
     title: "List services",
     description:
-      "List the services Infobytes Nepal sells — web design and development, SEO, digital marketing, IT training, and graphic design — with what each includes and indicative timelines and prices.",
+      "List the services Infobytes Nepal sells — web design and development, SEO, digital marketing, IT training, and graphic design — with what each includes and indicative timelines.",
     inputSchema: noArgs,
     execute: async () => listServices(),
   },
@@ -141,7 +141,7 @@ export const mcpTools: McpTool[] = [
     name: "list_faqs",
     title: "List FAQs",
     description:
-      "Get answered questions about pricing, timelines, process, and support, with the indicative rupee ranges the company quotes publicly.",
+      "Get answered questions about pricing, timelines, process, and support. Prices are not published; every project is quoted.",
     inputSchema: {
       type: "object",
       properties: {

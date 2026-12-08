@@ -272,15 +272,20 @@ select {
   animation-play-state: paused;
 }
 
-/* ---------- Custom cursor ---------- */
+/* ---------- Pointer ----------
+   Tailwind 4 resets buttons to the arrow cursor. Links already show the hand;
+   this makes every other clickable control match. */
 
-@media (pointer: fine) {
-  .custom-cursor-enabled,
-  .custom-cursor-enabled body,
-  .custom-cursor-enabled *,
-  .custom-cursor-enabled *::before,
-  .custom-cursor-enabled *::after {
-    cursor: none !important;
+@layer base {
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  summary,
+  select,
+  label[for],
+  input[type="submit"],
+  input[type="checkbox"],
+  input[type="radio"] {
+    cursor: pointer;
   }
 }
 

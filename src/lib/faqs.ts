@@ -21,21 +21,21 @@ export type FaqGroup = {
 };
 
 /**
- * Indicative market ranges in Nepal, used across the pricing answers.
- * Kept in one place so every number on the page stays consistent.
+ * No answer gives a price: in December 2026 the owner asked for none to be
+ * published. Cost answers say what decides the price and offer a quotation.
  */
 export const faqGroups: FaqGroup[] = [
   {
     id: "pricing",
     title: "Costs & budgets in Nepal",
     intro:
-      "Real, indicative price ranges for websites, apps, software, and marketing in Nepal, plus what actually moves the number up or down.",
+      "What decides the cost of websites, apps, software, and marketing in Nepal, and how to get quotations you can compare.",
     faqs: [
       {
         id: "website-cost-nepal-2026",
         question: "How much does a website cost in Nepal in 2026?",
         answer:
-          "In 2026, a simple professional business website in Nepal typically costs around NPR 50,000 to NPR 150,000, a custom designed website with a content management system and proper SEO structure usually costs around NPR 100,000 to NPR 250,000, and larger custom web platforms generally start above NPR 250,000 and are quoted by scope.",
+          "A website in Nepal is priced by its scope. A short business website costs the least, a custom designed site with a content management system costs more, and an online store or web platform costs the most. Tell us what you need and we send a free written quotation.",
         more: [
           "The number moves on five things: how many pages you need, whether the design is custom or template based, the features involved (forms, bookings, dashboards, payments, multi language), how much content and SEO work is included, and the level of ongoing support after launch.",
           "Budget one more line that many quotes leave out: domain and hosting are recurring yearly costs, and content (photos, product details, and written copy) takes real time whether you produce it or pay someone to. A website that loads fast, ranks, and brings inquiries is usually worth more than the cheapest quote you can find.",
@@ -49,7 +49,7 @@ export const faqGroups: FaqGroup[] = [
         id: "ecommerce-website-cost-nepal",
         question: "How much does an ecommerce website cost in Nepal?",
         answer:
-          "A basic online store in Nepal typically costs around NPR 80,000 to NPR 200,000, while a custom ecommerce build with local payment gateways, inventory sync, delivery integration, and a proper admin panel usually ranges from around NPR 200,000 to NPR 500,000.",
+          "An online store in Nepal is priced by its scope. A basic store with a small catalogue costs the least, and the price rises with local payment gateways, inventory sync, delivery integration, and a full admin panel. The written quotation is free.",
         more: [
           "Cost rises with the catalogue size, product variations (size, colour, weight), whether you need multi vendor or multi branch stock, and how many integrations you want: eSewa, Khalti, Fonepay, ConnectIPS, courier partners, accounting, or a POS.",
           "Also plan for running costs: payment gateway transaction fees, hosting that can handle traffic spikes during festive campaigns, and someone to manage products and orders daily. An online store is an operation, not just a build.",
@@ -62,7 +62,7 @@ export const faqGroups: FaqGroup[] = [
         id: "mobile-app-cost-nepal",
         question: "How much does a mobile app cost in Nepal in 2026?",
         answer:
-          "A small, focused mobile app or PWA in Nepal generally starts from around NPR 150,000, mid range apps with user accounts, dashboards, and several core features commonly range from around NPR 300,000 to NPR 800,000, and complex apps with payments, live tracking, or heavy integrations are quoted above that based on scope.",
+          "A mobile app in Nepal is priced by its features. A small, focused app or PWA costs the least, an app with user accounts and dashboards costs more, and one with payments, live tracking, or heavy integrations costs the most. The written quotation is free.",
         more: [
           "Most business apps also need a web backend and an admin panel, which should be counted in the budget from day one rather than discovered halfway through.",
           "Add the recurring items: Google Play has a one time developer fee and the Apple Developer Program is billed yearly, plus server, notification, and map or SMS service costs depending on what the app does.",
@@ -76,7 +76,7 @@ export const faqGroups: FaqGroup[] = [
         id: "custom-software-cost-nepal",
         question: "How much does custom software, a CRM, or an ERP cost in Nepal?",
         answer:
-          "A focused first version of custom software in Nepal (one department, a clear workflow, a working admin panel) typically ranges from around NPR 200,000 to NPR 600,000, while multi department systems that connect sales, inventory, service, accounts, and reporting generally range from around NPR 600,000 upward and are quoted by module.",
+          "Custom software in Nepal is quoted by module. A focused first version (one department, a clear workflow, a working admin panel) costs much less than a system that connects sales, inventory, service, accounts, and reporting. The written quotation is free.",
         more: [
           "Custom software is priced by workflow complexity, number of user roles, integrations with existing tools, and the reporting you need, not by page count.",
           "The most reliable way to control the cost is to build the highest value module first, put it in real use, and expand from what the team actually needs after a few months of usage.",
@@ -91,7 +91,7 @@ export const faqGroups: FaqGroup[] = [
         id: "seo-cost-nepal",
         question: "How much does SEO cost per month in Nepal?",
         answer:
-          "Ongoing SEO in Nepal typically costs around NPR 45,000 to NPR 80,000 per month for a small or mid sized business, with competitive national keywords and larger content programmes priced higher. A one time SEO audit and technical fix up usually falls between NPR 20,000 and NPR 60,000.",
+          "Monthly SEO in Nepal is priced by how competitive your keywords are, how much content is produced, and the condition your website is in today. A one time SEO audit and technical fix up is quoted separately. The written quotation is free.",
         more: [
           "What you are paying for each month is a mix of technical fixes, on page optimisation, content, internal linking, Google Business Profile work, and reporting. A monthly retainer that includes no content production rarely moves rankings.",
           "Treat any package that promises guaranteed rankings for a fixed low fee with caution. That is not how search works, and the shortcuts used to fake it can damage a site.",
@@ -102,9 +102,9 @@ export const faqGroups: FaqGroup[] = [
         id: "digital-marketing-cost-nepal",
         question: "How much does digital marketing cost per month in Nepal?",
         answer:
-          "Social media and digital marketing management in Nepal generally costs around NPR 15,000 to NPR 40,000 per month for content, scheduling, and campaign management, and this is separate from your advertising budget, which is paid directly to Meta or Google.",
+          "Digital marketing in Nepal is usually charged as a monthly management fee for content, scheduling, and campaigns, based on how much is produced and how many channels are run. Your advertising budget is separate and is paid directly to Meta or Google.",
         more: [
-          "For advertising itself, a realistic starting budget for Facebook and Instagram in Nepal is around NPR 10,000 to NPR 50,000 per month, and Google Ads usually needs a similar or larger budget because clicks are bought by keyword competition.",
+          "For advertising itself, start with an amount you can keep up for a few months, so the platform has enough data to learn from. Google Ads often needs a larger budget than Facebook and Instagram because clicks are bought by keyword competition.",
           "Photo and video production, if you need it, is quoted separately. Good creative usually affects results more than a small increase in ad spend.",
         ],
         links: [
@@ -116,7 +116,7 @@ export const faqGroups: FaqGroup[] = [
         id: "domain-hosting-cost-nepal",
         question: "How much do domain and hosting cost per year in Nepal?",
         answer:
-          "A .com domain generally costs around NPR 1,500 to NPR 2,500 per year, .com.np domains are issued free of cost through Nepal's national registry subject to document verification, and hosting typically runs around NPR 3,000 to NPR 12,000 per year on shared plans or roughly NPR 12,000 to NPR 60,000 per year on cloud and VPS setups.",
+          "A .com domain and website hosting are both paid yearly to the provider, and a .com.np domain is issued free through Nepal's national registry once your documents are verified. Shared hosting costs the least, and cloud or VPS hosting costs more.",
         more: [
           "Hosting choice should follow traffic and risk, not price alone. A brochure website is fine on shared hosting; an online store or a system your staff depend on daily belongs on cloud hosting with backups and room to scale.",
           "Always register the domain in your own company's name and keep the registrar login yourself. It is the single most common thing businesses in Nepal lose access to when they change agencies.",
@@ -126,7 +126,7 @@ export const faqGroups: FaqGroup[] = [
         id: "website-maintenance-cost",
         question: "How much does website maintenance cost?",
         answer:
-          "Website maintenance in Nepal typically costs around NPR 2,000 to NPR 10,000 per month, or roughly NPR 20,000 to NPR 100,000 per year, depending on how often content changes and whether the site is a brochure website, an online store, or a business system.",
+          "Website maintenance is priced by how often the content changes and what kind of site it is. A brochure website costs the least to maintain, and an online store or a business system costs more. The written quotation is free.",
         more: [
           "Maintenance normally covers updates and security patches, backups, uptime checks, small content changes, and bug fixes. Larger new features are quoted separately as improvements.",
           "Skipping maintenance is usually more expensive than paying for it. Outdated plugins and unpatched systems are the most common cause of hacked websites in Nepal.",
@@ -136,7 +136,7 @@ export const faqGroups: FaqGroup[] = [
         id: "logo-branding-cost-nepal",
         question: "How much does a logo or brand identity cost in Nepal?",
         answer:
-          "A professional logo in Nepal typically costs around NPR 10,000 to NPR 30,000, and a fuller brand identity (logo, colour system, typography, stationery, and social media templates) with usage guidelines usually ranges from around NPR 40,000 to NPR 120,000.",
+          "A single logo costs less than a full brand identity, which also includes a colour system, typography, stationery, social media templates, and usage guidelines. The price depends on how much of that you need, and the written quotation is free.",
         more: [
           "The difference is not drawing time; it is whether you receive a single image or a complete system your team can apply consistently across a website, packaging, documents, and campaigns without redesigning something every week.",
           "Always confirm you are receiving source files and full ownership, not just exported PNGs.",
@@ -504,7 +504,7 @@ export const faqGroups: FaqGroup[] = [
         id: "ad-budget-nepal",
         question: "What is a realistic monthly ad budget in Nepal?",
         answer:
-          "For Facebook and Instagram, a realistic starting budget in Nepal is around NPR 10,000 to NPR 50,000 per month; Google Ads usually needs a similar or larger budget because cost per click depends on keyword competition. Management fees are charged separately from the ad spend itself.",
+          "A realistic ad budget is one you can keep up for a few months and that brings in enough clicks and enquiries to learn from. Google Ads often needs more than Facebook and Instagram because cost per click depends on keyword competition. Management fees are charged separately from the ad spend itself.",
         more: [
           "Spend enough for the platform to learn. Very small budgets spread across many campaigns rarely produce usable data. One well targeted campaign beats five underfunded ones.",
           "Before scaling spend, make sure the destination converts. Paying to send traffic to a slow or unclear page is the most common way marketing budgets are wasted.",
@@ -740,7 +740,7 @@ export const faqGroups: FaqGroup[] = [
         answer:
           "It depends on the category and the size. Medical software in Nepal spans four different price bands (a retail billing package, a pharmacy system, a clinic or polyclinic system, and a hospital management system), with laboratory systems priced on a different axis again, which is why no single figure is meaningful. ClinicNP is quoted by clinic size and which modules you switch on, and it is licensed by users and counters rather than per patient or per bill.",
         more: [
-          "For a build-versus-buy comparison, the honest reference is our published custom software range: a focused first version typically runs from around NPR 200,000 to NPR 600,000, and multi department systems generally start around NPR 600,000. A clinic system with billing, batch-level stock, doctor payouts, sample tracking, fiscal-year rollover, and offline operation is not a focused first version, so adopting a product is substantially cheaper than commissioning the equivalent.",
+          "A clinic system with billing, batch-level stock, doctor payouts, sample tracking, fiscal-year rollover, and offline operation is a large build, so adopting a product is substantially cheaper than commissioning the equivalent.",
           "Ask for any quotation split into one-time implementation and recurring annual cost as two separate totals. The charges most often missing from the first number are service catalogue and rate cleanup, extra print layouts, training for roles nobody counted, and data migration beyond the active patient list.",
         ],
         links: [
@@ -792,7 +792,7 @@ export const faqGroups: FaqGroup[] = [
         id: "specialty-clinic-software",
         question: "Is there clinic software for dental, derma, and other specialty clinics in Nepal?",
         answer:
-          "Yes. ClinicNP by Infobytes Nepal runs the shared core every specialty clinic needs, patients, visits, appointments, doctor shares, outside-lab work, pharmacy stock, and one bill, and is used by dental, dermatology, aesthetic, physiotherapy, pediatric, and neuromodulation clinics. Each specialty page says what fits and what does not, such as the absence of a dental tooth chart.",
+          "Yes. ClinicNP by Infobytes Nepal covers what every specialty clinic needs: patients, visits, appointments, doctor shares, outside-lab work, pharmacy stock, and one bill. It suits dental, dermatology, aesthetic, physiotherapy, pediatric, and neuromodulation clinics. Dental clinics have their own edition, ClinicNP Dental, with a tooth chart.",
         more: [
           "The differences between specialties sit in specific places. A dental clinic needs dental-lab jobs reconciled against what each lab charges; a derma clinic needs its dispensary on the same bill as the consultation; an aesthetic clinic needs injectables traced by batch to the patient; a physio or neuromodulation clinic needs to see patients who stop coming mid-course; a pediatric clinic needs infant ages that stay correct and vaccines controlled by batch and expiry.",
         ],

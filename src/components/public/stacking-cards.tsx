@@ -1,3 +1,5 @@
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import CmsImage from "@/components/public/cms-image";
 import Reveal from "@/components/public/reveal";
 import { stackingCards } from "@/lib/content";
@@ -24,6 +26,19 @@ type StackProduct = {
 
 function productForCard(products: StackProduct[], productName: string) {
   return products.find((product) => product.name.toLowerCase() === productName.toLowerCase());
+}
+
+/** Goes to the page that answers the category search, which most visitors know before the product name. */
+function CardLink({ card, className }: { card: (typeof stackingCards)[number]; className: string }) {
+  return (
+    <Link
+      href={card.href}
+      className={`focus-ring group inline-flex items-center gap-2 rounded font-semibold text-primary-blue ${className}`}
+    >
+      {card.linkLabel}
+      <ArrowRight size={16} className="shrink-0 transition group-hover:translate-x-1" />
+    </Link>
+  );
 }
 
 function StackCard({ card, index, product }: { card: (typeof stackingCards)[number]; index: number; product?: StackProduct }) {
@@ -55,6 +70,7 @@ function StackCard({ card, index, product }: { card: (typeof stackingCards)[numb
         <div className="max-w-2xl">
           <h2 className="text-3xl font-semibold tracking-normal text-deep-navy md:text-5xl">{card.title}</h2>
           <p className="mt-6 text-lg leading-8 text-dark-text/76 md:text-xl">{card.description}</p>
+          <CardLink card={card} className="mt-6" />
         </div>
       </div>
     </article>
@@ -99,6 +115,7 @@ export default function StackingCards({ products }: { products: StackProduct[] }
                 ) : null}
                 <h3 className="mt-7 text-2xl font-semibold text-deep-navy">{card.title}</h3>
                 <p className="mt-4 leading-7 text-dark-text/74">{card.description}</p>
+                <CardLink card={card} className="mt-5" />
               </article>
             </Reveal>
           );

@@ -4,6 +4,7 @@ import { ArrowRight } from "lucide-react";
 import InternalLinkHub from "@/components/public/internal-links";
 import ProductLogo from "@/components/public/product-logo";
 import Reveal from "@/components/public/reveal";
+import { productCategories } from "@/lib/content";
 import { getProducts } from "@/lib/data";
 import { basicPageMetadata } from "@/lib/seo";
 
@@ -32,7 +33,7 @@ export default async function ProductsPage() {
       <div className="mx-auto max-w-7xl">
         <Reveal className="max-w-3xl">
           <p className="text-sm font-semibold uppercase text-primary-blue">Our Products</p>
-          <h1 className="mt-4 text-4xl font-semibold text-deep-navy md:text-6xl">Focused digital products from Infobytes Nepal.</h1>
+          <h1 className="mt-4 text-4xl font-semibold text-deep-navy md:text-6xl">Business software made in Nepal.</h1>
           <p className="mt-6 text-lg leading-8 text-dark-text/74">
             Six systems we built, run, and support ourselves. ClinicNP runs clinics and their pharmacies, Nidanyo runs
             medical laboratories, Serviol runs field service teams, Purseol runs field sales, LeadRack keeps leads from
@@ -71,7 +72,14 @@ export default async function ProductsPage() {
                     Learn More
                   </span>
                 </div>
-                <h2 className="mt-8 text-3xl font-semibold text-deep-navy">{product.name}</h2>
+                <h2 className="mt-8 text-3xl font-semibold text-deep-navy">
+                  {product.name}
+                  {productCategories[product.slug] && (
+                    <span className="mt-1 block text-lg font-semibold text-primary-blue">
+                      {productCategories[product.slug].name}
+                    </span>
+                  )}
+                </h2>
                 <p className="mt-4 max-w-xl leading-7 text-dark-text/72">{product.shortDescription}</p>
                 <span className="mt-8 inline-flex items-center gap-2 font-semibold text-primary-blue">
                   Learn More

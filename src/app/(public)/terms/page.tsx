@@ -8,7 +8,7 @@ export async function generateMetadata(): Promise<Metadata> {
     route: "/terms",
     title: "Website Terms of Use | Infobytes Nepal",
     description:
-      "The terms for using the Infobytes Nepal website: indicative prices, how our content may be quoted, and the law that applies.",
+      "The terms for using the Infobytes Nepal website: quotations, how our content may be quoted, and the law that applies.",
   });
 }
 
@@ -16,7 +16,7 @@ export default function TermsPage() {
   return (
     <LegalDocument
       title="Website Terms of Use"
-      intro="The short version: use the site in good faith, treat prices here as a guide rather than an offer, and credit us if you quote us."
+      intro="The short version: use the site in good faith, ask us for a written quotation, and credit us if you quote us."
       updated={legalLastUpdated}
       sections={termsSections}
     />

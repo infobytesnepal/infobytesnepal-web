@@ -2505,19 +2505,19 @@ export const seoLandingPages = {
     path: "/website-cost-in-nepal",
     metaTitle: "Website Cost in Nepal: Pricing Guide | Infobytes Nepal",
     metaDescription:
-      "How much does a website cost in Nepal? A clear guide to website pricing, what affects it, and typical ranges, from Infobytes Nepal. Get a custom quote.",
+      "How much does a website cost in Nepal? A clear guide to what affects the price, what to ask, and how to compare quotes, from Infobytes Nepal. Free written quote.",
     ogTitle: "How Much Does a Website Cost in Nepal?",
     ogDescription:
-      "A practical guide to website pricing in Nepal: what affects cost, typical ranges, and how to get an accurate quote for your project.",
+      "A practical guide to website pricing in Nepal: what affects the cost, and how to get an accurate quote for your project.",
     keyword: "Website Cost in Nepal",
     heroTitle: "How Much Does a Website Cost in Nepal?",
     heroIntro:
-      "The honest answer is that website cost in Nepal depends on what you actually need. This guide explains what drives the price, the typical ranges for different kinds of websites, and how to get an accurate quote without paying for features you will never use.",
+      "The honest answer is that website cost in Nepal depends on what you actually need. This guide explains what drives the price, how different kinds of websites compare, and how to get an accurate quote without paying for features you will never use.",
     overview: {
       title: "What actually determines the cost of a website",
       paragraphs: [
         "There is no single price for a website in Nepal because a five page business website and a custom web platform are completely different projects. The real cost depends on the number of pages, whether the design is custom or template based, the features you need (forms, bookings, payments, dashboards), how much content and SEO work is involved, and the level of ongoing support.",
-        "As a rough guide, a simple, professional business website in Nepal typically ranges from around NPR 50,000 to NPR 150,000. A larger, custom designed website with more pages, stronger SEO structure, and a content management system usually ranges from around NPR 100,000 to NPR 250,000. Ecommerce stores and custom web applications with payments, dashboards, or complex logic generally start higher and are quoted based on scope. These are indicative market ranges, and your exact price depends on your requirements.",
+        "A simple, professional business website costs the least. A larger, custom designed website with more pages, stronger SEO structure, and a content management system costs more. Ecommerce stores and custom web applications with payments, dashboards, or complex logic cost the most and are quoted based on scope. Your exact price depends on your requirements, and the written quotation is free.",
         "The goal should not be the cheapest possible website, but the right scope for your business. A slightly stronger foundation that loads fast, ranks well, and brings inquiries usually pays for itself. Infobytes Nepal helps you decide what you genuinely need first, so the budget goes toward results rather than unnecessary features.",
       ],
     },
@@ -2605,7 +2605,7 @@ export const seoLandingPages = {
       {
         question: "How much does a website cost in Nepal?",
         answer:
-          "A simple professional business website in Nepal typically ranges from around NPR 50,000 to NPR 150,000, while larger custom websites usually range from around NPR 100,000 to NPR 250,000. Ecommerce and custom web applications are quoted based on scope. Your exact price depends on your specific requirements.",
+          "The cost of a website in Nepal depends on its scope. A simple business website costs the least, a larger custom website costs more, and ecommerce and custom web applications are quoted based on scope. Tell us what you need and we send a free written quotation.",
       },
       {
         question: "Why do website prices vary so much?",
@@ -2634,19 +2634,19 @@ export const seoLandingPages = {
     path: "/mobile-app-development-cost-in-nepal",
     metaTitle: "Mobile App Development Cost in Nepal | Infobytes Nepal",
     metaDescription:
-      "How much does mobile app development cost in Nepal? A clear guide to app pricing, what affects it, and typical ranges, from Infobytes Nepal. Get a quote.",
+      "How much does mobile app development cost in Nepal? A clear guide to what affects the price and how to plan a first version, from Infobytes Nepal. Get a quote.",
     ogTitle: "How Much Does Mobile App Development Cost in Nepal?",
     ogDescription:
-      "A practical guide to mobile app development pricing in Nepal: what drives the cost, typical ranges, and how to get an accurate quote.",
+      "A practical guide to mobile app development pricing in Nepal: what drives the cost, and how to get an accurate quote.",
     keyword: "Mobile App Development Cost in Nepal",
     heroTitle: "How Much Does Mobile App Development Cost in Nepal?",
     heroIntro:
-      "Mobile app cost in Nepal depends on what the app needs to do, who it is for, and how it will be built. This guide breaks down the real factors behind app pricing, typical ranges, and how to keep a first version affordable without wasting money.",
+      "Mobile app cost in Nepal depends on what the app needs to do, who it is for, and how it will be built. This guide breaks down the real factors behind app pricing and how to keep a first version affordable without wasting money.",
     overview: {
       title: "What drives the cost of a mobile app",
       paragraphs: [
         "A mobile app's cost is mostly about scope and complexity. A simple app with a few screens and basic features is very different from an app with user accounts, payments, real time updates, an admin dashboard, and integrations. Whether you need Android, iOS, both, or a progressive web app (PWA) also changes the price, as does whether an admin panel and backend are required.",
-        "As an indicative guide, a small, focused app or PWA in Nepal often starts from around NPR 150,000, mid range apps with accounts, dashboards, and several core features commonly range from around NPR 300,000 to NPR 800,000, and larger, complex apps are quoted higher based on scope. Most business apps also need a web backend and admin panel, which should be counted in the budget. These are market level ranges, and your exact quote depends on the feature set.",
+        "A small, focused app or PWA costs the least. An app with accounts, dashboards, and several core features costs more, and larger, complex apps are quoted based on scope. Most business apps also need a web backend and admin panel, which should be counted in the budget. Your exact quote depends on the feature set.",
         "The smartest approach is usually to launch a focused first version that solves one clear problem well, then expand based on real usage. Infobytes Nepal helps you decide whether you even need a native app or whether a PWA or responsive web platform is faster and cheaper, so you invest in the right thing first.",
       ],
     },
@@ -2734,7 +2734,7 @@ export const seoLandingPages = {
       {
         question: "How much does mobile app development cost in Nepal?",
         answer:
-          "A small focused app or PWA in Nepal often starts from around NPR 150,000, while mid range apps with accounts, dashboards, and several features commonly range from around NPR 300,000 to NPR 800,000. Complex apps are quoted higher based on scope. Your exact cost depends on the features you need.",
+          "The cost of a mobile app in Nepal depends on its features. A small, focused app or PWA costs the least, an app with accounts, dashboards, and several features costs more, and complex apps are quoted based on scope. Tell us what the app should do and we send a free written quotation.",
       },
       {
         question: "What makes an app more expensive?",

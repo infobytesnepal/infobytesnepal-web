@@ -34,9 +34,9 @@ export type SeedPost = {
 export const postSeeds: SeedPost[] = [
   {
     slug: "how-much-does-a-website-cost-in-nepal",
-    title: "What a website actually costs in Nepal, and what moves the price",
+    title: "Website cost in Nepal: what moves the price",
     excerpt:
-      "Real ranges for a business site, a custom build, and an online store in Nepal, plus the five things that decide which end of the range you land on.",
+      "What decides the cost of a business site, a custom build, or an online store in Nepal, how long each takes, and what to ask before you sign.",
     coverImage: "/assets/home/website-and-software-development-cost-in-nepal.jpg",
     coverAlt: "A developer at Infobytes Nepal preparing a written website quotation for a client in Nepal",
     category: "Web Development",
@@ -45,29 +45,29 @@ export const postSeeds: SeedPost[] = [
     publishedAt: "2026-07-14",
     updatedAt: "2026-08-04",
     readTime: 7,
-    metaTitle: "What a Website Costs in Nepal in 2026 | Infobytes Nepal",
+    metaTitle: "Website Cost in Nepal: What Moves the Price | Infobytes Nepal",
     metaDescription:
-      "Real website price ranges in Nepal for 2026, what pushes the number up or down, and the recurring costs most quotations leave out.",
+      "What pushes the cost of a website in Nepal up or down, how long each kind takes, and the recurring costs most quotations leave out.",
     body: [
       {
         type: "p",
-        text: "The first question in almost every first call is some version of this one, and the honest answer is a range rather than a number. Here is where that range sits in 2026, and what actually decides where in it you land.",
+        text: "The first question in almost every first call is some version of this one, and the honest answer depends on what you need built. Here is what decides the cost, and how long each kind of website usually takes.",
       },
-      { type: "h2", text: "The ranges", id: "the-ranges" },
+      { type: "h2", text: "What each kind of website involves", id: "kinds-of-website" },
       {
         type: "table",
-        caption: "Indicative website prices in Nepal in 2026",
-        head: ["What you need", "Price", "Timeline"],
+        caption: "Website types in Nepal, from the simplest to the most involved",
+        head: ["What you need", "What adds to the cost", "Timeline"],
         rows: [
-          ["Simple business website", "NPR 50,000 to 150,000", "2 to 4 weeks"],
-          ["Custom design with a CMS", "NPR 100,000 to 250,000", "4 to 8 weeks"],
-          ["Online store", "NPR 80,000 to 200,000", "4 to 8 weeks"],
-          ["Custom web platform", "From NPR 250,000", "8 to 16 weeks"],
+          ["Simple business website", "Number of pages, and who writes the content", "2 to 4 weeks"],
+          ["Custom design with a CMS", "Design work, page types, and SEO structure", "4 to 8 weeks"],
+          ["Online store", "Catalogue size, payment gateways, and delivery", "4 to 8 weeks"],
+          ["Custom web platform", "User roles, dashboards, and integrations", "8 to 16 weeks"],
         ],
       },
       {
         type: "p",
-        text: "Those are build costs. Domain and hosting are separate and recur every year, and a payment gateway takes a cut of every transaction. Any quotation that does not mention them is not finished.",
+        text: "Those decide the build cost. Domain and hosting are separate and recur every year, and a payment gateway takes a cut of every transaction. Any quotation that does not mention them is not finished.",
       },
       { type: "h2", text: "What moves the number", id: "what-moves-the-number" },
       {
@@ -83,7 +83,7 @@ export const postSeeds: SeedPost[] = [
       { type: "h3", text: "The cheapest quote is rarely the cheapest project", id: "cheapest-quote" },
       {
         type: "p",
-        text: "A site built without a content structure has to be rebuilt when you want to rank, and a rebuild costs more than doing it once. Ask what happens when you need a new section in a year. The answer tells you what you are really buying. Our [full pricing guide](/website-cost-in-nepal) breaks this down further.",
+        text: "A site built without a content structure has to be rebuilt when you want to rank, and a rebuild costs more than doing it once. Ask what happens when you need a new section in a year. The answer tells you what you are really buying. Our [website cost guide](/website-cost-in-nepal) breaks this down further.",
       },
       {
         type: "quote",
@@ -103,7 +103,7 @@ export const postSeeds: SeedPost[] = [
       },
       {
         type: "p",
-        text: "If you want the numbers for your own project rather than a range, send us the requirement. The first conversation and the written quotation are free.",
+        text: "If you want the numbers for your own project, send us the requirement. The first conversation and the written quotation are free.",
       },
     ],
   },
@@ -159,7 +159,7 @@ export const postSeeds: SeedPost[] = [
       { type: "h2", text: "What a first version should look like", id: "first-version" },
       {
         type: "p",
-        text: "Not everything at once. A focused first version covers one department, with the workflow, the roles, and the two or three reports that matter. That typically runs NPR 200,000 to 600,000 and takes 6 to 12 weeks, delivered module by module so your team is using part of it while the rest is being built.",
+        text: "Not everything at once. A focused first version covers one department, with the workflow, the roles, and the two or three reports that matter. That typically takes 6 to 12 weeks, delivered module by module so your team is using part of it while the rest is being built.",
       },
       {
         type: "ul",

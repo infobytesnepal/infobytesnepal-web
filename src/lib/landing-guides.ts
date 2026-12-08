@@ -50,7 +50,16 @@ const W = {
   complaints: "customer-complaint-management-in-nepal-how-businesses-can-respond-faster-and-build-trust",
   fieldService: "field-service-management-software-in-nepal-a-practical-guide-for-businesses",
   fieldSales: "field-sales-management-software-in-nepal-a-practical-guide-for-growing-businesses",
+  clinicPharmacyLab: "clinic-management-software-in-nepal-one-system-for-clinic-pharmacy-and-lab",
+  clinicCost: "clinic-software-cost-in-nepal-what-affects-the-price",
+  pharmacyStock: "pharmacy-stock-and-billing-system-in-nepal-a-practical-guide",
+  labSigns: "laboratory-management-software-in-nepal",
   barcodeSamples: "barcode-sample-tracking-software-nepal-a-practical-guide-for-laboratories",
+  openClinic: "how-to-open-a-clinic-in-nepal",
+  openPharmacy: "how-to-open-a-pharmacy-in-nepal",
+  comNpDomain: "how-to-register-com-np-domain-in-nepal",
+  electronicBilling: "electronic-billing-in-nepal-ird-approved-software",
+  aiAnswers: "how-to-show-up-in-google-ai-answers-nepal",
 } as const;
 
 /** Local search basics, shared by every city page in the web cluster. */
@@ -59,7 +68,7 @@ const cityWebGuides = [W.googleBusinessProfile, W.localSeoChecklist, W.websiteCo
 export const landingGuides: Record<string, readonly string[]> = {
   // Web cluster
   "/web-development-company-in-nepal": [W.chooseWebCompany, W.websiteCost, W.visitorsToCustomers, W.slowOnMobileData],
-  [webServicesHubPath]: [W.chooseWebCompany, W.websiteCost, W.mobileResponsive, W.maintenanceChecklist],
+  [webServicesHubPath]: [W.comNpDomain, W.chooseWebCompany, W.websiteCost, W.mobileResponsive, W.maintenanceChecklist],
   "/web-design-company-in-nepal": [W.mobileResponsive, W.visitorsToCustomers, W.chooseWebCompany, W.slowOnMobileData],
   "/web-design-company-in-kathmandu": cityWebGuides,
   "/web-design-company-in-lalitpur": cityWebGuides,
@@ -68,15 +77,15 @@ export const landingGuides: Record<string, readonly string[]> = {
   "/web-design-company-in-chitwan": cityWebGuides,
   "/web-design-company-in-butwal": cityWebGuides,
   "/web-design-company-in-biratnagar": cityWebGuides,
-  "/website-cost-in-nepal": [W.websiteCost, W.chooseWebCompany, W.maintenanceChecklist],
+  "/website-cost-in-nepal": [W.websiteCost, W.comNpDomain, W.chooseWebCompany, W.maintenanceChecklist],
   "/website-maintenance-services-in-nepal": [W.maintenanceChecklist, W.slowOnMobileData, W.notRanking],
   "/ecommerce-website-development-nepal": [W.visitorsToCustomers, W.slowOnMobileData, W.websiteCost],
   "/wordpress-development-company-in-nepal": [W.maintenanceChecklist, W.slowOnMobileData, W.chooseWebCompany],
   "/ui-ux-design-company-in-nepal": [W.visitorsToCustomers, W.mobileResponsive],
 
   // Marketing cluster
-  "/seo-company-in-nepal": [W.notRanking, W.seoTimeline, W.localSeoChecklist, W.googleBusinessProfile],
-  "/digital-marketing-company-in-nepal": [W.marketingBudget, W.seoForSmallBusiness, W.googleBusinessProfile],
+  "/seo-company-in-nepal": [W.aiAnswers, W.notRanking, W.seoTimeline, W.localSeoChecklist, W.googleBusinessProfile],
+  "/digital-marketing-company-in-nepal": [W.aiAnswers, W.marketingBudget, W.seoForSmallBusiness, W.googleBusinessProfile],
   "/digital-marketing-agency-in-kathmandu": [W.marketingBudget, W.googleBusinessProfile, W.localSeoChecklist],
   "/social-media-marketing-agency-in-nepal": [W.marketingBudget, W.seoForSmallBusiness],
 
@@ -89,14 +98,22 @@ export const landingGuides: Record<string, readonly string[]> = {
   "/software-development-company-in-nepal": [W.customVsReadyMade, W.chooseItCompany, W.offSpreadsheets],
   "/business-automation-software-nepal": [W.processAutomation, W.manualVsAutomated, W.workflow, W.automationMeaning],
   "/crm-software-in-nepal": [W.crm, W.leadManagement],
-  "/erp-software-in-nepal": [W.erp, W.customVsReadyMade, W.offSpreadsheets],
-  "/pos-software-in-nepal": [W.pos, W.inventory],
+  "/erp-software-in-nepal": [W.erp, W.electronicBilling, W.customVsReadyMade, W.offSpreadsheets],
+  "/pos-software-in-nepal": [W.pos, W.electronicBilling, W.inventory],
   "/inventory-management-software-in-nepal": [W.inventory, W.pos],
   "/complaint-management-system-nepal": [W.complaints],
   "/service-crm-in-nepal": [W.complaints, W.fieldService],
   "/field-service-management-software-in-nepal": [W.fieldService],
-  "/lab-software-in-nepal": [W.barcodeSamples],
-  "/laboratory-information-management-system-nepal": [W.barcodeSamples],
+  "/lab-software-in-nepal": [W.labSigns, W.barcodeSamples],
+  "/laboratory-information-management-system-nepal": [W.barcodeSamples, W.labSigns],
+
+  // Clinic cluster
+  "/clinic-management-software-in-nepal": [W.openClinic, W.clinicPharmacyLab, W.clinicCost, W.pharmacyStock],
+  "/clinic-software-in-nepal": [W.openClinic, W.clinicPharmacyLab],
+  "/pharmacy-software-in-nepal": [W.openPharmacy, W.pharmacyStock],
+  "/clinic-and-pharmacy-software-in-nepal": [W.clinicPharmacyLab, W.pharmacyStock, W.openPharmacy],
+  "/best-clinic-management-software-in-nepal": [W.clinicPharmacyLab, W.clinicCost],
+  "/clinic-software-price-in-nepal": [W.clinicCost],
 };
 
 /** Every page that lists posts, so a blog publish can revalidate them. */

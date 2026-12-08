@@ -13,7 +13,7 @@ export function generateMetadata(): Metadata {
   const siteUrl = getCanonicalSiteUrl();
   const title = "IT Services in Nepal | Web, Software, SEO | Infobytes Nepal";
   const description =
-    "Websites, custom software, SEO, digital marketing, design, and IT training from one team in Nepal. See what each service includes and what it costs. Free quote.";
+    "Websites, custom software, SEO, digital marketing, design, and IT training from one team in Nepal. See what each service includes and get a free written quote.";
   const ogImage = "/assets/hero/infobytes-hero-fallback.webp";
 
   return {
@@ -155,7 +155,7 @@ export default function ServicesPage() {
               Get a free quote
             </Link>
             <Link href="/website-cost-in-nepal" className="focus-ring site-button-light inline-flex items-center justify-center gap-2 rounded-full px-7 py-3 font-semibold">
-              See what it costs
+              What affects the cost
             </Link>
           </div>
         </div>

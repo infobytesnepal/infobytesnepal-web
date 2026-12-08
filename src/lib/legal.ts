@@ -17,7 +17,8 @@ import { company, companyAddressLine } from "./company";
  *
  * The published text names no vendors on purpose: the stack is not something
  * the business wants advertised on its website.
- *   - no outbound email, no payment details, no visitor tracking cookies
+ *   - inquiries emailed to the team through a mail service: `lib/lead-alerts.ts`
+ *   - no payment details, no visitor tracking cookies
  *
  * If any of those change, this file has to change with them; a privacy policy
  * that describes a site that no longer exists is worse than a short one.
@@ -29,7 +30,7 @@ import { company, companyAddressLine } from "./company";
 
 export type LegalSection = { heading: string; paragraphs: string[]; list?: string[] };
 
-export const legalLastUpdated = "13 October 2026";
+export const legalLastUpdated = "8 December 2026";
 
 export const privacySections: LegalSection[] = [
   {
@@ -65,7 +66,8 @@ export const privacySections: LegalSection[] = [
   {
     heading: "Where your information is kept",
     paragraphs: [
-      "The website runs on a cloud hosting provider, and form submissions, including CVs, are stored in a managed database on servers in India. Only Infobytes Nepal staff with a login can see them.",
+      "The website runs on a cloud hosting provider, and form submissions, including CVs, are stored in a managed database on servers in India. Only Infobytes Nepal staff with a login can see them there.",
+      "When you send the contact, get started, or service inquiry form, a copy is also emailed to our team through an email delivery service, so we can reply quickly.",
     ],
   },
   {
@@ -106,7 +108,7 @@ export const termsSections: LegalSection[] = [
   {
     heading: "Prices and descriptions on this site",
     paragraphs: [
-      "Prices on this site are indicative ranges to help you plan. They are not offers. A price becomes binding only in a written quotation from us that you accept.",
+      "We do not publish prices on this site. A price becomes binding only in a written quotation from us that you accept.",
       "Pages about our products describe what they do. The exact scope, modules, price, and support for your organisation are agreed in writing before any work starts.",
     ],
   },

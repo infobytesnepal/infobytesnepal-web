@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { Check } from "lucide-react";
@@ -5,8 +6,12 @@ import Breadcrumbs, { breadcrumbSchema } from "@/components/public/breadcrumbs";
 import GetStartedButton from "@/components/public/get-started-button";
 import InternalLinkHub from "@/components/public/internal-links";
 import ProductLogo from "@/components/public/product-logo";
-import { productAgentProfiles, productFaqs, productSeoDefaults } from "@/lib/content";
+import { ProductScreens } from "@/components/public/product-showcase";
+import TrustedBy from "@/components/public/trusted-by";
+import { productAgentProfiles, productCategories, productFaqs, productSeoDefaults } from "@/lib/content";
+import { healthCustomers } from "@/lib/customers";
 import { getProductBySlug, getProducts } from "@/lib/data";
+import { productScreens } from "@/lib/product-showcase";
 import { getCanonicalSiteUrl } from "@/lib/utils";
 
 type Props = {
@@ -86,6 +91,9 @@ export default async function ProductDetailPage({ params }: Props) {
    */
   const profile = productAgentProfiles[product.slug];
   const faqs = productFaqs[product.slug] ?? [];
+  const category = productCategories[product.slug];
+  const screens = productScreens[product.slug] ?? [];
+  const isHealthcare = product.slug === "clinicnp" || product.slug === "nidanyo";
   const crumbs = [
     { name: "Home", href: "/" },
     { name: "Products", href: "/products" },
@@ -95,8 +103,21 @@ export default async function ProductDetailPage({ params }: Props) {
     {
       "@context": "https://schema.org",
       "@type": "SoftwareApplication",
+      // The category landing pages point at this id. See seo-landing-page.tsx.
+      "@id": `${productUrl}#software`,
       name: product.name,
       applicationCategory: "BusinessApplication",
+      applicationSubCategory: category?.name,
+      countriesSupported: "NP",
+      screenshot: screens.length
+        ? screens.map((screen) => ({
+            "@type": "ImageObject",
+            contentUrl: `${siteUrl}${screen.src}`,
+            width: screen.width,
+            height: screen.height,
+            caption: screen.caption,
+          }))
+        : undefined,
       operatingSystem: "Web, Android, iOS",
       description: product.shortDescription,
       url: productUrl,
@@ -166,12 +187,18 @@ export default async function ProductDetailPage({ params }: Props) {
           <Breadcrumbs crumbs={crumbs} />
           <section className="rounded-[32px] border border-primary-blue/12 bg-white p-7 shadow-[0_28px_90px_rgba(4,18,63,0.09)] md:p-12">
             <ProductLogo src={product.logoUrl} name={product.name} size="detail" priority />
-            <h1 className="mt-7 text-5xl font-semibold text-deep-navy md:text-7xl">{product.name}</h1>
+            {/* Brand and category in one heading: people search for the category. */}
+            <h1 className="mt-7 text-4xl font-semibold leading-tight text-deep-navy md:text-6xl">
+              {category ? `${product.name}: ${category.name} in Nepal` : product.name}
+            </h1>
             <p className="mt-6 max-w-3xl text-xl leading-9 text-dark-text/76">{product.shortDescription}</p>
             <div className="mt-9">
               <GetStartedButton interest={product.name} />
             </div>
           </section>
+          {screens.length > 0 && (
+            <ProductScreens screens={screens} productName={product.name} className="mt-14" />
+          )}
           <section className="mx-auto mt-12 max-w-3xl text-lg leading-9 text-dark-text/78">
             {product.fullDescription.split("\n").map((paragraph) => (
               <p key={paragraph} className="mb-6">
@@ -187,6 +214,23 @@ export default async function ProductDetailPage({ params }: Props) {
                 {product.name} module by module
               </h2>
               <p className="mt-4 max-w-3xl leading-7 text-dark-text/72">{profile.audience}</p>
+              {category && category.links.length > 0 && (
+                <p className="mt-4 max-w-3xl leading-7 text-dark-text/72">
+                  Read more:{" "}
+                  {category.links.map((link, index) => (
+                    <span key={link.href}>
+                      {index > 0 ? ", " : ""}
+                      <Link
+                        href={link.href}
+                        className="focus-ring rounded font-semibold text-primary-blue underline decoration-primary-blue/30 underline-offset-4"
+                      >
+                        {link.label}
+                      </Link>
+                    </span>
+                  ))}
+                  .
+                </p>
+              )}
               <div className="mt-8 grid gap-3 sm:grid-cols-2">
                 {profile.capabilities.map((capability) => (
                   <div
@@ -226,6 +270,7 @@ export default async function ProductDetailPage({ params }: Props) {
           {!profile && faqs.length === 0 && <div className="pb-16" />}
         </div>
       </article>
+      {isHealthcare && <TrustedBy customers={healthCustomers} heading="Healthcare organisations we work with" />}
       <InternalLinkHub
         sourcePath={productPath}
         heading={`Where ${product.name} fits with the rest of our work`}

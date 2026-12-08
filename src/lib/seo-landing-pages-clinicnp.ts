@@ -46,9 +46,8 @@ import type { SeoLandingPage } from "./seo-landing-pages";
  *
  * 1. Every FAQ answers in its first sentence. An answer engine lifts a
  *    sentence, not a section.
- * 2. Nothing claims a number we cannot stand behind. The only rupee figures
- *    here are the custom-software ranges the FAQ and the cost pages already
- *    publish. ClinicNP itself is quoted, and these pages say so.
+ * 2. No rupee figures. Product and service prices are not published, at the
+ *    owner's request (December 2026). ClinicNP is quoted, and these pages say so.
  */
 export const clinicnpSeoLandingPages = {
   clinicManagement: {
@@ -63,7 +62,7 @@ export const clinicnpSeoLandingPages = {
     keyword: "Clinic Management Software in Nepal",
     heroTitle: "Clinic Management Software in Nepal",
     heroIntro:
-      "Infobytes Nepal builds ClinicNP, a clinic and pharmacy management system for polyclinics, clinics, and medical centres across Nepal. It runs the front desk the way the day actually runs: patients and their visits, doctors and their shares, samples followed all the way to the report, medicines by batch and expiry, and one bill that carries all of it. Bikram Sambat on every screen and register, and the counter keeps working when the internet stops.",
+      "The front desk registers each patient once, puts the consultation, tests, and medicines on one bill, and closes the day with figures that match the cash drawer.",
     overview: {
       title: "Where a clinic's day is actually lost",
       paragraphs: [
@@ -221,7 +220,7 @@ export const clinicnpSeoLandingPages = {
       {
         question: "How much does ClinicNP cost?",
         answer:
-          "ClinicNP is quoted by the size of the clinic and the modules you switch on rather than sold at a list price, and it is substantially cheaper than commissioning the equivalent, which for custom software in Nepal typically starts around NPR 200,000 for a focused first version. Tell us your daily patient count, how many counters you bill from, whether you dispense medicines, and how many doctors take a share, and you get a written quotation at no charge.",
+          "ClinicNP is quoted by the size of the clinic and the modules you switch on rather than sold at a list price, and it is substantially cheaper than commissioning the equivalent as custom software. Tell us your daily patient count, how many counters you bill from, whether you dispense medicines, and how many doctors take a share, and you get a written quotation at no charge.",
       },
       {
         question: "How long does it take to get a clinic running on it?",
@@ -243,7 +242,7 @@ export const clinicnpSeoLandingPages = {
     keyword: "Pharmacy Software in Nepal",
     heroTitle: "Pharmacy Software in Nepal",
     heroIntro:
-      "ClinicNP by Infobytes Nepal is pharmacy software for medical shops, clinic dispensaries, and polyclinic pharmacies across Nepal. Stock is held per batch with its expiry, the oldest expiry leaves first, expired stock cannot be sold at all, and the counter sells by box, strip, or tablet with its own rate at each level. Bikram Sambat throughout, and it keeps billing when the internet stops.",
+      "It suits medical shops, clinic dispensaries, and polyclinic pharmacies. Purchases and supplier ledgers are in the same system, and every loss is recorded with a reason, so you can see what the month really cost.",
     overview: {
       title: "Stock is only an asset until the expiry date says otherwise",
       paragraphs: [
@@ -402,7 +401,7 @@ export const clinicnpSeoLandingPages = {
       {
         question: "How much does pharmacy software cost in Nepal?",
         answer:
-          "ClinicNP is quoted by counter count, user count, and the modules you switch on rather than sold at a list price. For comparison, commissioning custom software in Nepal typically starts around NPR 200,000 for a focused first version, so adopting an existing product is substantially cheaper. Tell us how many counters you bill from and roughly how many items you stock and you get a written quotation at no charge.",
+          "ClinicNP is quoted by counter count, user count, and the modules you switch on rather than sold at a list price. Adopting an existing product is substantially cheaper than commissioning custom software. Tell us how many counters you bill from and roughly how many items you stock and you get a written quotation at no charge.",
       },
       {
         question: "Is ClinicNP approved by the Inland Revenue Department for VAT billing?",
@@ -742,7 +741,7 @@ export const clinicnpSeoLandingPages = {
       {
         question: "Should we build our own instead?",
         answer:
-          "Rarely, for this. A focused first version of custom software in Nepal typically ranges from around NPR 200,000 to NPR 600,000, and a clinic system with billing, stock by batch, doctor shares, sample tracking, fiscal years, and offline operation is not a focused first version. Adopting an existing product is substantially cheaper and is running in weeks rather than quarters; building makes sense when your workflow genuinely has no product-shaped answer, and we will say so when that is the case.",
+          "Rarely, for this. A clinic system with billing, stock by batch, doctor shares, sample tracking, fiscal years, and offline operation is a large build. Adopting an existing product is substantially cheaper and is running in weeks rather than quarters; building makes sense when your workflow genuinely has no product-shaped answer, and we will say so when that is the case.",
       },
     ],
   },
@@ -766,7 +765,7 @@ export const clinicnpSeoLandingPages = {
         "The phrase covers four purchases that differ by more than an order of magnitude. A retail billing package for a dispensing counter is the cheapest thing on the shelf and has no patient in it. A pharmacy system adds batch, expiry, suppliers, and stock valuation. A clinic or polyclinic system adds the patient, the visit, doctors and their shares, diagnostics, and the counter around a laboratory. A hospital management system adds admissions, wards, IPD billing, and departments, and is the largest of the four by a wide margin. A laboratory information system is a different axis again, priced by test menu, analyser interfacing, and branches rather than by beds or counters. Asking what medical software costs in Nepal without naming the category is like asking what a vehicle costs.",
         "Inside the clinic category, the drivers that move a quotation most, roughly in order, are: how many users and billing counters need access, whether you are switching on the pharmacy half as well as the clinic half, how many doctors take a share and on how many different bases, how many services and diagnostics are in your catalogue and how clean that list currently is, how many outside laboratories you settle with, whether you host it yourself or we host it, and how much historical patient data you want brought in. Catalogue cleanup is the one that most often surprises buyers, because it is quoted as software and delivered as careful work: most clinics have never written their service list, their rates, and their doctor share arrangements down in one place, and setup is where that finally happens.",
         "The more useful way to read any quotation in this category is one-time cost against recurring cost. One-time covers implementation: loading services and rates, configuring the doctor share basis, entering opening stock by batch if the pharmacy half is on, laying out the invoice and OPD slip on your letterhead, importing the active patient list, configuring roles and billing permissions, and training each role on its own screens. Recurring covers the licence or subscription, hosting if we host it, support, and updates. A quotation that does not separate the two cannot be compared against one that does, and that is usually not an accident.",
-        "For the build-versus-buy comparison, the published range is the honest reference point: a focused first version of custom software in Nepal typically runs from around NPR 200,000 to NPR 600,000, and multi department systems generally start around NPR 600,000 and are quoted by module. A clinic system with billing, batch-level stock, doctor payouts, sample tracking, fiscal year rollover, and offline operation is not a focused first version. Adopting ClinicNP is quoted by clinic size and modules and is substantially cheaper than commissioning the equivalent, which is the usual reason clinics adopt rather than build.",
+        "On build versus buy: a clinic system with billing, batch-level stock, doctor payouts, sample tracking, fiscal year rollover, and offline operation is a large thing to commission from scratch. Adopting ClinicNP is quoted by clinic size and modules and is substantially cheaper than commissioning the equivalent, which is the usual reason clinics adopt rather than build.",
       ],
     },
     problems: [
@@ -874,7 +873,7 @@ export const clinicnpSeoLandingPages = {
       {
         question: "How much does clinic software cost in Nepal?",
         answer:
-          "Clinic software in Nepal is quoted by users, billing counters, and which modules you switch on rather than sold at a list price, because two clinics with the same patient count can need very different systems. As a reference point for build versus buy, a focused first version of custom software in Nepal typically runs from around NPR 200,000 to NPR 600,000, and adopting an existing product such as ClinicNP is substantially cheaper than commissioning the equivalent.",
+          "Clinic software in Nepal is quoted by users, billing counters, and which modules you switch on rather than sold at a list price, because two clinics with the same patient count can need very different systems. Adopting an existing product such as ClinicNP is substantially cheaper than commissioning the equivalent.",
       },
       {
         question: "Why does nobody publish a price for medical software in Nepal?",
@@ -904,7 +903,7 @@ export const clinicnpSeoLandingPages = {
       {
         question: "Is it cheaper to build our own clinic system?",
         answer:
-          "Almost never for a clinic. A focused first version of custom software in Nepal typically runs from around NPR 200,000 to NPR 600,000 and multi department systems start around NPR 600,000, and a clinic system with billing, batch-level stock, doctor payouts, sample tracking, fiscal year rollover, and offline operation is not a focused first version. Building makes sense when your workflow has no product-shaped answer, and we will tell you when that is genuinely the case.",
+          "Almost never for a clinic. A system with billing, batch-level stock, doctor payouts, sample tracking, fiscal year rollover, and offline operation is a large build. Building makes sense when your workflow has no product-shaped answer, and we will tell you when that is genuinely the case.",
       },
       {
         question: "Do you charge for the quotation or the first consultation?",
@@ -1036,7 +1035,7 @@ export const clinicnpSeoLandingPages = {
       {
         question: "How much does pharmacy software cost in Nepal?",
         answer:
-          "Pharmacy software in Nepal ranges from free billing tools to full dispensing systems, and the price difference is almost entirely about whether the software holds stock per batch with its own cost and expiry. ClinicNP is quoted by counters, users, and which modules you switch on rather than sold at a list price; for build-versus-buy comparison, a focused first version of custom software in Nepal typically runs from around NPR 200,000 to NPR 600,000.",
+          "Pharmacy software in Nepal ranges from free billing tools to full dispensing systems, and the price difference is almost entirely about whether the software holds stock per batch with its own cost and expiry. ClinicNP is quoted by counters, users, and which modules you switch on rather than sold at a list price.",
       },
       {
         question: "Is free pharmacy billing software good enough?",
