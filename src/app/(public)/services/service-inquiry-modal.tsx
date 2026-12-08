@@ -15,7 +15,7 @@ const textareaShellClass =
   "focus-within:ring-2 focus-within:ring-primary-blue/25 flex min-h-24 w-full items-start gap-3 rounded-xl border border-primary-blue/15 bg-white px-4 py-3";
 const textareaInputClass =
   "min-h-16 flex-1 resize-y border-0 bg-transparent p-0 text-sm font-medium text-dark-text outline-none placeholder:text-dark-text/45";
-const iconClass = "shrink-0 text-primary-blue";
+const iconClass = "shrink-0 text-dark-text/50";
 
 export default function ServiceInquiryModal() {
   const [isOpen, setIsOpen] = useState(false);
@@ -55,7 +55,6 @@ export default function ServiceInquiryModal() {
           <button
             type="button"
             onClick={() => setIsOpen(true)}
-            data-trail-anchor="top-center"
             className="focus-ring site-button-gradient mt-7 inline-flex items-center justify-center gap-2 rounded-[10px] px-6 py-3 font-semibold"
           >
             Inquire About Services
@@ -67,7 +66,7 @@ export default function ServiceInquiryModal() {
       <AnimatePresence>
         {isOpen && (
           <motion.div
-            className="fixed inset-0 z-[90] flex items-center justify-center bg-deep-navy/28 p-4"
+            className="fixed inset-0 z-[90] flex items-center justify-center bg-deep-navy/50 p-4"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -81,11 +80,11 @@ export default function ServiceInquiryModal() {
               aria-modal="true"
               aria-labelledby={titleId}
               tabIndex={-1}
-              className="max-h-[86dvh] w-full max-w-[34rem] overflow-y-auto rounded-2xl border border-white/55 bg-white p-4 shadow-[0_8px_24px_rgba(0,0,0,0.12)] md:p-5"
+              className="max-h-[86dvh] w-full max-w-[34rem] overflow-y-auto rounded-2xl bg-white p-4 shadow-[0_8px_24px_rgba(0,0,0,0.12)] md:p-5"
               style={{ width: "min(34rem, calc(100vw - 2rem))" }}
-              initial={{ y: 22, opacity: 0, scale: 0.98 }}
+              initial={{ y: 12, opacity: 0, scale: 0.98 }}
               animate={{ y: 0, opacity: 1, scale: 1 }}
-              exit={{ y: 18, opacity: 0, scale: 0.98 }}
+              exit={{ y: 8, opacity: 0, scale: 0.98 }}
               transition={{ duration: 0.2 }}
             >
               <div className="mb-3 flex items-start justify-between gap-4">

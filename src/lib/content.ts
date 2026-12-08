@@ -614,8 +614,8 @@ export const defaultPageContent = {
     tagline: "Infobytes Nepal",
     supportingText:
       "Infobytes Nepal Pvt. Ltd. is a Software Development and IT Company based in Nepal. We deliver for businesses across Nepal and Internationally.",
-    heroVideoUrl: "/assets/hero/infobytes-hero.mp4",
-    fallbackImageUrl: "/assets/hero/infobytes-hero-fallback.webp",
+    heroVideoUrl: "/assets/hero/infobytes-logo.mp4",
+    fallbackImageUrl: "/assets/hero/infobytes-logo-poster.webp",
   },
   aboutSection1: {
     title: "A Software Company from Nepal to the World.",
@@ -679,7 +679,7 @@ export const defaultPageContent = {
     title: "Tell us what is slowing you down",
     text: "Send us your requirement or just describe how the work happens today. We will come back with a scope, a price, and a timeline, free of charge.",
     whatsappNumber: "",
-    backgroundUrl: "/assets/hero/infobytes-contact-hero.mp4",
+    backgroundUrl: "/assets/hero/infobytes-logo.mp4",
   },
   privacy: {
     title: "Privacy Policy",

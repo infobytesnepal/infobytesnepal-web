@@ -113,12 +113,7 @@ export default async function TeamMemberPage({ params }: Props) {
             </Link>
           </nav>
 
-          <section className="mt-6 grid items-end gap-8 rounded-2xl border-2 border-transparent p-6 sm:p-8 md:grid-cols-[0.85fr_1.15fr] md:gap-10"
-            style={{
-              background:
-                "linear-gradient(160deg,#e8f1ff,#ffffff 55%,#e8fff3) padding-box, linear-gradient(140deg,#00bb5c,#19c0ff 60%,#0342c5) border-box",
-            }}
-          >
+          <section className="mt-6 grid items-end gap-8 overflow-hidden rounded-2xl bg-soft-blue px-6 pt-6 sm:px-8 sm:pt-8 md:grid-cols-[0.85fr_1.15fr] md:gap-10">
             <div className="relative mx-auto flex h-[300px] w-full max-w-[320px] items-end justify-center md:h-[360px]">
               <CmsImage
                 src={member.image}
@@ -129,21 +124,21 @@ export default async function TeamMemberPage({ params }: Props) {
                 className="h-[360px] w-auto object-contain object-bottom md:h-[420px]"
               />
             </div>
-            <div className="pb-2">
+            <div className="pb-8 md:self-center">
               <span className="eyebrow">Infobytes Nepal</span>
               <h1 className="mt-3 text-4xl font-semibold leading-tight text-deep-navy md:text-5xl">{member.name}</h1>
               <p className="mt-2 text-lg font-semibold text-primary-blue">{member.role}</p>
               <p className="mt-4 flex items-center gap-2 text-sm text-dark-text/65">
-                <MapPin size={15} className="text-primary-green" /> {member.location}
+                <MapPin size={15} className="text-dark-text/60" /> {member.location}
               </p>
               {member.email ? (
                 <a href={`mailto:${member.email}`} className="focus-ring mt-2 inline-flex items-center gap-2 text-sm text-dark-text/65 hover:text-primary-blue">
-                  <Mail size={15} className="text-primary-green" /> {member.email}
+                  <Mail size={15} className="text-dark-text/60" /> {member.email}
                 </a>
               ) : null}
               <div className="mt-5 flex flex-wrap gap-2">
                 {member.expertise.map((item) => (
-                  <span key={item} className="chip">{item}</span>
+                  <span key={item} className="chip !bg-white">{item}</span>
                 ))}
               </div>
             </div>

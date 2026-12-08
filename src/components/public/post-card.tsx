@@ -29,9 +29,7 @@ export default function PostCard({
   const meta = (
     <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-dark-text/58">
       {author && <span className="font-semibold text-deep-navy/75">{author.name}</span>}
-      <span aria-hidden="true">·</span>
       <time dateTime={post.publishedAt}>{formatPostDate(post.publishedAt)}</time>
-      <span aria-hidden="true">·</span>
       <span className="inline-flex items-center gap-1">
         <Clock size={12} aria-hidden="true" />
         {post.readTime} min read
@@ -40,26 +38,26 @@ export default function PostCard({
   );
 
   const pill = (
-    <span className="chip !py-1 !text-[0.7rem] !text-primary-blue">{post.category}</span>
+    <span className="text-sm font-semibold text-primary-blue">{post.category}</span>
   );
 
   if (variant === "feature") {
     return (
-      <article className="card-premium grid gap-0 overflow-hidden lg:grid-cols-[1.05fr_0.95fr]">
+      <article className="card-premium grid gap-0 overflow-hidden lg:grid-cols-[1.2fr_0.8fr]">
         <Link href={`/blog/${post.slug}`} className="focus-ring group block" tabIndex={-1} aria-hidden="true">
           <SectionImage
             src={post.coverImage}
             alt={post.coverAlt}
-            className="aspect-[16/10] h-full rounded-none border-0 lg:aspect-auto lg:min-h-[22rem]"
+            className="aspect-video h-full rounded-none border-0 lg:aspect-auto lg:min-h-[24rem]"
             sizes="(min-width: 1024px) 52vw, 100vw"
           />
         </Link>
         <div className="flex flex-col justify-center p-6 md:p-9">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="text-xs font-semibold text-primary-green">Latest</span>
+            <span className="text-xs font-semibold text-dark-text/60">Latest</span>
             {pill}
           </div>
-          <Heading className="mt-4 text-2xl font-semibold leading-tight text-deep-navy md:text-4xl">
+          <Heading className="mt-4 text-2xl font-semibold leading-tight text-deep-navy md:text-3xl">
             <Link href={`/blog/${post.slug}`} className="focus-ring rounded transition hover:text-primary-blue">
               {post.title}
             </Link>

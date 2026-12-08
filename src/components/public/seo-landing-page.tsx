@@ -134,18 +134,18 @@ export default function SeoLandingPage({ page }: { page: SeoLandingPageData }) {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schemas) }} />
       <main className="bg-white">
-        <section className="page-x brand-radial bg-white pb-16 pt-32 md:pb-20 md:pt-36">
+        <section className="page-x bg-white pb-16 pt-32 md:pb-20 md:pt-36">
           <div className="mx-auto max-w-7xl">
             <Breadcrumbs crumbs={crumbs} />
             <div className="max-w-4xl">
               <p className="text-sm font-semibold text-primary-blue">
-                {product ? `${product.name} by Infobytes Nepal` : "Infobytes Nepal Services"}
+                {product ? `${product.name} by Infobytes Nepal` : "Infobytes Nepal services"}
               </p>
               <h1 className="mt-4 text-4xl font-semibold leading-tight text-deep-navy md:text-6xl">{page.heroTitle}</h1>
               {/* The direct answer first, where there is one: see lib/product-showcase.ts. */}
               {answer ? (
                 <>
-                  <p className="mt-6 max-w-3xl text-lg font-medium leading-8 text-deep-navy">{answer.answer}</p>
+                  <p className="mt-6 max-w-3xl text-xl leading-8 text-deep-navy">{answer.answer}</p>
                   <p className="mt-4 max-w-3xl leading-7 text-dark-text/72">{page.heroIntro}</p>
                 </>
               ) : (
@@ -169,10 +169,10 @@ export default function SeoLandingPage({ page }: { page: SeoLandingPageData }) {
                 ) : (
                   <>
                     <Link href="/contact" className="focus-ring site-button rounded-[10px] px-6 py-3 text-center font-semibold">
-                      Discuss Your Requirement
+                      Discuss your requirement
                     </Link>
                     <Link href="/services" className="focus-ring site-button-light inline-flex items-center justify-center gap-2 rounded-[10px] px-6 py-3 font-semibold">
-                      View Services
+                      View services
                       <ArrowRight size={16} />
                     </Link>
                   </>
@@ -208,7 +208,7 @@ export default function SeoLandingPage({ page }: { page: SeoLandingPageData }) {
                 ))}
               </div>
               {contextual.length > 0 && (
-                <p className="mt-6 border-l-2 border-primary-green/50 pl-4 text-base leading-8 text-dark-text/72">
+                <p className="mt-6 border-l-2 border-primary-blue/30 pl-4 text-base leading-8 text-dark-text/72">
                   Worth reading alongside this:{" "}
                   {contextual.map((link, index) => (
                     <span key={link.href}>
@@ -221,16 +221,13 @@ export default function SeoLandingPage({ page }: { page: SeoLandingPageData }) {
                 </p>
               )}
             </article>
-            <aside className="rounded-2xl border border-primary-blue/12 bg-soft-blue/45 p-6">
+            <aside className="h-fit rounded-2xl bg-soft-blue p-6 md:p-8">
               <h2 className="text-2xl font-semibold text-deep-navy">
                 {product ? `Where ${product.audience} lose time` : "Common problems for Nepali businesses"}
               </h2>
               <div className="mt-6 grid gap-4">
                 {page.problems.map((problem) => (
-                  <div key={problem} className="flex gap-3 text-sm leading-6 text-dark-text/74">
-                    <span className="mt-1 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-white text-primary-green">
-                      <Check size={15} />
-                    </span>
+                  <div key={problem} className="border-t border-deep-navy/15 pt-4 leading-7 text-dark-text/76">
                     <p>{problem}</p>
                   </div>
                 ))}
@@ -241,13 +238,13 @@ export default function SeoLandingPage({ page }: { page: SeoLandingPageData }) {
 
         <section className="page-x bg-soft-blue/35 py-16 md:py-20">
           <div className="mx-auto max-w-7xl">
-            <p className="text-sm font-semibold text-primary-blue">{product ? "How it works" : "How We Help"}</p>
+            <p className="text-sm font-semibold text-primary-blue">{product ? "How it works" : "How we help"}</p>
             <h2 className="mt-3 max-w-3xl text-3xl font-semibold text-deep-navy md:text-5xl">
               {product ? `What ${product.name} does about it` : "How Infobytes Nepal solves these challenges"}
             </h2>
-            <div className="mt-8 grid gap-4 md:grid-cols-2">
+            <div className="mt-10 grid gap-x-12 gap-y-6 md:grid-cols-2">
               {page.solutions.map((solution) => (
-                <article key={solution} className="rounded-2xl border border-primary-blue/10 bg-white p-5">
+                <article key={solution} className="border-t border-deep-navy/15 pt-5">
                   <p className="leading-7 text-dark-text/74">{solution}</p>
                 </article>
               ))}
@@ -269,10 +266,10 @@ export default function SeoLandingPage({ page }: { page: SeoLandingPageData }) {
                     : "These areas can be shaped into a focused scope depending on your team, budget, timeline, and current workflow."}
                 </p>
               </div>
-              <div className="grid gap-3 sm:grid-cols-2">
+              <div className="grid gap-x-8 gap-y-3 sm:grid-cols-2">
                 {page.features.map((feature) => (
-                  <div key={feature} className="flex items-center gap-3 rounded-xl border border-primary-blue/10 bg-white px-4 py-3 text-sm font-semibold text-deep-navy">
-                    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-soft-green text-primary-green">
+                  <div key={feature} className="flex items-start gap-2 font-semibold leading-6 text-deep-navy">
+                    <span className="flex h-6 w-5 shrink-0 items-center text-primary-green">
                       <Check size={15} strokeWidth={2.4} />
                     </span>
                     {feature}
@@ -311,19 +308,19 @@ export default function SeoLandingPage({ page }: { page: SeoLandingPageData }) {
           </section>
         )}
 
-        <section className="page-x bg-soft-green/35 py-16 md:py-20">
+        <section className="page-x bg-soft-blue/35 py-16 md:py-20">
           <div className="mx-auto max-w-7xl">
             <p className="text-sm font-semibold text-primary-blue">Process</p>
             <h2 className="mt-3 text-3xl font-semibold text-deep-navy md:text-5xl">
               {product ? `Getting started with ${product.name}` : "A practical process from idea to improvement"}
             </h2>
             {/* Five steps squeezed into five columns left each one a narrow strip of text. */}
-            <div className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+            <div className="mt-10 grid gap-x-8 gap-y-10 md:grid-cols-2 lg:grid-cols-3">
               {page.process.map((step, index) => (
-                <article key={step.title} className="rounded-2xl border border-primary-blue/10 bg-white p-5">
-                  <p className="text-sm font-semibold text-primary-blue">{String(index + 1).padStart(2, "0")}</p>
+                <article key={step.title} className="border-t border-deep-navy/15 pt-5">
+                  <p className="text-sm font-semibold text-primary-blue">{index + 1}</p>
                   <h3 className="mt-3 text-xl font-semibold text-deep-navy">{step.title}</h3>
-                  <p className="mt-3 text-sm leading-6 text-dark-text/70">{step.text}</p>
+                  <p className="mt-3 leading-7 text-dark-text/72">{step.text}</p>
                 </article>
               ))}
             </div>
@@ -340,7 +337,7 @@ export default function SeoLandingPage({ page }: { page: SeoLandingPageData }) {
               <div className="mt-7 grid gap-4">
                 {page.reasons.map((reason) => (
                   <div key={reason} className="flex gap-3 leading-7 text-dark-text/74">
-                    <span className="mt-1 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-soft-green text-primary-green">
+                    <span className="mt-1 flex h-6 w-5 shrink-0 items-center text-primary-green">
                       <Check size={15} strokeWidth={2.4} />
                     </span>
                     <p>{reason}</p>
@@ -348,7 +345,7 @@ export default function SeoLandingPage({ page }: { page: SeoLandingPageData }) {
                 ))}
               </div>
             </article>
-            <article className="rounded-2xl border border-primary-blue/12 bg-soft-blue/45 p-6">
+            <article className="h-fit rounded-2xl bg-soft-blue p-6 md:p-8">
               <h2 className="text-2xl font-semibold text-deep-navy">Related services and products</h2>
               <div className="mt-6 grid gap-4">
                 {page.related.map((item) => (
@@ -369,9 +366,9 @@ export default function SeoLandingPage({ page }: { page: SeoLandingPageData }) {
           <div className="mx-auto max-w-5xl">
             <p className="text-sm font-semibold text-primary-blue">FAQ</p>
             <h2 className="mt-3 text-3xl font-semibold text-deep-navy md:text-5xl">Common questions</h2>
-            <div className="mt-8 grid gap-4">
+            <div className="mt-8 grid gap-6">
               {page.faqs.map((faq) => (
-                <article key={faq.question} className="rounded-2xl border border-primary-blue/10 bg-white p-5">
+                <article key={faq.question} className="border-t border-deep-navy/15 pt-6">
                   <h3 className="text-lg font-semibold text-deep-navy">{faq.question}</h3>
                   <p className="mt-3 leading-7 text-dark-text/72">{faq.answer}</p>
                 </article>
@@ -387,7 +384,7 @@ export default function SeoLandingPage({ page }: { page: SeoLandingPageData }) {
         <InternalLinkHub sourcePath={page.path} className="page-x bg-white py-16 md:py-20" />
 
         <section className="page-x bg-white pb-20 pt-16">
-          <div className="mx-auto max-w-4xl rounded-2xl border border-primary-blue/10 bg-soft-blue/60 p-7 text-center md:p-9">
+          <div className="mx-auto max-w-7xl rounded-2xl bg-soft-blue p-7 text-center md:p-12">
             {product ? (
               <>
                 <p className="text-sm font-semibold text-primary-blue">Next step</p>

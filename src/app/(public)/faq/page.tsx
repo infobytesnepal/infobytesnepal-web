@@ -69,7 +69,7 @@ export default function FaqPage() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
       <main className="bg-white">
-        <section className="page-x brand-radial bg-white pb-10 pt-32 md:pb-12 md:pt-36">
+        <section className="page-x bg-white pb-10 pt-32 md:pb-12 md:pt-36">
           <div className="mx-auto max-w-4xl text-center">
             <span className="eyebrow justify-center">Frequently asked questions</span>
             <h1 className="mt-4 text-4xl font-semibold leading-tight text-deep-navy md:text-6xl">
@@ -102,14 +102,14 @@ export default function FaqPage() {
           <div className="mx-auto max-w-4xl">
             {faqGroups.map((group) => (
               <section key={group.id} id={group.id} className="mt-14 scroll-mt-28 first:mt-0">
-                <h2 className="text-sm font-semibold text-primary-blue">{group.title}</h2>
+                <h2 className="text-2xl text-deep-navy md:text-3xl">{group.title}</h2>
                 <p className="mt-3 max-w-2xl leading-7 text-dark-text/70">{group.intro}</p>
-                <div className="mt-6 grid gap-3">
+                <div className="mt-6 border-b border-deep-navy/15">
                   {group.faqs.map((faq) => (
                     <details
                       key={faq.id}
                       id={faq.id}
-                      className="group scroll-mt-28 rounded-xl border border-primary-blue/10 bg-white p-5 transition open:border-primary-green/30"
+                      className="group scroll-mt-28 border-t border-deep-navy/15 py-5"
                     >
                       <summary className="focus-ring flex cursor-pointer list-none items-start justify-between gap-4">
                         <h3 className="faq-question text-lg font-semibold text-deep-navy">{faq.question}</h3>
@@ -130,7 +130,7 @@ export default function FaqPage() {
                             <Link
                               key={link.href}
                               href={link.href}
-                              className="focus-ring inline-flex items-center gap-1.5 rounded-lg bg-soft-blue/60 px-3 py-1.5 text-sm font-semibold text-primary-blue transition hover:bg-soft-green/70 hover:text-deep-navy"
+                              className="focus-ring inline-flex items-center gap-1.5 rounded-lg bg-soft-blue/60 px-3 py-1.5 text-sm font-semibold text-primary-blue transition hover:bg-soft-blue hover:text-deep-navy"
                             >
                               {link.label}
                               <ArrowRight size={14} />

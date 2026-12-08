@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
 import CmsImage from "@/components/public/cms-image";
 import { team } from "@/lib/team";
 import { getCanonicalSiteUrl } from "@/lib/utils";
@@ -33,11 +32,11 @@ export default function TeamSection() {
         <span className="eyebrow">Our People</span>
         <h2 className="mt-3 text-3xl font-semibold text-deep-navy md:text-5xl">Meet the team behind Infobytes Nepal</h2>
         <p className="mt-5 leading-8 text-dark-text/72">
-          The Faces behind the Impact we have made.
+          The people who plan, build, and support your project.
         </p>
       </div>
 
-      <div className="mt-20 grid grid-cols-2 gap-x-5 gap-y-16 sm:gap-x-6 lg:grid-cols-4">
+      <div className="mt-12 grid grid-cols-2 gap-x-5 gap-y-10 sm:gap-x-6 lg:grid-cols-4">
         {team.map((member) => (
           <Link
             key={member.slug}
@@ -45,31 +44,18 @@ export default function TeamSection() {
             className="focus-ring group block"
             aria-label={`${member.name}, ${member.role} at Infobytes Nepal`}
           >
-            <article
-              className="relative rounded-2xl border-2 border-transparent transition duration-300"
-              style={{
-                background:
-                  "linear-gradient(165deg,#e8f1ff,#ffffff 52%,#e8fff3) padding-box, linear-gradient(140deg,#00bb5c,#19c0ff 60%,#0342c5) border-box",
-              }}
-            >
-              {/* Portrait stage — the PNG pops above the top edge of the card */}
-              <div className="relative h-[150px] sm:h-[178px]">
+            <article>
+              <div className="relative h-56 overflow-hidden rounded-2xl bg-soft-blue sm:h-72">
                 <CmsImage
                   src={member.image}
                   alt={`${member.name}, ${member.role} at Infobytes Nepal`}
                   width={420}
                   height={520}
-                  className="absolute bottom-0 left-1/2 h-[210px] w-auto -translate-x-1/2 object-contain object-bottom sm:h-[250px]"
+                  className="absolute bottom-0 left-1/2 h-[92%] w-auto max-w-none -translate-x-1/2 object-contain object-bottom"
                 />
               </div>
-              {/* Name plate */}
-              <div className="relative rounded-b-2xl border-t border-deep-navy/10 bg-white/45 px-3 py-4 text-center">
-                <h3 className="text-base font-bold text-primary-blue sm:text-lg">{member.name}</h3>
-                <p className="mt-0.5 text-xs leading-snug text-primary-blue/75 sm:text-sm">{member.role}</p>
-                <span className="mt-2 inline-flex items-center gap-1 text-[11px] font-semibold text-primary-green opacity-0 transition group-hover:opacity-100 sm:text-xs">
-                  View profile <ArrowUpRight size={13} />
-                </span>
-              </div>
+              <h3 className="mt-4 text-xl text-deep-navy transition-colors group-hover:text-primary-blue">{member.name}</h3>
+              <p className="mt-1 text-sm leading-5 text-dark-text/72">{member.role}</p>
             </article>
           </Link>
         ))}

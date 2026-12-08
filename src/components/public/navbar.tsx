@@ -57,11 +57,11 @@ export default function Navbar({ logoUrl }: { logoUrl: string }) {
       }`}
     >
       <nav className="mx-auto flex max-w-7xl items-center justify-between">
-        <Link href="/" className="focus-ring flex items-center gap-3 rounded-full" aria-label="Infobytes Nepal home">
+        <Link href="/" className="focus-ring flex shrink-0 items-center rounded-lg" aria-label="Infobytes Nepal home">
           <CmsImage src={logoUrl} alt="Infobytes Nepal logo" width={178} height={54} className="h-12 w-auto object-contain" eager />
         </Link>
-        {/* gap tightens at md so eight items still fit on a small laptop. */}
-        <div className="hidden items-center gap-4 md:flex lg:gap-6 xl:gap-7">
+        {/* Eight links do not fit a tablet; below 1100px they are in the menu button. */}
+        <div className="hidden items-center gap-4 whitespace-nowrap min-[1100px]:flex xl:gap-7">
           {navLinks.map((link) => (
             <Link
               key={link.href}
@@ -69,14 +69,14 @@ export default function Navbar({ logoUrl }: { logoUrl: string }) {
               className="group relative text-sm font-medium text-deep-navy/82 transition hover:text-primary-blue"
             >
               {link.label}
-              <span className="absolute -bottom-1 left-0 h-0.5 w-0 rounded-full bg-primary-green transition-all duration-300 group-hover:w-full" />
+              <span className="absolute -bottom-1 left-0 h-0.5 w-full origin-left scale-x-0 bg-primary-green transition-transform duration-150 group-hover:scale-x-100" />
             </Link>
           ))}
-          <GetStartedButton />
+          <GetStartedButton className="!px-4 !py-2" />
         </div>
         <button
           type="button"
-          className="focus-ring rounded-lg border border-primary-blue/15 p-2 text-deep-navy md:hidden"
+          className="focus-ring rounded-lg border border-primary-blue/15 p-2 text-deep-navy min-[1100px]:hidden"
           onClick={() => setOpen((value) => !value)}
           aria-label="Toggle navigation"
           aria-expanded={open}
@@ -94,7 +94,7 @@ export default function Navbar({ logoUrl }: { logoUrl: string }) {
       */}
       <div
         inert={!open}
-        className={`page-x absolute inset-x-0 top-full max-h-[calc(100dvh-5rem)] origin-top overflow-y-auto border-t border-primary-blue/10 bg-white p-4 shadow-[0_8px_24px_rgba(0,0,0,0.12)] transition-all duration-200 ease-out md:hidden ${
+        className={`page-x absolute inset-x-0 top-full max-h-[calc(100dvh-5rem)] origin-top overflow-y-auto border-t border-primary-blue/10 bg-white p-4 shadow-[0_8px_24px_rgba(0,0,0,0.12)] transition-[transform,opacity,visibility] duration-200 ease-out min-[1100px]:hidden ${
           open ? "visible translate-y-0 opacity-100" : "invisible -translate-y-2 opacity-0"
         }`}
       >

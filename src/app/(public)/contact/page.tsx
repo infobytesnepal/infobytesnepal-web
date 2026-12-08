@@ -1,9 +1,10 @@
-import DeferredVideo from "@/components/public/deferred-video";
 import type { Metadata } from "next";
-import { Phone } from "lucide-react";
 import ContactForm from "@/components/public/contact-form";
+import HeroSection from "@/components/public/hero-section";
+import { company } from "@/lib/company";
 import { defaultPageContent } from "@/lib/content";
 import { getPageSection, getSettings } from "@/lib/data";
+import { heroVideo } from "@/lib/hero-video";
 import { basicPageMetadata } from "@/lib/seo";
 import { stripWhatsAppNumber } from "@/lib/utils";
 
@@ -31,43 +32,39 @@ export default async function ContactPage() {
   ]);
   const displayNumber = hero.whatsappNumber || settings.whatsappNumber;
   const whatsapp = stripWhatsAppNumber(displayNumber);
-  const heroMedia = hero.backgroundUrl || "/assets/hero/infobytes-contact-hero.mp4";
+  const details = [
+    { label: "Phone", value: company.phone, href: `tel:${company.phone.replace(/[^+\d]/g, "")}` },
+    ...(whatsapp ? [{ label: "WhatsApp", value: displayNumber.replace(/\s+/g, ""), href: `https://wa.me/${whatsapp}` }] : []),
+    { label: "Email", value: company.email, href: `mailto:${company.email}` },
+    { label: "Office", value: "Kaushaltar, Bhaktapur, Nepal", href: "" },
+  ];
+
   return (
     <>
-      <section className="page-x relative hidden min-h-screen items-center overflow-hidden bg-deep-navy pt-28 md:flex">
-        {/* The whole section is hidden below md, so the video only ever loads on wider screens. */}
-        <DeferredVideo
-          src={heroMedia}
-          poster="/assets/hero/infobytes-hero-fallback.webp"
-          className="absolute inset-0 h-full w-full object-cover"
-        />
-
-        <div className="relative z-10 mx-auto flex min-h-[calc(100vh-7rem)] w-full max-w-7xl items-center justify-start pb-16 pl-5 md:pl-14 lg:pl-24">
-          {whatsapp ? (
-            <a
-              href={`https://wa.me/${whatsapp}`}
-              className="focus-ring site-button-light inline-flex items-center justify-center gap-4 rounded-[10px] px-7 py-4 text-lg font-semibold"
-              aria-label={`Contact Infobytes Nepal on WhatsApp at ${displayNumber}`}
-            >
-              <Phone size={22} />
-              {displayNumber}
-            </a>
-          ) : (
-            <div className="inline-flex items-center justify-center gap-4 rounded-[10px] border border-primary-blue/15 bg-white px-7 py-4 text-lg font-semibold text-deep-navy">
-              <Phone size={22} />
-              WhatsApp number unavailable
+      <HeroSection video={heroVideo(hero.backgroundUrl)}>
+        <h1 className="text-4xl leading-tight text-deep-navy md:text-5xl">{hero.title}</h1>
+        {hero.text && <p className="mt-5 max-w-md text-lg leading-8 text-dark-text/76">{hero.text}</p>}
+        <dl className="mt-9 max-w-md border-b border-deep-navy/15">
+          {details.map((detail) => (
+            <div key={detail.label} className="grid grid-cols-[6.5rem_minmax(0,1fr)] border-t border-deep-navy/15 py-4">
+              <dt className="text-dark-text/72">{detail.label}</dt>
+              <dd className="break-words font-semibold text-deep-navy">
+                {detail.href ? (
+                  <a href={detail.href} className="focus-ring rounded transition-colors hover:text-primary-blue">
+                    {detail.value}
+                  </a>
+                ) : (
+                  detail.value
+                )}
+              </dd>
             </div>
-          )}
-        </div>
-      </section>
+          ))}
+        </dl>
+      </HeroSection>
 
-      <section className="page-x bg-white py-20">
+      <section className="page-x bg-white py-16 md:py-20">
         <div className="mx-auto max-w-3xl">
-          <div className="mb-8">
-            <p className="text-sm font-semibold text-primary-blue">Contact Us</p>
-            <h1 className="mt-3 text-3xl font-semibold text-deep-navy md:text-5xl">{hero.title}</h1>
-            <p className="mt-4 max-w-2xl leading-7 text-dark-text/72">{hero.text}</p>
-          </div>
+          <h2 className="mb-8 text-3xl text-deep-navy md:text-4xl">Send us a message</h2>
           <ContactForm />
         </div>
       </section>

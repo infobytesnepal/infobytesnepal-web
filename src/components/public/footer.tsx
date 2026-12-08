@@ -200,12 +200,12 @@ export default async function Footer() {
   ]);
   return (
     <footer className="bg-deep-navy text-white">
-      <div className="page-x grid gap-x-8 gap-y-8 py-9 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
-        <div className="sm:col-span-2 lg:col-span-3 xl:col-span-2">
-          <Image src="/assets/brand/infobytes-nepal-logo-white.webp" alt="Infobytes Nepal logo" width={230} height={70} className="h-12 w-auto object-contain" />
+      <div className="page-x grid grid-cols-2 gap-x-8 gap-y-8 py-12 sm:grid-cols-3 xl:grid-cols-7">
+        <div className="col-span-full xl:col-span-2">
+          <Image src="/assets/brand/infobytes-nepal-logo-white.webp" alt="Infobytes Nepal logo" width={640} height={309} className="h-12 w-auto object-contain" />
           <p className="mt-4 font-semibold text-white">{settings.tagline}</p>
           <p className="mt-3 max-w-sm text-sm leading-6 text-white/78">{footer.text}</p>
-          <div className="mt-5 flex items-center gap-3 text-white/78">
+          <div className="mt-5 flex flex-wrap items-center gap-2 text-white/78">
             {socialLinks.map(({ href, label, icon: Icon, external }) => (
               <a
                 key={label}
@@ -219,10 +219,18 @@ export default async function Footer() {
               </a>
             ))}
           </div>
+          <div className="mt-6 grid justify-items-start gap-2 text-[13px] text-white/75">
+            <p className="flex items-start gap-2">
+              <MapPin size={16} className="mt-0.5 shrink-0" /> Kaushaltar, Bhaktapur, Nepal
+            </p>
+            <a href="mailto:inquiry@infobytesnepal.com" className="transition hover:text-white">inquiry@infobytesnepal.com</a>
+            <a href="tel:+9779843468715" className="transition hover:text-white">+977 9843468715</a>
+            <a href="tel:+9779863777171" className="transition hover:text-white">+977 9863777171</a>
+          </div>
         </div>
         {footerColumns.map((column) => (
           <div key={column.title}>
-            <h2 className="text-xs font-semibold text-white/90">{column.title}</h2>
+            <h2 className="text-sm text-white">{column.title}</h2>
             <div className="mt-3 grid gap-1.5 text-[13px] text-white/75">
               {column.links.map((link) => (
                 <Link key={link.href} href={link.href} className="transition hover:text-white">
@@ -233,7 +241,7 @@ export default async function Footer() {
           </div>
         ))}
         <div>
-          <h2 className="text-xs font-semibold text-white/90">Company</h2>
+          <h2 className="text-sm text-white">Company</h2>
           <div className="mt-3 grid gap-1.5 text-[13px] text-white/75">
             <Link href="/services" className="transition hover:text-white">Services</Link>
             <Link href="/products" className="transition hover:text-white">Our Products</Link>
@@ -248,24 +256,13 @@ export default async function Footer() {
           </div>
         </div>
         <div>
-          <h2 className="text-xs font-semibold text-white/90">Products</h2>
+          <h2 className="text-sm text-white">Products</h2>
           <div className="mt-3 grid gap-1.5 text-[13px] text-white/75">
             {products.map((product) => (
               <Link key={product.slug} href={`/products/${product.slug}`} className="transition hover:text-white">
                 {product.name}
               </Link>
             ))}
-          </div>
-        </div>
-        <div>
-          <h2 className="text-xs font-semibold text-white/90">Contact</h2>
-          <div className="mt-3 grid gap-2 text-[13px] text-white/75">
-            <p className="flex items-start gap-2">
-              <MapPin size={16} className="mt-0.5 shrink-0" /> Kaushaltar, Bhaktapur, Nepal
-            </p>
-            <a href="mailto:inquiry@infobytesnepal.com" className="transition hover:text-white">inquiry@infobytesnepal.com</a>
-            <a href="tel:+9779843468715" className="transition hover:text-white">+977 9843468715</a>
-            <a href="tel:+9779863777171" className="transition hover:text-white">+977 9863777171</a>
           </div>
         </div>
       </div>

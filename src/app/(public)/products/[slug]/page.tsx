@@ -182,7 +182,7 @@ export default async function ProductDetailPage({ params }: Props) {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
-      <article className="page-x brand-radial bg-white pt-32">
+      <article className="page-x bg-white pt-32">
         <div className="mx-auto max-w-5xl">
           <Breadcrumbs crumbs={crumbs} />
           <section className="rounded-2xl border border-primary-blue/12 bg-white p-7  md:p-12">
@@ -237,7 +237,7 @@ export default async function ProductDetailPage({ params }: Props) {
                     key={capability}
                     className="flex items-start gap-3 rounded-xl border border-primary-blue/10 bg-white px-4 py-3 text-sm font-semibold text-deep-navy"
                   >
-                    <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-soft-green text-primary-green">
+                    <span className="mt-0.5 flex h-6 w-5 shrink-0 items-center text-primary-green">
                       <Check size={15} strokeWidth={2.4} />
                     </span>
                     {capability}

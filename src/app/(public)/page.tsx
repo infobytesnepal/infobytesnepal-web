@@ -8,30 +8,28 @@ import {
   Handshake,
   Megaphone,
   MonitorSmartphone,
-  PenLine,
   Search,
   Workflow,
   Smartphone,
-  ShieldCheck,
   Layers,
   Headset,
   Target,
   Phone,
   Mail,
   MapPin,
-  Users,
 } from "lucide-react";
 import BadgeStrip from "@/components/public/badge-strip";
 import CmsImage from "@/components/public/cms-image";
 import PostCard from "@/components/public/post-card";
-import DeferredVideo from "@/components/public/deferred-video";
+import HeroSection from "@/components/public/hero-section";
 import Reveal from "@/components/public/reveal";
 import SectionImage from "@/components/public/section-image";
-import StackingCards from "@/components/public/stacking-cards";
+import ProductList from "@/components/public/product-list";
 import TrustedBy from "@/components/public/trusted-by";
 import { getPosts } from "@/lib/blog";
 import { defaultPageContent } from "@/lib/content";
 import { customers } from "@/lib/customers";
+import { heroVideo } from "@/lib/hero-video";
 import { getPageSection, getProducts } from "@/lib/data";
 import { organizationSchema, professionalServiceSchema, websiteSchema } from "@/lib/seo";
 import { getCanonicalSiteUrl } from "@/lib/utils";
@@ -403,47 +401,12 @@ export default async function HomePage() {
       />
 
       {/* ---------- Hero ---------- */}
-      <section className="page-x relative flex min-h-screen items-center overflow-hidden bg-soft-blue pt-28">
-        {/*
-          Phones get the plain soft-blue background and nothing else. They used
-          to get the video poster as a still image, but a landscape image cropped
-          to a portrait screen put fragments of the logo behind the headline, and
-          it cost a high-priority image download on the slowest connections.
-          From md up, the poster shows at once and the video attaches after the
-          page has loaded (see deferred-video.tsx); the clip is close to a
-          megabyte, which is real money on mobile data in Nepal.
-        */}
-        <DeferredVideo
-          src={hero.heroVideoUrl}
-          poster={hero.fallbackImageUrl}
-          className="absolute inset-0 hidden h-full w-full object-cover md:block"
-        />
-        {/* Legibility scrim keeps the look light while text stays readable over the video */}
-        <div
-          className="absolute inset-0 bg-gradient-to-b from-white/85 via-white/55 to-white/80 md:bg-gradient-to-r md:from-white/92 md:via-white/60 md:to-transparent"
-          aria-hidden="true"
-        />
-        <div className="relative z-10 mx-auto w-full max-w-7xl">
-          {/*
-            Deliberately not wrapped in <Reveal>. Reveal is a client component
-            that renders its children at `opacity: 0` and only animates them in
-            after framer-motion has hydrated and its viewport observer has
-            fired. For content below the fold that is invisible anyway, but the
-            hero paragraph here is the LCP element, so gating it on hydration
-            put the whole largest paint behind the JS bundle: PageSpeed measured
-            an LCP of 6.6s made up of a 120ms TTFB and 2,520ms of "element
-            render delay". A scroll-triggered entrance on content that is
-            already in view on load buys nothing to begin with.
-          */}
-          <div className="max-w-2xl md:w-3/5">
-            
+      <HeroSection video={heroVideo(hero.heroVideoUrl, hero.fallbackImageUrl)}>
             {/*
-              Two lines, one H1: "Custom Software, Websites & Automation" over
-              "Infobytes Nepal". `tracking-tight` was tuned for the old sans; Marcellus
-              is already narrow, and -0.025em closed the serifs into each other
-              at 3.6rem.
+              Deliberately not wrapped in <Reveal>: gating the largest paint on
+              hydration cost 2.5 seconds of LCP the last time it was.
             */}
-            <h1 className="mt-5 text-4xl leading-[1.08] tracking-[-0.01em] text-deep-navy md:text-[3.6rem]">
+            <h1 className="text-4xl leading-[1.08] tracking-[-0.01em] text-deep-navy md:text-[3.6rem]">
               {/*
                 The tagline is CMS-editable and is currently blank in
                 production, which rendered an empty line holding nothing but the
@@ -476,23 +439,13 @@ export default async function HomePage() {
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <Link
                 href="/products"
-                className="focus-ring site-button-light inline-flex items-center justify-center gap-2 rounded-[10px] px-6 py-3 font-semibold"
+                className="focus-ring site-button inline-flex items-center justify-center gap-2 rounded-[10px] px-6 py-3 font-semibold"
               >
-                Explore Products
+                Explore products
                 <ArrowRight size={16} />
               </Link>
             </div>
-            {/* <div className="mt-8 flex flex-wrap gap-2">
-              {heroChips.map((chip) => (
-                <span key={chip} className="chip">
-                  <Check size={13} className="text-primary-green" />
-                  {chip}
-                </span>
-              ))}
-            </div> */}
-          </div>
-        </div>
-      </section>
+      </HeroSection>
 
       {/* ---------- Stats band ---------- */}
       <section className="page-x relative z-10 bg-deep-navy py-10 text-white">
@@ -559,15 +512,12 @@ export default async function HomePage() {
             />
           </div>
 
-          <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-16 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
             {proofPoints.map((point) => (
               <Reveal key={point.title}>
-                <div className="card-premium h-full p-6">
-                  <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-soft-green text-primary-green">
-                    <point.icon size={20} />
-                  </span>
-                  <h3 className="mt-5 text-lg font-semibold text-deep-navy">{point.title}</h3>
-                  <p className="mt-3 text-sm leading-6 text-dark-text/70">{point.description}</p>
+                <div className="h-full border-t border-deep-navy/15 pt-5">
+                  <h3 className="text-xl text-deep-navy">{point.title}</h3>
+                  <p className="mt-3 leading-7 text-dark-text/72">{point.description}</p>
                 </div>
               </Reveal>
             ))}
@@ -585,7 +535,7 @@ export default async function HomePage() {
                 Everything your business needs to run and grow online<span className="accent-dot">.</span>
               </h2>
             </div>
-            <Link href="/services" className="focus-ring inline-flex items-center gap-2 font-semibold text-primary-blue">
+            <Link href="/services" className="focus-ring inline-flex shrink-0 items-center gap-2 font-semibold text-primary-blue">
               View all services
               <ArrowRight size={16} />
             </Link>
@@ -594,9 +544,7 @@ export default async function HomePage() {
             {featuredServices.map((service) => (
               <Reveal key={service.title}>
                 <Link href={service.href} className="card-premium group flex h-full flex-col p-6">
-                  <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-soft-blue text-primary-blue">
-                    <service.icon size={22} />
-                  </span>
+                  <service.icon size={20} strokeWidth={1.5} className="text-dark-text/60" aria-hidden="true" />
                   <h3 className="mt-5 text-xl font-semibold text-deep-navy">{service.title}</h3>
                   <p className="mt-3 flex-1 text-sm leading-6 text-dark-text/70">{service.description}</p>
                   <span className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-primary-blue">
@@ -610,9 +558,8 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* ---------- Products (stacking cards) ---------- */}
-      {/* ---------- Products (stacking cards) ---------- */}
-      <StackingCards products={products} />
+      {/* ---------- Products ---------- */}
+      <ProductList products={products} />
 
       {/* ---------- Why Infobytes ---------- */}
       <section className="page-x bg-white py-20 md:py-24">
@@ -636,15 +583,12 @@ export default async function HomePage() {
               sizes="(min-width: 1024px) 38vw, 100vw"
             />
           </div>
-          <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-16 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
             {differentiators.map((item) => (
               <Reveal key={item.title}>
-                <div className="card-premium h-full p-6">
-                  <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-soft-blue text-primary-blue">
-                    <item.icon size={20} />
-                  </span>
-                  <h3 className="mt-5 text-lg font-semibold text-deep-navy">{item.title}</h3>
-                  <p className="mt-3 text-sm leading-6 text-dark-text/70">{item.description}</p>
+                <div className="h-full border-t border-deep-navy/15 pt-5">
+                  <h3 className="text-xl text-deep-navy">{item.title}</h3>
+                  <p className="mt-3 leading-7 text-dark-text/72">{item.description}</p>
                 </div>
               </Reveal>
             ))}
@@ -669,17 +613,17 @@ export default async function HomePage() {
             answers are in the DOM for crawlers on first paint, there is no
             hydration cost, and keyboard and screen reader behaviour is free.
           */}
-          <div className="mt-12 grid gap-4">
+          <div className="mt-12 border-b border-deep-navy/15">
             {homeFaqs.map((faq) => (
               <details
                 key={faq.id}
                 id={faq.id}
-                className="group rounded-2xl border border-primary-blue/12 bg-white p-6 transition hover:border-primary-blue/30"
+                className="group border-t border-deep-navy/15 py-5"
               >
                 <summary className="focus-ring flex cursor-pointer list-none items-start justify-between gap-4 rounded text-left">
                   <h3 className="home-faq-question text-lg font-semibold text-deep-navy md:text-xl">{faq.question}</h3>
-                  <span className="mt-1 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-soft-blue text-primary-blue transition group-open:rotate-45">
-                    <span aria-hidden="true" className="text-lg leading-none">+</span>
+                  <span aria-hidden="true" className="text-2xl leading-none text-primary-blue transition-transform group-open:rotate-45">
+                    +
                   </span>
                 </summary>
                 <p className="home-faq-answer mt-4 leading-8 text-dark-text/74">{faq.answer}</p>
@@ -702,7 +646,7 @@ export default async function HomePage() {
           <div className="mx-auto max-w-7xl">
             <div className="max-w-2xl">
               <span className="eyebrow">
-                <PenLine size={14} /> From the blog
+                From the blog
               </span>
               <h2 className="mt-3 text-3xl text-deep-navy md:text-5xl">
                 Notes from the people building it<span className="accent-dot">.</span>
@@ -733,7 +677,7 @@ export default async function HomePage() {
       {/* ---------- Tech stack ---------- */}
       <section className="bg-white py-16 md:py-20">
         <div className="page-x mx-auto max-w-7xl text-center">
-          <span className="eyebrow justify-center">Modern stack</span>
+          <span className="eyebrow">What we build with</span>
           <h2 className="mt-3 text-2xl font-semibold text-deep-navy md:text-4xl">Built on tools that stay fast and stay supported.</h2>
         </div>
         <div className="marquee-mask mt-10 overflow-hidden">
@@ -741,7 +685,7 @@ export default async function HomePage() {
             {[...techStack, ...techStack].map((src, index) => (
               <div
                 key={`tech-${index}`}
-                className="flex h-16 w-16 shrink-0 items-center justify-center rounded-xl border border-primary-blue/10 bg-white transition md:h-[4.5rem] md:w-[4.5rem]"
+                className="flex h-16 w-16 shrink-0 items-center justify-center md:h-[4.5rem] md:w-[4.5rem]"
               >
                 <CmsImage src={src} alt="Technology used by Infobytes Nepal to build software and websites" width={64} height={64} className="h-9 w-9 object-contain md:h-10 md:w-10" />
               </div>
@@ -757,7 +701,7 @@ export default async function HomePage() {
             <span className="eyebrow">Our partners</span>
             <h2 className="mt-3 text-3xl font-semibold text-deep-navy md:text-5xl">The partners we build alongside.</h2>
             <p className="mt-5 leading-8 text-dark-text/72">
-              We work with Partners who supports us in every works we do.
+              Two companies we work with and recommend.
             </p>
           </div>
 
@@ -774,9 +718,7 @@ export default async function HomePage() {
             {partners.map((partner) => (
               <Reveal key={partner.name}>
                 <article className="card-premium flex h-full flex-col p-7 md:p-8">
-                  <span className="inline-flex w-fit items-center gap-1.5 rounded-lg bg-soft-blue px-3 py-1 text-xs font-semibold text-primary-blue">
-                    <Users size={13} /> {partner.role}
-                  </span>
+                  <p className="text-sm font-semibold text-primary-blue">{partner.role}</p>
 
                   {/* Fixed height, natural width: logos differ in aspect ratio,
                       and matching their heights is what makes them look like a
@@ -808,43 +750,31 @@ export default async function HomePage() {
 
                   {/* `mt-auto` pins the contact block to the bottom, so two cards
                       of unequal text length still line their details up. */}
-                  {!partner.website && !partner.phone && !partner.email && (
-                    <p className="mt-5 text-sm leading-6 text-dark-text/55">
-                      Website and contact details will be added here as the partnership develops.
-                    </p>
-                  )}
-
                   <div className="mt-auto pt-8">
                     <div className="h-px w-full bg-primary-blue/10" aria-hidden="true" />
                     <div className="grid gap-5 pt-6">
                       {partner.phone && (
                         <a href={partner.phone.href} className="focus-ring group flex items-center gap-4">
-                          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-deep-navy text-white">
-                            <Phone size={18} />
-                          </span>
+                          <Phone size={18} strokeWidth={1.5} className="shrink-0 text-dark-text/60" aria-hidden="true" />
                           <span>
-                            <span className="block text-xs font-semibold text-dark-text/50">Call us</span>
+                            <span className="block text-sm text-dark-text/60">Call us</span>
                             <span className="block font-semibold text-deep-navy transition group-hover:text-primary-blue">{partner.phone.label}</span>
                           </span>
                         </a>
                       )}
                       {partner.email && (
                         <a href={partner.email.href} className="focus-ring group flex items-center gap-4">
-                          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-deep-navy text-white">
-                            <Mail size={18} />
-                          </span>
+                          <Mail size={18} strokeWidth={1.5} className="shrink-0 text-dark-text/60" aria-hidden="true" />
                           <span>
-                            <span className="block text-xs font-semibold text-dark-text/50">Email</span>
+                            <span className="block text-sm text-dark-text/60">Email</span>
                             <span className="block font-semibold text-deep-navy transition group-hover:text-primary-blue">{partner.email.label}</span>
                           </span>
                         </a>
                       )}
                       <div className="flex items-center gap-4">
-                        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-deep-navy text-white">
-                          <MapPin size={18} />
-                        </span>
+                        <MapPin size={18} strokeWidth={1.5} className="shrink-0 text-dark-text/60" aria-hidden="true" />
                         <span>
-                          <span className="block text-xs font-semibold text-dark-text/50">Location</span>
+                          <span className="block text-sm text-dark-text/60">Location</span>
                           <span className="block font-semibold text-deep-navy">{partner.location}</span>
                         </span>
                       </div>
@@ -858,7 +788,7 @@ export default async function HomePage() {
       </section>
 
       {/* ---------- Explore by service (internal links) ---------- */}
-      <section className="page-x bg-soft-green/30 py-20 md:py-24">
+      <section className="page-x bg-soft-blue/30 py-20 md:py-24">
         <div className="mx-auto max-w-7xl">
           <div className="max-w-2xl">
             <span className="eyebrow">Explore by need</span>
@@ -867,12 +797,12 @@ export default async function HomePage() {
               The software and services businesses in Nepal ask us for most.
             </p>
           </div>
-          <div className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-2">
+          <div className="mt-10 grid gap-x-12 sm:grid-cols-2">
             {exploreLinks.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
-                className="focus-ring group flex items-center justify-between gap-3 rounded-xl border border-primary-blue/10 bg-white px-5 py-4 text-sm font-semibold text-deep-navy transition hover:border-primary-blue/30 hover:bg-white"
+                className="focus-ring group flex items-center justify-between gap-3 border-t border-deep-navy/15 py-4 font-semibold text-deep-navy transition-colors hover:text-primary-blue"
               >
                 {link.label}
                 <ArrowRight size={16} className="shrink-0 text-primary-blue transition group-hover:translate-x-1" />
@@ -887,9 +817,7 @@ export default async function HomePage() {
       <section className="page-x bg-white pb-16 pt-4">
         <div className="relative mx-auto max-w-6xl overflow-hidden rounded-2xl bg-deep-navy px-7 py-14 text-center text-white md:px-12 md:py-16">
           <div className="relative">
-            <span className="inline-flex items-center gap-2 rounded-lg border border-white/30 bg-white/10 px-4 py-1.5 text-xs font-semibold">
-              <ShieldCheck size={14} /> Free consultation, no obligation
-            </span>
+            <p className="text-sm font-semibold text-white/75">Free consultation, no obligation</p>
             <h2 className="mx-auto mt-5 max-w-2xl text-3xl font-semibold leading-tight md:text-5xl">
               Tell us what is slowing your business down.
             </h2>

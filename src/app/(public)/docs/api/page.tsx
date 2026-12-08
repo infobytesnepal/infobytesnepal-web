@@ -70,7 +70,7 @@ function Section({ id, title, children }: { id: string; title: string; children:
 export default function ApiDocsPage() {
   return (
     <section className="page-x min-h-screen bg-white pb-24 pt-32">
-      <div className="brand-radial mx-auto max-w-4xl rounded-2xl border border-primary-blue/12 bg-white p-7 md:p-10">
+      <div className="mx-auto max-w-4xl rounded-2xl border border-primary-blue/12 bg-white p-7 md:p-10">
         <p className="text-sm font-semibold text-primary-blue">For developers and AI agents</p>
         <h1 className="mt-3 text-4xl font-semibold text-deep-navy md:text-5xl">Content API and MCP server</h1>
         <p className="mt-6 text-lg leading-8 text-dark-text/76">

@@ -20,15 +20,16 @@
   --color-soft-blue: var(--soft-blue);
   --color-soft-green: var(--soft-green);
   --color-dark-text: var(--dark-text);
-  --font-sans: var(--font-sans-body);
+  --font-sans: var(--font-poppins);
   --font-display: var(--font-marcellus);
-  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  /* Two faces only, so code samples are set in Poppins as well. */
+  --font-mono: var(--font-poppins);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-sans-body), Arial, Helvetica, sans-serif;
+  font-family: var(--font-poppins), Arial, Helvetica, sans-serif;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
@@ -70,14 +71,14 @@ h1.font-body,
 h2.font-body,
 h3.font-body,
 .font-display.font-body {
-  font-family: var(--font-sans-body), Arial, Helvetica, sans-serif;
+  font-family: var(--font-poppins), Arial, Helvetica, sans-serif;
   font-weight: 600;
 }
 
 /* The CMS is a tool, not the website. Its headings stay in the UI sans at the
    600 all 31 of them already ask for. */
 .admin-ui :is(h1, h2, h3) {
-  font-family: var(--font-sans-body), Arial, Helvetica, sans-serif;
+  font-family: var(--font-poppins), Arial, Helvetica, sans-serif;
   font-weight: 600;
 }
 

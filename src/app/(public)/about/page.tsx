@@ -13,7 +13,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const siteUrl = getCanonicalSiteUrl();
   const title = "About Infobytes Nepal | IT Company in Bhaktapur";
   const description =
-    "Meet the team of Professionalsbehind Infobytes Nepal.";
+    "Meet the team behind Infobytes Nepal, a software company in Kaushaltar, Bhaktapur.";
 
   return {
     title,
@@ -198,8 +198,8 @@ export default async function AboutPage() {
               { term: "Email", value: "inquiry@infobytesnepal.com", icon: Mail, href: "mailto:inquiry@infobytesnepal.com" },
             ].map((fact) => (
               <div key={fact.term}>
-                <dt className="flex items-center gap-2 text-xs font-semibold text-dark-text/55">
-                  <fact.icon size={14} className="text-primary-blue" />
+                <dt className="flex items-center gap-2 text-sm text-dark-text/72">
+                  <fact.icon size={16} strokeWidth={1.5} />
                   {fact.term}
                 </dt>
                 <dd className="mt-2 font-semibold text-deep-navy">
@@ -214,7 +214,7 @@ export default async function AboutPage() {
               </div>
             ))}
           </dl>
-          <div className="mt-9 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-9 grid gap-x-8 sm:grid-cols-2 lg:grid-cols-3">
             {[
               "Custom software and web applications",
               "Websites, ecommerce, and landing pages",
@@ -223,7 +223,7 @@ export default async function AboutPage() {
               "Mobile and progressive web apps",
               "Graphic design and IT training",
             ].map((item) => (
-              <p key={item} className="rounded-xl border border-primary-blue/10 bg-white px-4 py-3 text-sm font-semibold text-deep-navy">
+              <p key={item} className="border-t border-deep-navy/15 py-3 font-semibold text-deep-navy">
                 {item}
               </p>
             ))}
@@ -232,9 +232,9 @@ export default async function AboutPage() {
       </section>
 
       <section className="mx-auto mt-20 grid max-w-7xl items-center gap-10 lg:grid-cols-2">
-        <div className="order-2 grid grid-cols-3 gap-3 rounded-2xl border border-primary-blue/12 bg-soft-blue/45 p-4 sm:grid-cols-5 md:gap-4 md:p-6 lg:order-1">
+        <div className="order-2 grid grid-cols-3 gap-3 rounded-2xl bg-soft-blue p-4 sm:grid-cols-5 md:gap-4 md:p-6 lg:order-1">
           {techLogos.map((logo, index) => (
-            <div key={`${logo}-${index}`} className="flex aspect-square items-center justify-center rounded-xl border border-primary-blue/10 bg-white p-4">
+            <div key={`${logo}-${index}`} className="flex aspect-square items-center justify-center rounded-xl bg-white p-4">
               <CmsImage
                 src={logo}
                 alt="Technology used by Infobytes Nepal to build software and websites in Nepal"
@@ -261,22 +261,21 @@ export default async function AboutPage() {
       </section>
 
       <section className="mx-auto mt-24 grid max-w-7xl gap-8 md:mt-28 md:gap-16">
-        <article id="rajesh-pandey" className="relative overflow-hidden rounded-2xl border-2 border-primary-green bg-gradient-to-r from-[#dfeaff] via-white to-soft-green px-6 py-6 text-primary-blue md:ml-4 md:min-h-[300px] md:overflow-visible md:px-12 md:py-9 lg:ml-10 lg:pl-[45%]">
+        <article id="rajesh-pandey" className="grid items-end gap-8 overflow-hidden rounded-2xl bg-soft-blue px-6 pt-8 md:grid-cols-[0.8fr_1.2fr] md:gap-12 md:px-12">
           <CmsImage
             src="/assets/about/rajesh-pandey.webp"
             alt="Rajesh Pandey"
             width={520}
             height={520}
-            className="relative left-1/2 h-64 w-auto max-w-[92%] -translate-x-1/2 object-contain md:absolute md:bottom-0 md:left-8 md:h-[390px] md:translate-x-0 lg:left-5"
-            priority
+            className="mx-auto h-64 w-auto object-contain object-bottom md:h-80"
           />
-          <div className="relative z-10 mt-2 md:mt-0">
-            <h2 className="text-2xl font-semibold md:text-4xl">Where it began</h2>
-            <p className="mt-4 max-w-xl leading-7">
+          <div className="order-first pb-2 md:order-none md:self-center md:pb-8">
+            <h2 className="text-2xl text-deep-navy md:text-4xl">Where it began</h2>
+            <p className="mt-4 max-w-xl text-lg leading-8 text-dark-text/76">
               Every great idea starts with a thought. From simple tea time talks, but with a vision to solve real problems with a few lines of code, Pravyo is a beginning. We could do a lot more with technology.
             </p>
-            <p className="mt-7 font-semibold italic">Rajesh Pandey</p>
-            <p className="italic">Co-Founder, Infobytes Nepal</p>
+            <p className="mt-6 font-semibold text-deep-navy">Rajesh Pandey</p>
+            <p className="text-dark-text/72">Co-Founder, Infobytes Nepal</p>
           </div>
         </article>
 
@@ -330,14 +329,14 @@ export default async function AboutPage() {
 
       <section className="mx-auto mt-20 max-w-7xl">
         <h2 className="text-3xl font-semibold text-deep-navy md:text-5xl">Our Goals, Vision and Mission</h2>
-        <div className="mt-8 grid gap-5 md:grid-cols-3">
+        <div className="mt-8 grid gap-8 md:grid-cols-3">
           {[
             ["Goal", goals.goal],
             ["Vision", goals.vision],
             ["Mission", goals.mission],
           ].map(([title, text]) => (
-            <article key={title} className="rounded-2xl border border-primary-blue/12 bg-white p-6">
-              <h3 className="text-xl font-semibold text-primary-blue">{title}</h3>
+            <article key={title} className="border-t border-deep-navy/15 pt-5">
+              <h3 className="text-xl text-deep-navy">{title}</h3>
               <p className="mt-4 leading-7 text-dark-text/72">{text}</p>
             </article>
           ))}

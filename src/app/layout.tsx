@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Marcellus, Source_Sans_3 } from "next/font/google";
+import { Marcellus, Poppins } from "next/font/google";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { getCanonicalSiteUrl } from "@/lib/utils";
 import "./globals.css";
@@ -7,16 +7,14 @@ import "./globals.css";
 /**
  * Body, UI, and everything that is not a heading.
  *
- * Source Sans 3 replaced Geist. Geist is the default face of a generation of
- * template and AI-generated sites, and set next to Marcellus it read as two
- * unrelated decisions. Source Sans is a humanist sans, so its proportions sit
- * with a classical display face, it holds up at the 14px most of this site's
- * body copy is set in, and it is one variable file, so the swap costs no extra
- * request.
+ * The site uses two faces only: Poppins here and Marcellus for headings. Poppins
+ * has no variable file, so each weight is a separate download. These three are
+ * the ones the site uses; add one here before using a new font weight.
  */
-const sourceSans = Source_Sans_3({
-  variable: "--font-sans-body",
+const poppins = Poppins({
+  variable: "--font-poppins",
   subsets: ["latin"],
+  weight: ["400", "500", "600"],
   display: "swap",
 });
 
@@ -108,7 +106,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${sourceSans.variable} ${marcellus.variable} h-full antialiased`}
+      className={`${poppins.variable} ${marcellus.variable} h-full antialiased`}
     >
       <body className="min-h-full bg-white text-dark-text">
         {children}

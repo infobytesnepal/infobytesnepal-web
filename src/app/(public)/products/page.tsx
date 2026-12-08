@@ -29,7 +29,7 @@ export default async function ProductsPage() {
   const products = await getProducts();
   return (
     <>
-    <section className="page-x brand-radial bg-white pb-20 pt-32">
+    <section className="page-x bg-white pb-20 pt-32">
       <div className="mx-auto max-w-7xl">
         <Reveal className="max-w-3xl">
           <p className="text-sm font-semibold text-primary-blue">Our Products</p>
@@ -56,33 +56,20 @@ export default async function ProductsPage() {
             <Reveal key={product.slug}>
               <Link
                 href={`/products/${product.slug}`}
-                className="@container group block h-full overflow-hidden rounded-2xl border border-primary-blue/12 bg-white p-6 transition hover:border-primary-blue/30 sm:p-7"
+                className="group block h-full overflow-hidden rounded-2xl border border-primary-blue/12 bg-white p-6 transition-colors hover:border-primary-blue/30 sm:p-7"
               >
-                {/*
-                  The logo frame (12rem) and the pill (about 7rem) need roughly
-                  20rem side by side. That is wider than a card on most phones
-                  and on two-column tablets, so the pill only appears once the
-                  card itself has the room. Measuring the card rather than the
-                  viewport covers both. The link at the bottom of the card says
-                  the same thing, so nothing is lost when it is hidden.
-                */}
-                <div className="flex items-start justify-between gap-6">
-                  <ProductLogo src={product.logoUrl} name={product.name} />
-                  <span className="site-button-light hidden shrink-0 rounded-lg px-4 py-2 text-sm font-semibold @[22rem]:inline-block">
-                    Learn More
-                  </span>
-                </div>
+                <ProductLogo src={product.logoUrl} name={product.name} />
                 <h2 className="mt-8 text-3xl font-semibold text-deep-navy">
                   {product.name}
                   {productCategories[product.slug] && (
-                    <span className="mt-1 block text-lg font-semibold text-primary-blue">
+                    <span className="mt-1 block text-lg text-primary-blue">
                       {productCategories[product.slug].name}
                     </span>
                   )}
                 </h2>
                 <p className="mt-4 max-w-xl leading-7 text-dark-text/72">{product.shortDescription}</p>
                 <span className="mt-8 inline-flex items-center gap-2 font-semibold text-primary-blue">
-                  Learn More
+                  Learn more
                   <ArrowRight size={16} className="transition group-hover:translate-x-1" />
                 </span>
               </Link>

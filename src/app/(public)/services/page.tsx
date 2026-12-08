@@ -1,9 +1,7 @@
-import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { Check } from "lucide-react";
 import ServiceInquiryModal from "./service-inquiry-modal";
-import ServiceScrollTrail from "./service-scroll-trail";
 import { SiteDirectory } from "@/components/public/internal-links";
 import { clusters } from "@/lib/internal-links";
 import { serviceCatalog as services } from "@/lib/services";
@@ -39,46 +37,23 @@ export function generateMetadata(): Metadata {
 }
 
 
-function ServiceImage({ service }: { service: (typeof services)[number] }) {
-  return (
-    <div
-      data-trail-anchor
-      className="relative z-10 mx-auto flex w-full max-w-xl items-center justify-center rounded-2xl bg-soft-blue/35 p-3 md:p-5 lg:max-w-none lg:rounded-2xl lg:border lg:border-primary-blue/10 lg:bg-white lg:p-7"
-    >
-      <div className="absolute inset-4 rounded-2xl bg-[radial-gradient(circle_at_30%_20%,rgba(3,66,197,0.12),transparent_42%),radial-gradient(circle_at_80%_78%,rgba(0,187,92,0.14),transparent_38%)]" />
-      <div className="relative aspect-[4/3] w-full">
-        <Image
-          src={service.image}
-          alt={service.imageAlt}
-          fill
-          sizes="(min-width: 1024px) 42vw, 90vw"
-          className="object-contain"
-          priority={service.number === "01"}
-        />
-      </div>
-    </div>
-  );
-}
-
 function ServiceCopy({ service }: { service: (typeof services)[number] }) {
   return (
-    <div className="relative z-10">
-      <h2 className="text-3xl font-semibold leading-tight text-deep-navy md:text-5xl">{service.title}</h2>
-      <p className="mt-5 text-lg font-semibold leading-8 text-primary-blue">{service.subtitle}</p>
-      <p className="mt-5 leading-8 text-dark-text/74">{service.description}</p>
-      <div className="mt-7 grid gap-3 sm:grid-cols-2">
-        {service.features.map((feature) => (
-          <div
-            key={feature}
-            className="flex items-center gap-3 rounded-xl border border-primary-blue/10 bg-white px-4 py-3 text-sm font-semibold text-deep-navy"
-          >
-            <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-soft-green text-primary-green">
-              <Check size={15} strokeWidth={2.4} />
-            </span>
-            {feature}
-          </div>
-        ))}
+    <article className="grid gap-x-16 gap-y-6 border-t border-deep-navy/15 py-12 md:py-16 lg:grid-cols-[0.8fr_1.2fr]">
+      <div>
+        <h2 className="text-3xl leading-tight text-deep-navy md:text-4xl">{service.title}</h2>
+        <p className="mt-4 max-w-md text-lg leading-8 text-dark-text/72">{service.subtitle}</p>
       </div>
+      <div>
+      <p className="text-lg leading-8 text-dark-text/76">{service.description}</p>
+      <ul className="mt-7 grid gap-x-8 gap-y-3 sm:grid-cols-2">
+        {service.features.map((feature) => (
+          <li key={feature} className="flex items-center gap-3 font-semibold text-deep-navy">
+            <Check size={16} strokeWidth={2} className="shrink-0 text-primary-green" aria-hidden="true" />
+            {feature}
+          </li>
+        ))}
+      </ul>
       <p className="mt-6 leading-8 text-dark-text/74">
         Read more:{" "}
         {service.links.map((link, index) => (
@@ -93,7 +68,8 @@ function ServiceCopy({ service }: { service: (typeof services)[number] }) {
           </span>
         ))}
       </p>
-    </div>
+      </div>
+    </article>
   );
 }
 
@@ -134,27 +110,23 @@ export default function ServicesPage() {
   ];
 
   return (
-    <main id="services-page" className="relative isolate overflow-hidden bg-white">
+    <main className="bg-white">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
-      <ServiceScrollTrail containerId="services-page" />
-      <section className="page-x relative overflow-hidden bg-soft-blue/45 pb-16 pt-32 md:pb-20 md:pt-36">
-        <div className="absolute inset-0 bg-[linear-gradient(135deg,rgba(255,255,255,0.86),rgba(232,255,243,0.42)),radial-gradient(circle_at_18%_18%,rgba(3,66,197,0.14),transparent_32%),radial-gradient(circle_at_82%_18%,rgba(0,187,92,0.16),transparent_30%)]" />
-        <div className="relative z-10 mx-auto max-w-5xl text-center">
-          <p className="text-sm font-semibold text-primary-blue">What we do</p>
-          <h1 className="mt-4 text-4xl font-semibold leading-tight text-deep-navy md:text-6xl">
-            IT Services in Nepal, all under one team.
+      <section className="page-x bg-soft-blue pb-16 pt-32 md:pb-20 md:pt-40">
+        <div className="mx-auto max-w-7xl">
+          <h1 className="max-w-3xl text-4xl leading-tight text-deep-navy md:text-6xl">
+            IT services in Nepal, all under one team<span className="accent-dot">.</span>
           </h1>
-          <p className="mx-auto mt-6 max-w-3xl text-lg leading-8 text-dark-text/74">
+          <p className="mt-6 max-w-2xl text-lg leading-8 text-dark-text/76">
             Websites, custom software, SEO, marketing, design, and training. Six things most businesses in Nepal end up buying
             from six different vendors who blame each other when something breaks. We do all of it, so nobody has anyone to
             blame but us.
-            <span data-trail-anchor className="relative inline-block h-2 w-2 align-baseline" />
           </p>
-          <div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
-            <Link href="/contact" className="focus-ring site-button inline-flex items-center justify-center gap-2 rounded-[10px] px-7 py-3 font-semibold">
+          <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+            <Link href="/contact" className="focus-ring site-button inline-flex items-center justify-center px-6 py-3 font-semibold">
               Get a free quote
             </Link>
-            <Link href="/website-cost-in-nepal" className="focus-ring site-button-light inline-flex items-center justify-center gap-2 rounded-[10px] px-7 py-3 font-semibold">
+            <Link href="/website-cost-in-nepal" className="focus-ring site-button-light inline-flex items-center justify-center px-6 py-3 font-semibold">
               What affects the cost
             </Link>
           </div>
@@ -163,12 +135,12 @@ export default function ServicesPage() {
 
       {/* What every project includes, stated plainly. Buyers scan for this and
           answer engines quote it when asked how a Nepali IT company works. */}
-      <section className="page-x relative z-10 border-y border-primary-blue/10 bg-white py-12 md:py-14">
+      <section className="page-x bg-white pt-16 md:pt-20">
         <div className="mx-auto max-w-7xl">
-          <h2 className="text-center text-sm font-semibold text-primary-blue">
+          <h2 className="text-2xl text-deep-navy md:text-3xl">
             What comes with every project
           </h2>
-          <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-8 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
             {[
               {
                 title: "A free first consultation",
@@ -187,42 +159,20 @@ export default function ServicesPage() {
                 text: "We stay reachable once you go live, when the real questions turn up during a busy morning.",
               },
             ].map((item) => (
-              <div key={item.title} className="rounded-xl border border-primary-blue/10 bg-soft-blue/30 p-5">
-                <div className="flex items-start gap-3">
-                  <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-soft-green text-primary-green">
-                    <Check size={14} strokeWidth={2.5} />
-                  </span>
-                  <div>
-                    <h3 className="font-semibold text-deep-navy">{item.title}</h3>
-                    <p className="mt-2 text-sm leading-6 text-dark-text/70">{item.text}</p>
-                  </div>
-                </div>
+              <div key={item.title} className="border-t border-deep-navy/15 pt-5">
+                <h3 className="text-lg text-deep-navy">{item.title}</h3>
+                <p className="mt-2 leading-7 text-dark-text/72">{item.text}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      <section id="services-experience" className="page-x relative isolate overflow-hidden py-16 md:py-20 lg:py-28">
-        <div className="absolute inset-0 z-0 bg-[radial-gradient(circle_at_18%_8%,rgba(3,66,197,0.08),transparent_28%),radial-gradient(circle_at_84%_36%,rgba(0,187,92,0.1),transparent_24%),linear-gradient(180deg,#ffffff_0%,#f8fbff_46%,#ffffff_100%)]" />
-        <div className="relative z-10 mx-auto grid max-w-7xl gap-8 md:gap-12 lg:gap-20">
-          {services.map((service) => {
-            const imageFirst = service.imagePosition === "left";
-
-            return (
-              <article
-                key={service.number}
-                className="grid gap-7 rounded-2xl border border-primary-blue/10 bg-white p-5 md:p-7 lg:grid-cols-2 lg:items-center lg:gap-12 lg:rounded-none lg:border-0 lg:bg-transparent lg:p-0"
-              >
-                <div className={imageFirst ? "lg:order-1" : "lg:order-2"}>
-                  <ServiceImage service={service} />
-                </div>
-                <div className={imageFirst ? "lg:order-2" : "lg:order-1"}>
-                  <ServiceCopy service={service} />
-                </div>
-              </article>
-            );
-          })}
+      <section id="services-experience" className="page-x bg-white py-16 md:py-20">
+        <div className="mx-auto max-w-7xl">
+          {services.map((service) => (
+            <ServiceCopy key={service.number} service={service} />
+          ))}
         </div>
       </section>
 

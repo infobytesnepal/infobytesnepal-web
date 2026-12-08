@@ -20,8 +20,8 @@ type SectionImageProps = {
  * Content image used to break up long text sections.
  *
  * The wrapper reserves the full box before the file arrives, so the image
- * contributes nothing to Cumulative Layout Shift, and it carries a soft brand
- * gradient. That gradient is deliberate: several of these slots point at assets
+ * contributes nothing to Cumulative Layout Shift, and it carries a quiet
+ * background. That is deliberate: several of these slots point at assets
  * that are still being produced, and an empty slot degrades to a clean coloured
  * panel rather than a broken image icon on a live page.
  *
@@ -51,7 +51,7 @@ export default function SectionImage({
 
   return (
     <div
-      className={`relative overflow-hidden rounded-2xl border border-primary-blue/10 bg-[linear-gradient(135deg,#e8f0ff_0%,#f4f9ff_45%,#e9fff4_100%)] ${className}`}
+      className={`relative overflow-hidden rounded-2xl border border-primary-blue/10 bg-soft-blue ${className}`}
     >
       {optimizable ? (
         <Image

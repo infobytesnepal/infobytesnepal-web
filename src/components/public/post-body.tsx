@@ -172,7 +172,7 @@ export default function PostBody({ blocks }: { blocks: PostBlock[] }) {
 
           case "quote":
             return (
-              <figure key={key} className="my-2 border-l-2 border-primary-green bg-soft-green/30 py-5 pl-6 pr-5">
+              <figure key={key} className="my-2 border-l-2 border-primary-green bg-soft-blue/30 py-5 pl-6 pr-5">
                 <blockquote className="text-lg leading-8 text-deep-navy/85">
                   {renderInline(block.text, key)}
                 </blockquote>

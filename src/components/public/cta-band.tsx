@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, Phone, ShieldCheck } from "lucide-react";
+import { ArrowRight, Phone } from "lucide-react";
 
 /**
  * The closing CTA band used at the bottom of the home page, extracted so /blog
@@ -29,9 +29,7 @@ export default function CtaBand({
     <section className={className}>
       <div className="relative mx-auto max-w-6xl overflow-hidden rounded-2xl bg-deep-navy px-7 py-14 text-center text-white md:px-12 md:py-16">
         <div className="relative">
-          <span className="inline-flex items-center gap-2 rounded-lg border border-white/30 bg-white/10 px-4 py-1.5 text-xs font-semibold">
-            <ShieldCheck size={14} /> {eyebrow}
-          </span>
+          <p className="text-sm font-semibold text-white/75">{eyebrow}</p>
           <h2 className="mx-auto mt-5 max-w-2xl text-3xl font-semibold leading-tight md:text-5xl">{title}</h2>
           <p className="mx-auto mt-4 max-w-xl text-white/85 md:text-lg">{text}</p>
           <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">

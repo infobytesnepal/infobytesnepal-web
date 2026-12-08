@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
 export default function GetStartedButton({
   interest,
   className,
-  label = "Get Started",
+  label = "Get started",
   variant = "primary",
 }: {
   interest?: string;
