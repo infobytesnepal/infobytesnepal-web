@@ -13,12 +13,11 @@ import { getCanonicalSiteUrl } from "./utils";
  *
  *   RESEND_API_KEY   required
  *   LEAD_ALERT_TO    required, one address or several separated by commas
- *   LEAD_ALERT_FROM  optional. The default sender only delivers to the address
- *                    that owns the Resend account; set this to an address on our
- *                    own domain once the domain is verified there.
+ *   LEAD_ALERT_FROM  optional, to replace the default sender. Must be on a domain
+ *                    verified in Resend.
  *
- * With either required variable missing nothing is sent, which is what keeps a
- * local run from emailing anybody.
+ * With either required variable missing nothing is sent. Both are also in
+ * `.env.local`, so a form submitted on a local run sends a real email.
  */
 
 export type LeadAlert = {
@@ -37,7 +36,7 @@ export type LeadAlert = {
 };
 
 const endpoint = "https://api.resend.com/emails";
-const defaultFrom = "Infobytes Nepal Website <onboarding@resend.dev>";
+const defaultFrom = "Infobytes Nepal Website <website-inquiry@infobytesnepal.com>";
 const retryDelaysMs = [1_000, 4_000];
 
 function escapeHtml(value: string) {
@@ -74,7 +73,7 @@ export function buildLeadEmail(lead: LeadAlert, receivedAt = new Date()) {
     timeZone: "Asia/Kathmandu",
   }).format(receivedAt);
 
-  const subject = `New lead: ${name}${organization ? `, ${organization}` : ""}${interest ? ` (${interest})` : ""}`.slice(0, 180);
+  const subject = `Website Inquiry - ${name}${organization ? `, ${organization}` : ""}${interest ? ` (${interest})` : ""}`.slice(0, 180);
   const rows = [
     ["Name", name],
     ["Organisation", organization],
@@ -104,7 +103,7 @@ export function buildLeadEmail(lead: LeadAlert, receivedAt = new Date()) {
   ].join("\n");
 
   const html = `<div style="font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.5;color:#1a2233;max-width:560px">
-<h1 style="font-size:20px;margin:0 0 16px">New lead from the website</h1>
+<h1 style="font-size:20px;margin:0 0 16px">Website inquiry</h1>
 <table style="border-collapse:collapse;width:100%">${rows
     .map(
       ([label, value]) =>
