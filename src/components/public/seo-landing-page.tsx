@@ -193,7 +193,7 @@ export default function SeoLandingPage({ page }: { page: SeoLandingPageData }) {
           <TrustedBy
             customers={healthCustomers}
             heading="Healthcare organisations we work with"
-            className="page-x border-b border-primary-blue/10 bg-white py-12 md:py-14"
+            className="bg-white py-12 md:py-14"
           />
         )}
 

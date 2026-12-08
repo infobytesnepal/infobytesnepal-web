@@ -25,8 +25,8 @@ export async function generateMetadata(): Promise<Metadata> {
       "Rajesh Pandey",
       "Shiwam Paudel Infobytes Nepal",
       "Rajesh Pandey Infobytes Nepal",
-      "Founder Infobytes Nepal",
-      "Co-Founder CEO Infobytes Nepal",
+      "Founder CEO Infobytes Nepal",
+      "Co-Founder Infobytes Nepal",
       "Infobytes Nepal founders",
       "Infobytes Nepal Bhaktapur",
     ],
@@ -37,8 +37,8 @@ export async function generateMetadata(): Promise<Metadata> {
       siteName: "Infobytes Nepal",
       type: "profile",
       images: [
-        { url: "/assets/about/shiwam-paudel.webp", alt: "Shiwam Paudel, Co-Founder and CEO of Infobytes Nepal" },
-        { url: "/assets/about/rajesh-pandey.webp", alt: "Rajesh Pandey, Founder of Infobytes Nepal" },
+        { url: "/assets/about/shiwam-paudel.webp", alt: "Shiwam Paudel, Founder & CEO of Infobytes Nepal" },
+        { url: "/assets/about/rajesh-pandey.webp", alt: "Rajesh Pandey, Co-Founder of Infobytes Nepal" },
       ],
     },
     twitter: {
@@ -105,7 +105,7 @@ export default async function AboutPage() {
       name: "Shiwam Paudel",
       givenName: "Shiwam",
       familyName: "Paudel",
-      jobTitle: "Cofounder and CEO",
+      jobTitle: "Founder & CEO",
       image: `${siteUrl}/assets/about/shiwam-paudel.webp`,
       url: `${siteUrl}/about#shiwam-paudel`,
       worksFor: {
@@ -132,7 +132,7 @@ export default async function AboutPage() {
       name: "Rajesh Pandey",
       givenName: "Rajesh",
       familyName: "Pandey",
-      jobTitle: "Founder",
+      jobTitle: "Co-Founder",
       image: `${siteUrl}/assets/about/rajesh-pandey.webp`,
       url: `${siteUrl}/about#rajesh-pandey`,
       worksFor: {
@@ -276,7 +276,7 @@ export default async function AboutPage() {
               Every great idea starts with a thought. From simple tea time talks, but with a vision to solve real problems with a few lines of code, Pravyo is a beginning. We could do a lot more with technology.
             </p>
             <p className="mt-7 font-semibold italic">Rajesh Pandey</p>
-            <p className="italic">Founder, Infobytes Nepal</p>
+            <p className="italic">Co-Founder, Infobytes Nepal</p>
           </div>
         </article>
 
@@ -294,7 +294,7 @@ export default async function AboutPage() {
             <h2 className="text-2xl font-semibold md:text-4xl">{started.title}</h2>
             <p className="mt-4 max-w-xl leading-7">{started.body}</p>
             <p className="mt-7 font-semibold italic">Shiwam Paudel</p>
-            <p className="italic">Cofounder and CEO, Infobytes Nepal</p>
+            <p className="italic">Founder &amp; CEO, Infobytes Nepal</p>
           </div>
         </article>
  */}

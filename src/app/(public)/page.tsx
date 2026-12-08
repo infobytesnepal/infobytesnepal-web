@@ -512,7 +512,7 @@ export default async function HomePage() {
       <TrustedBy
         customers={customers}
         heading="Trusted by clinics, labs, and businesses in Nepal"
-        className="page-x border-b border-primary-blue/10 bg-white py-14 md:py-16"
+        className="bg-white py-14 md:py-16"
       />
 
       {/* ---------- Direct answer block (featured snippets, AI Overviews, voice) ---------- */}

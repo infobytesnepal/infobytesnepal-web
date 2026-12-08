@@ -145,13 +145,22 @@ export async function organizationSchema() {
     },
     // Wire the people into the Organization entity graph so search engines
     // associate each person with Infobytes Nepal (strengthens name searches).
-    founder: {
-      "@type": "Person",
-      "@id": `${siteUrl}/about#rajesh-pandey`,
-      name: "Rajesh Pandey",
-      jobTitle: "Founder",
-      url: `${siteUrl}/about`,
-    },
+    founder: [
+      {
+        "@type": "Person",
+        "@id": `${siteUrl}/about#shiwam-paudel`,
+        name: "Shiwam Paudel",
+        jobTitle: "Founder & CEO",
+        url: `${siteUrl}/about`,
+      },
+      {
+        "@type": "Person",
+        "@id": `${siteUrl}/about#rajesh-pandey`,
+        name: "Rajesh Pandey",
+        jobTitle: "Co-Founder",
+        url: `${siteUrl}/about`,
+      },
+    ],
     employee: team.map((member) => ({
       "@type": "Person",
       "@id": `${siteUrl}/team/${member.slug}#person`,

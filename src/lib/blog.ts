@@ -100,9 +100,9 @@ export const authors: Author[] = [
   {
     slug: "shiwam-paudel",
     name: "Shiwam Paudel",
-    role: "Cofounder and CEO",
+    role: "Founder & CEO",
     image: "/assets/about/shiwam-paudel.webp",
-    bio: "Shiwam is cofounder and CEO of Infobytes Nepal in Bhaktapur, and writes about setting up and running a business in Nepal.",
+    bio: "Shiwam is the founder and CEO of Infobytes Nepal in Bhaktapur, and writes about setting up and running a business in Nepal.",
     onAboutPage: true,
   },
 ];

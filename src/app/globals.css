@@ -272,6 +272,28 @@ select {
   animation-play-state: paused;
 }
 
+/* Customer reel: two identical strips side by side, each at least as wide as the
+   screen, both sliding left by exactly their own width. */
+@keyframes reel {
+  to { transform: translateX(-100%); }
+}
+
+.reel {
+  display: flex;
+  overflow: hidden;
+}
+
+.reel-strip {
+  display: flex;
+  flex-shrink: 0;
+  min-width: 100%;
+  animation: reel 44s linear infinite;
+}
+
+.reel:hover .reel-strip {
+  animation-play-state: paused;
+}
+
 /* ---------- Pointer ----------
    Tailwind 4 resets buttons to the arrow cursor. Links already show the hand;
    this makes every other clickable control match. */
@@ -326,6 +348,22 @@ select {
 
   .marquee-track {
     animation: none !important;
+  }
+
+  /* No motion: show every customer at once in a plain wrapped list. */
+  .reel-strip {
+    animation: none !important;
+    flex-shrink: 1;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .reel-strip > li {
+    flex-grow: 0;
+  }
+
+  .reel-copy {
+    display: none;
   }
 
   /* Reveal is inert under reduced motion: the component skips the observer, and
