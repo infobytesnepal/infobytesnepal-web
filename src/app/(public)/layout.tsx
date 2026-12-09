@@ -1,5 +1,6 @@
 import Navbar from "@/components/public/navbar";
 import Footer from "@/components/public/footer";
+import CallNowButton from "@/components/public/call-now-button";
 import WebMcpTools from "@/components/public/webmcp";
 import { GetStartedProvider } from "@/components/public/get-started-context";
 import { getSettings } from "@/lib/data";
@@ -39,6 +40,7 @@ export default async function PublicLayout({ children }: { children: React.React
       <WebMcpTools />
       <main className="overflow-x-clip">{children}</main>
       <Footer />
+      <CallNowButton />
     </GetStartedProvider>
   );
 }

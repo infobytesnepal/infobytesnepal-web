@@ -287,7 +287,7 @@ export default async function JobPage({ params }: PageProps) {
 
       {/* Mobile apply bar. Hidden on desktop, where the sticky card does the job. */}
       {job.isOpen && (
-        <div className="fixed inset-x-0 bottom-0 z-40 border-t border-primary-blue/12 bg-white px-4 py-3 lg:hidden">
+        <div data-bottom-bar className="fixed inset-x-0 bottom-0 z-40 border-t border-primary-blue/12 bg-white px-4 py-3 lg:hidden">
           <div className="mx-auto flex max-w-3xl items-center gap-3">
             <div className="min-w-0 flex-1">
               <p className="truncate text-sm font-semibold text-deep-navy">{job.title}</p>

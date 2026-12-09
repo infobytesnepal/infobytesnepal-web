@@ -267,7 +267,7 @@ export default async function Footer() {
           </div>
         </div>
       </div>
-      <div className="page-x flex flex-col gap-2 border-t border-white/20 py-4 text-xs text-white/70 sm:flex-row sm:items-center sm:justify-between">
+      <div className="page-x flex flex-col gap-2 border-t border-white/20 pb-24 pt-4 text-xs text-white/70 sm:flex-row sm:items-center sm:justify-between">
         <p>© {new Date().getFullYear()} Infobytes Nepal Pvt. Ltd. All rights reserved.</p>
         <p>
           <Link href="/software-development-company-in-nepal" className="transition hover:text-white">

@@ -310,6 +310,26 @@ select {
   will-change: auto;
 }
 
+/* Floating "Call now" button: the handset gives a short ring every 6 s. */
+@keyframes call-ring {
+  0%, 82%, 100% { transform: rotate(0); }
+  84%, 88%, 92% { transform: rotate(-14deg); }
+  86%, 90%, 94% { transform: rotate(14deg); }
+}
+
+.call-now-icon {
+  animation: call-ring 6s ease-in-out infinite;
+  transform-origin: 50% 50%;
+}
+
+/* A page with its own sticky bottom bar (a job's Apply bar, phones only) lifts
+   the button above it. */
+@media (max-width: 1023.98px) {
+  body:has([data-bottom-bar]) .call-now {
+    bottom: calc(5.25rem + env(safe-area-inset-bottom));
+  }
+}
+
 /* ---------- Reduced motion ---------- */
 
 @media (prefers-reduced-motion: reduce) {
@@ -322,7 +342,8 @@ select {
     transition-duration: 0.001ms !important;
   }
 
-  .marquee-track {
+  .marquee-track,
+  .call-now-icon {
     animation: none !important;
   }
 
