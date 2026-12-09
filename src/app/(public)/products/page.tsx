@@ -1,11 +1,13 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { ArrowRight } from "lucide-react";
+import HeroSection from "@/components/public/hero-section";
 import InternalLinkHub from "@/components/public/internal-links";
 import ProductLogo from "@/components/public/product-logo";
 import Reveal from "@/components/public/reveal";
 import { productCategories } from "@/lib/content";
 import { getProducts } from "@/lib/data";
+import { productsHeroVideo } from "@/lib/hero-video";
 import { basicPageMetadata } from "@/lib/seo";
 
 /**
@@ -29,29 +31,31 @@ export default async function ProductsPage() {
   const products = await getProducts();
   return (
     <>
-    <section className="page-x bg-white pb-20 pt-32">
+    <HeroSection video={productsHeroVideo}>
+      <p className="text-sm font-semibold text-primary-blue">Our Products</p>
+      <h1 className="mt-4 text-4xl text-deep-navy md:text-6xl">
+        Business software made in Nepal<span className="accent-dot">.</span>
+      </h1>
+      <p className="mt-6 text-lg leading-8 text-dark-text/74">
+        Six systems we built, run, and support ourselves. ClinicNP runs clinics and their pharmacies, Nidanyo runs
+        medical laboratories, Serviol runs field service teams, Purseol runs field sales, LeadRack keeps leads from
+        going cold, and Pravyo makes student talent easier to present. If your requirement sits outside these, we
+        also do{" "}
+        <Link href="/software-development-company-in-nepal" className="focus-ring rounded font-semibold text-primary-blue underline decoration-primary-blue/30 underline-offset-4">
+          custom software development in Nepal
+        </Link>
+        .
+      </p>
+    </HeroSection>
+    <section className="page-x bg-white pb-20 pt-16 md:pt-20">
       <div className="mx-auto max-w-7xl">
-        <Reveal className="max-w-3xl">
-          <p className="text-sm font-semibold text-primary-blue">Our Products</p>
-          <h1 className="mt-4 text-4xl font-semibold text-deep-navy md:text-6xl">Business software made in Nepal.</h1>
-          <p className="mt-6 text-lg leading-8 text-dark-text/74">
-            Six systems we built, run, and support ourselves. ClinicNP runs clinics and their pharmacies, Nidanyo runs
-            medical laboratories, Serviol runs field service teams, Purseol runs field sales, LeadRack keeps leads from
-            going cold, and Pravyo makes student talent easier to present. If your requirement sits outside these, we
-            also do{" "}
-            <Link href="/software-development-company-in-nepal" className="focus-ring rounded font-semibold text-primary-blue underline decoration-primary-blue/30 underline-offset-4">
-              custom software development in Nepal
-            </Link>
-            .
-          </p>
-        </Reveal>
         {/*
           `grid-cols-1` rather than no template: an implicit column sizes to its
           widest item's min-content, so one card that cannot shrink widened the
           whole column past the screen and the right edge of every card was cut
           off on phones.
         */}
-        <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2">
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
           {products.map((product) => (
             <Reveal key={product.slug}>
               <Link

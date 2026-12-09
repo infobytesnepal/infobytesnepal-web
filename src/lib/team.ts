@@ -115,6 +115,48 @@ export const team: TeamMember[] = [
     ],
     sameAs: [],
   },
+  {
+    slug: "sagar-dhami",
+    name: "Sagar Dhami",
+    role: "Full Stack Web Developer",
+    image: "/assets/about/sagar-dhami.webp",
+    summary:
+      "Sagar Dhami is a full stack web developer at Infobytes Nepal, building the websites and web applications clients use, from the pages visitors see to the server and database behind them.",
+    location: "Bhaktapur, Nepal",
+    expertise: [
+      "Full Stack Web Development",
+      "Website Development",
+      "Web Application Development",
+      "Front End Development",
+      "Back End and API Development",
+    ],
+    bio: [
+      "Sagar works on both halves of the web projects at Infobytes Nepal: the pages and screens people use, and the server, database, and integrations that make them work.",
+      "Having one developer across the whole stack keeps a feature in one pair of hands from the form a visitor fills in to the record it creates, which makes problems quicker to trace and fix.",
+    ],
+    sameAs: [],
+  },
+  {
+    slug: "dibesh-bhandari",
+    name: "Dibesh Bhandari",
+    role: "Data Analyst",
+    image: "/assets/about/dibesh-bhandari.webp",
+    summary:
+      "Dibesh Bhandari is a data analyst at Infobytes Nepal, turning the records our software and campaigns collect into reports and figures people can act on.",
+    location: "Bhaktapur, Nepal",
+    expertise: [
+      "Data Analysis",
+      "Reporting and Dashboards",
+      "Data Cleaning and Migration",
+      "Business Intelligence",
+      "Marketing Analytics",
+    ],
+    bio: [
+      "Dibesh works with the data behind Infobytes Nepal's projects: the records our clients' systems collect and the numbers our marketing work produces.",
+      "His job is to make that data usable. That means cleaning it, checking it, and presenting it as reports and figures that answer the questions a business owner actually asks.",
+    ],
+    sameAs: [],
+  },
 ];
 
 export function getTeamMember(slug: string) {

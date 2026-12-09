@@ -202,7 +202,7 @@ export default async function Footer() {
     <footer className="bg-deep-navy text-white">
       <div className="page-x grid grid-cols-2 gap-x-8 gap-y-8 py-12 sm:grid-cols-3 xl:grid-cols-7">
         <div className="col-span-full xl:col-span-2">
-          <Image src="/assets/brand/infobytes-nepal-logo-white.webp" alt="Infobytes Nepal logo" width={640} height={309} className="h-12 w-auto object-contain" />
+          <Image src="/assets/brand/infobytes-nepal-logo-white.webp" alt="Infobytes Nepal logo" width={640} height={309} className="h-14 w-auto object-contain md:h-16" />
           <p className="mt-4 font-semibold text-white">{settings.tagline}</p>
           <p className="mt-3 max-w-sm text-sm leading-6 text-white/78">{footer.text}</p>
           <div className="mt-5 flex flex-wrap items-center gap-2 xl:gap-1.5 text-white/78">

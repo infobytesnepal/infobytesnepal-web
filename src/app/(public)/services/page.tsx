@@ -1,8 +1,10 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { Check } from "lucide-react";
+import HeroSection from "@/components/public/hero-section";
 import ServiceInquiryModal from "./service-inquiry-modal";
 import { SiteDirectory } from "@/components/public/internal-links";
+import { servicesHeroVideo } from "@/lib/hero-video";
 import { clusters } from "@/lib/internal-links";
 import { serviceCatalog as services } from "@/lib/services";
 import { getCanonicalSiteUrl } from "@/lib/utils";
@@ -112,26 +114,24 @@ export default function ServicesPage() {
   return (
     <main className="bg-white">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
-      <section className="page-x bg-soft-blue pb-16 pt-32 md:pb-20 md:pt-40">
-        <div className="mx-auto max-w-7xl">
-          <h1 className="max-w-3xl text-4xl leading-tight text-deep-navy md:text-6xl">
-            IT services in Nepal, all under one team<span className="accent-dot">.</span>
-          </h1>
-          <p className="mt-6 max-w-2xl text-lg leading-8 text-dark-text/76">
-            Websites, custom software, SEO, marketing, design, and training. Six things most businesses in Nepal end up buying
-            from six different vendors who blame each other when something breaks. We do all of it, so nobody has anyone to
-            blame but us.
-          </p>
-          <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-            <Link href="/contact" className="focus-ring site-button inline-flex items-center justify-center px-6 py-3 font-semibold">
-              Get a free quote
-            </Link>
-            <Link href="/website-cost-in-nepal" className="focus-ring site-button-light inline-flex items-center justify-center px-6 py-3 font-semibold">
-              What affects the cost
-            </Link>
-          </div>
+      <HeroSection video={servicesHeroVideo}>
+        <h1 className="text-4xl leading-tight text-deep-navy md:text-6xl">
+          IT services in Nepal, all under one team<span className="accent-dot">.</span>
+        </h1>
+        <p className="mt-6 text-lg leading-8 text-dark-text/76">
+          Websites, custom software, SEO, marketing, design, and training. Six things most businesses in Nepal end up buying
+          from six different vendors who blame each other when something breaks. We do all of it, so nobody has anyone to
+          blame but us.
+        </p>
+        <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+          <Link href="/contact" className="focus-ring site-button inline-flex items-center justify-center px-6 py-3 font-semibold">
+            Get a free quote
+          </Link>
+          <Link href="/website-cost-in-nepal" className="focus-ring site-button-light inline-flex items-center justify-center px-6 py-3 font-semibold">
+            What affects the cost
+          </Link>
         </div>
-      </section>
+      </HeroSection>
 
       {/* What every project includes, stated plainly. Buyers scan for this and
           answer engines quote it when asked how a Nepali IT company works. */}
