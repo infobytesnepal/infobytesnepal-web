@@ -1,9 +1,11 @@
 import Image from "next/image";
+import RemoteBadgeImage from "@/components/public/remote-badge-image";
 
 /**
  * Third-party directory listings and awards.
  *
  * Adding the next badge is one object in this array; the strip lays itself out.
+ * The TechBehemoths badge below is the exception, for the reason given there.
  *
  * The artwork is served from `public/assets/badges/` rather than hotlinked from
  * the issuing directory. Hotlinking would put a render-blocking request to
@@ -60,6 +62,34 @@ export default function BadgeStrip({ className = "page-x bg-white pb-12 pt-4" }:
               </a>
             </li>
           ))}
+          {/*
+            TechBehemoths verification, 2026-12-10. Unlike the badges above this
+            is their snippet as issued: their bot checks the page for the link to
+            our profile (a followed link, so no "nofollow"), the
+            data-techbehemoths-verification attribute, and their own image URL.
+            Self-hosting the image or changing the link would fail verification.
+          */}
+          <li>
+            <a
+              href="https://techbehemoths.com/company/infobytes-nepal-pvt-ltd"
+              target="_blank"
+              rel="noopener"
+              data-techbehemoths-verification=""
+              className="focus-ring group flex items-center gap-4 rounded-xl border border-primary-blue/10 bg-white px-4 py-3 transition hover:border-primary-blue/30"
+            >
+              <RemoteBadgeImage
+                src="https://cdn.techbehemoths.com/public/static/validation/tb-verified-logo.svg"
+                alt="TechBehemoths Verification"
+                className="h-[74px] w-auto max-w-[120px] shrink-0 object-contain md:h-[88px]"
+              />
+              <span className="max-w-[11rem]">
+                <span className="block text-sm font-semibold leading-5 text-deep-navy transition group-hover:text-primary-blue">
+                  Verified Company
+                </span>
+                <span className="mt-0.5 block text-xs text-dark-text/60">TechBehemoths</span>
+              </span>
+            </a>
+          </li>
         </ul>
       </div>
     </section>

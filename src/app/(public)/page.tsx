@@ -286,6 +286,8 @@ const partners: Partner[] = [
     // box from this ratio, so a stale value renders the logo at the wrong size.
     logoWidth: 475,
     logoHeight: 260,
+    website: "https://www.himalhealthclinic.com.np",
+    phone: { label: "+977 981 4222858", href: "tel:+9779814222858" },
     description:
       "Himal Health Clinic Pvt. Ltd. is our health partner in Bhaktapur, looking after the wellbeing of the people behind the work we deliver.",
     location: "Katunje, Bhaktapur",
