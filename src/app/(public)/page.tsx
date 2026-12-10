@@ -78,7 +78,7 @@ const featuredServices = [
 
 // Every figure here has to be something a visitor could check. "Best-in-Class"
 // used to sit in the third slot, which is a claim about ourselves that nobody
-// can verify; the product count is a fact, and the six products are listed and
+// can verify; the product count is a fact, and the four products are listed and
 // linked further down the same page.
 //
 // "Quality / IT Services that we offer" was the same mistake in a quieter form:
@@ -86,7 +86,7 @@ const featuredServices = [
 // registered, which anyone can check against the company registry.
 const stats = [
   { value: "Since 2023", label: "Registered as Infobytes Nepal Pvt. Ltd." },
-  { value: "Six", label: "Software products we build and support" },
+  { value: "Four", label: "Software products we build and support" },
   { value: "Nepal & Europe", label: "Where our clients are" },
   { value: "Free", label: "First consultation and written quotation" },
 ];
@@ -103,7 +103,7 @@ const proofPoints = [
   {
     title: "We build our own software",
     description:
-      "Our own product suite runs on our own code: ClinicNP for clinics and pharmacies, Nidanyo for medical labs, Serviol for field service, Purseol for field sales, LeadRack for lead tracking, and Pravyo for student talent.",
+      "Our own product suite runs on our own code: ClinicNP for clinics and pharmacies, Nidanyo for medical labs, Serviol for field service, and Praavyo for student talent.",
     icon: Layers,
   },
   {

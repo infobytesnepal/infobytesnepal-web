@@ -90,7 +90,7 @@ export const mcpTools: McpTool[] = [
     name: "list_products",
     title: "List products",
     description:
-      "List the software products Infobytes Nepal builds and supports: ClinicNP (clinic and pharmacy management), Nidanyo (medical laboratory LIOMS), Serviol (service management and FSM), Purseol (field sales), LeadRack (lead tracking), and Pravyo (student talent).",
+      "List the software products Infobytes Nepal builds and supports: ClinicNP (clinic and pharmacy management), Nidanyo (medical laboratory LIOMS), Serviol (service management and FSM), and Praavyo (student talent).",
     inputSchema: noArgs,
     execute: async () => listProducts(),
   },

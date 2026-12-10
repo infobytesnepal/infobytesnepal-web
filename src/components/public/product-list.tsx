@@ -4,7 +4,7 @@ import CmsImage from "@/components/public/cms-image";
 import { stackingCards } from "@/lib/content";
 
 /**
- * The six products on the home page, one ruled row each.
+ * The products on the home page, one ruled row each.
  *
  * These were tall cards that piled up as you scrolled, which took four screens
  * of scrolling and most of a card's height was empty. Each row links to the page

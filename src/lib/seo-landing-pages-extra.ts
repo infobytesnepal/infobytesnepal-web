@@ -110,11 +110,6 @@ export const extraSeoLandingPages = {
         label: "graphic design company in Nepal",
         text: "Creative, brand assets, and post design that keep the feed consistent.",
       },
-      {
-        href: "/products/leadrack",
-        label: "LeadRack lead tracking",
-        text: "Where social inquiries land so follow up stops depending on memory.",
-      },
     ],
     faqs: [
       {

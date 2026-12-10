@@ -67,7 +67,7 @@ export async function GET() {
     "Legal name: Infobytes Nepal Pvt. Ltd.",
     "Tagline: Complexities, now simplified.",
     "",
-    "Infobytes Nepal is a Nepal-based IT company offering custom software development, web development, SEO, digital marketing, graphic design, IT training, website maintenance, and business automation. We also build and support our own software products: ClinicNP (clinic, dental, and pharmacy management software), Nidanyo (laboratory operations and information management for medical laboratories), Serviol (service management, field service management, and AMC), Purseol (field sales management), LeadRack (lead tracking and sales CRM), and Pravyo (student talent bench).",
+    "Infobytes Nepal is a Nepal-based IT company offering custom software development, web development, SEO, digital marketing, graphic design, IT training, website maintenance, and business automation. We also build and support our own software products: ClinicNP (clinic, dental, and pharmacy management software), Nidanyo (laboratory operations and information management for medical laboratories), Serviol (service management, field service management, and AMC), and Praavyo (student talent bench, https://praavyo.com).",
     "",
     `Customers include: ${customers.map((customer) => customer.name).join(", ").replace(/\.$/, "")}.`,
     "",

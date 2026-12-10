@@ -946,7 +946,7 @@ export const faqGroups: FaqGroup[] = [
         id: "services-vs-products",
         question: "What is the difference between your services and your products?",
         answer:
-          "Services are custom work built around your specific requirements. Products (ClinicNP, Nidanyo, Serviol, Purseol, LeadRack, and Pravyo) are ready made systems for clinics and pharmacies, medical laboratories, field service, field sales, lead tracking, and student talent workflows that you can adopt directly and start using much faster.",
+          "Services are custom work built around your specific requirements. Products (ClinicNP, Nidanyo, Serviol, and Praavyo) are ready made systems for clinics and pharmacies, medical laboratories, field service, and student talent workflows that you can adopt directly and start using much faster.",
         more: [
           "If a product covers most of what you need, adopting and configuring it is usually quicker and cheaper than building from zero. We will tell you which route fits.",
         ],

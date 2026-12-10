@@ -30,7 +30,7 @@ export default async function ProductsAdminPage() {
         {products.map((product) => (
           <AdminCard key={product.id}>
             {/*
-              Collapsed by default. Six full edit forms open at once, each with
+              Collapsed by default. Several full edit forms open at once, each with
               two image fields and a long description, made the page several
               thousand pixels tall and the one being edited hard to find.
             */}

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { Check } from "lucide-react";
+import { Check, ExternalLink } from "lucide-react";
 import Breadcrumbs, { breadcrumbSchema } from "@/components/public/breadcrumbs";
 import GetStartedButton from "@/components/public/get-started-button";
 import InternalLinkHub from "@/components/public/internal-links";
@@ -126,8 +126,8 @@ export default async function ProductDetailPage({ params }: Props) {
        * Quote-only, and the markup has to say so.
        *
        * This block previously published `price: "0"` in USD for every product,
-       * which is a machine-readable claim that ClinicNP, Nidanyo, Serviol,
-       * Purseol, LeadRack, and Pravyo are free. None of them are: all six are
+       * which is a machine-readable claim that the products (ClinicNP, Nidanyo,
+       * Serviol, Praavyo, and the rest) are free. None of them are: all are
        * quoted by team, clinic, or lab size and modules. A rich result is not worth a price we
        * would have to correct in public, and an answer engine lifting "free"
        * from here costs a sales conversation before anyone reaches the page.
@@ -158,6 +158,7 @@ export default async function ProductDetailPage({ params }: Props) {
              */
             alternateName: profile.alsoKnownAs,
             featureList: profile.capabilities,
+            ...(profile.website ? { sameAs: [profile.website] } : {}),
             audience: { "@type": "Audience", audienceType: profile.audience },
           }
         : {}),
@@ -192,8 +193,19 @@ export default async function ProductDetailPage({ params }: Props) {
               {category ? `${product.name}: ${category.name} in Nepal` : product.name}
             </h1>
             <p className="mt-6 max-w-3xl text-xl leading-9 text-dark-text/76">{product.shortDescription}</p>
-            <div className="mt-9">
+            <div className="mt-9 flex flex-wrap items-center gap-3">
               <GetStartedButton interest={product.name} />
+              {profile?.website && (
+                <a
+                  href={profile.website}
+                  target="_blank"
+                  rel="noopener"
+                  className="focus-ring site-button-light inline-flex items-center gap-2 px-6 py-3 font-semibold"
+                >
+                  Visit {profile.website.replace(/^https?:\/\//, "")}
+                  <ExternalLink size={16} aria-hidden="true" />
+                </a>
+              )}
             </div>
           </section>
           {screens.length > 0 && (

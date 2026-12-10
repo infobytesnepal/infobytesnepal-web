@@ -399,7 +399,7 @@ export const productAnswers: Record<string, ProductAnswer> = {
         { label: "Maintenance visits created automatically", cells: ["Yes", "No", "Rarely", "Rarely"] },
         { label: "Service report required to close a job", cells: ["Yes", "No", "Rarely", "Rarely"] },
         { label: "Engineer check-ins on a map", cells: ["Yes", "No", "Sometimes", "Rarely"] },
-        { label: "Sales pipeline and lead tracking", cells: ["No, use LeadRack", "By hand", "Yes", "No"] },
+        { label: "Sales pipeline and lead tracking", cells: ["No", "By hand", "Yes", "No"] },
         { label: "Suits", cells: ["Field service teams", "One or two engineers", "Sales teams", "Remote support teams"] },
       ],
     },

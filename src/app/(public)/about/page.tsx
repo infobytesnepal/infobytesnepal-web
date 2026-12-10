@@ -150,7 +150,7 @@ export default async function AboutPage() {
         addressLocality: "Kaushaltar, Bhaktapur",
         addressCountry: "NP",
       },
-      knowsAbout: ["technology", "software products", "business workflow systems", "Pravyo", "Infobytes Nepal"],
+      knowsAbout: ["technology", "software products", "business workflow systems", "Praavyo", "Infobytes Nepal"],
     },
   ];
   return (
@@ -277,7 +277,7 @@ export default async function AboutPage() {
           <div className="order-first pb-2 md:order-none md:self-center md:pb-8">
             <h2 className="text-2xl text-deep-navy md:text-4xl">Where it began</h2>
             <p className="mt-4 max-w-xl text-lg leading-8 text-dark-text/76">
-              Every great idea starts with a thought. From simple tea time talks, but with a vision to solve real problems with a few lines of code, Pravyo is a beginning. We could do a lot more with technology.
+              Every great idea starts with a thought. From simple tea time talks, but with a vision to solve real problems with a few lines of code, Praavyo is a beginning. We could do a lot more with technology.
             </p>
             <p className="mt-6 font-semibold text-deep-navy">Rajesh Pandey</p>
             <p className="text-dark-text/72">Co-Founder, Infobytes Nepal</p>

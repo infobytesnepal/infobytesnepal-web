@@ -16,9 +16,9 @@ export const siteDefaults = {
 
 export const productSeeds = [
   {
-    name: "Pravyo",
-    slug: "pravyo",
-    logoUrl: "/assets/products/pravyo.svg",
+    name: "Praavyo",
+    slug: "praavyo",
+    logoUrl: "/assets/products/praavyo.svg",
     shortDescription:
       "A talent bench for students, built so potential is easier to find, organise, and put in front of the people who are hiring.",
     fullDescription:
@@ -36,26 +36,6 @@ export const productSeeds = [
     displayOrder: 2,
   },
   {
-    name: "Purseol",
-    slug: "purseol",
-    logoUrl: "/assets/products/purseol.svg",
-    shortDescription:
-      "Field sales management that shows managers what is actually happening on client visits, and gives the sales team a fast way to log a visit and move a deal along without paperwork at the end of the day.",
-    fullDescription:
-      "Field sales management that shows managers what is actually happening on client visits, and gives the sales team a fast way to log a visit and move a deal along without paperwork at the end of the day.",
-    displayOrder: 3,
-  },
-  {
-    name: "LeadRack",
-    slug: "leadrack",
-    logoUrl: "/assets/products/leadrack.svg",
-    shortDescription:
-      "Lead tracking built so nothing goes cold by accident. Leads sit on boards, move through stages, and always have an owner and a next step.",
-    fullDescription:
-      "Lead tracking built so nothing goes cold by accident. Leads sit on boards, move through stages, and always have an owner and a next step.",
-    displayOrder: 4,
-  },
-  {
     name: "Nidanyo",
     slug: "nidanyo",
     logoUrl: "/assets/products/nidanyo.png",
@@ -71,7 +51,7 @@ export const productSeeds = [
       "Every role sees only what it should. Front desk, technologist, pathologist, accounts, and administrator each get a defined permission set, and actions are logged, so a corrected result or a cancelled bill has a name and a timestamp attached. Management dashboards summarise test volume by department, revenue by referral source, turnaround time per test, and pending work at any point in the day.",
       "Nidanyo is built and supported from Nepal by Infobytes Nepal. Setup includes loading your existing test catalogue and reference ranges, formatting your report templates, training your staff on their own screens, and staying available after go live when a real question comes up during a busy morning.",
     ].join("\n"),
-    displayOrder: 5,
+    displayOrder: 3,
   },
   {
     name: "ClinicNP",
@@ -94,16 +74,16 @@ export const productSeeds = [
       "Four roles are enforced on the server for every read and every write, not hidden in a menu. The owner sees the whole system and every fiscal year. Counter staff do the day's work and nothing that rewrites history, and whether they may edit a rate on a bill is a permission the owner sets per user. An accountant is read-only across every report including closed years. A doctor sees their own booked consultations and nothing else. Bills are never deleted, visits are cancelled with a reason, and every override, merge, deletion, restore and year close is signed and logged with a name and a time. Backups run on demand and automatically before a year is closed, and reports are served only through an authenticated route, never a public link.",
       "ClinicNP is built and supported from Nepal by Infobytes Nepal. Getting started means a live walkthrough on your own screens, your services and rates loaded in, counter training for your staff, and support on the phone in Nepali when a real question comes up during a busy morning.",
     ].join("\n"),
-    displayOrder: 6,
+    displayOrder: 4,
   },
 ];
 
 /** Per-product title and description, shared by the product page and the DB seed. */
 export const productSeoDefaults: Record<string, { title: string; description: string }> = {
-  pravyo: {
-    title: "Pravyo Student Talent Platform | Infobytes Nepal",
+  praavyo: {
+    title: "Praavyo Student Talent Platform | Infobytes Nepal",
     description:
-      "Pravyo by Infobytes Nepal helps organize, discover, and present student talent for education, training, and consultancy focused workflows in Nepal.",
+      "Praavyo by Infobytes Nepal helps organize, discover, and present student talent for education, training, and consultancy focused workflows in Nepal.",
   },
   serviol: {
     title: "Serviol Service Management Software Nepal | Infobytes Nepal",
@@ -173,7 +153,7 @@ export const productCategories: Record<string, { name: string; links: Array<{ hr
     name: "Lead Management Software",
     links: [{ href: "/crm-software-in-nepal", label: "CRM software in Nepal" }],
   },
-  pravyo: { name: "Student Talent Platform", links: [] },
+  praavyo: { name: "Student Talent Platform", links: [] },
 };
 
 /**
@@ -191,7 +171,13 @@ export const productCategories: Record<string, { name: string; links: Array<{ hr
  */
 export const productAgentProfiles: Record<
   string,
-  { alsoKnownAs: string[]; audience: string; capabilities: string[] }
+  {
+    alsoKnownAs: string[];
+    audience: string;
+    capabilities: string[];
+    /** The product's own website, when it has one. Linked from its page and given to search engines as `sameAs`. */
+    website?: string;
+  }
 > = {
   serviol: {
     /*
@@ -373,7 +359,8 @@ export const productAgentProfiles: Record<
       "ClinicNP Dental for dental clinics: tooth chart, dental-lab work, dentist commission, and salaries",
     ],
   },
-  pravyo: {
+  praavyo: {
+    website: "https://praavyo.com",
     alsoKnownAs: ["student talent platform", "talent bench", "student profile and placement system"],
     audience: "Education institutions, training providers, and consultancies in Nepal working with student talent.",
     capabilities: [
@@ -413,7 +400,7 @@ export const productFaqs: Record<string, Array<{ question: string; answer: strin
     {
       question: "Who makes Nidanyo?",
       answer:
-        "Nidanyo is built and supported by Infobytes Nepal Pvt. Ltd., an IT company based in Kaushaltar, Bhaktapur, Nepal. It is one of six products we build and support ourselves, alongside ClinicNP, Serviol, Purseol, LeadRack, and Pravyo. Implementation, training, and support are handled by the same team that builds it.",
+        "Nidanyo is built and supported by Infobytes Nepal Pvt. Ltd., an IT company based in Kaushaltar, Bhaktapur, Nepal. It is one of four products we build and support ourselves, alongside ClinicNP, Serviol, and Praavyo. Implementation, training, and support are handled by the same team that builds it.",
     },
     {
       question: "Is Nidanyo an LIS, a LIMS, or a LIOMS?",
@@ -455,7 +442,7 @@ export const productFaqs: Record<string, Array<{ question: string; answer: strin
     {
       question: "Who makes ClinicNP?",
       answer:
-        "ClinicNP is built and supported by Infobytes Nepal Pvt. Ltd., an IT company based in Kaushaltar, Bhaktapur, Nepal. It is one of six products we build and support ourselves, alongside Nidanyo, Serviol, Purseol, LeadRack, and Pravyo. Implementation, training, and support are handled by the same team that writes the software.",
+        "ClinicNP is built and supported by Infobytes Nepal Pvt. Ltd., an IT company based in Kaushaltar, Bhaktapur, Nepal. It is one of four products we build and support ourselves, alongside Nidanyo, Serviol, and Praavyo. Implementation, training, and support are handled by the same team that writes the software.",
     },
     {
       question: "Is ClinicNP one system or two?",
@@ -556,10 +543,10 @@ export const productFaqs: Record<string, Array<{ question: string; answer: strin
 
 export const stackingCards = [
   {
-    title: "A Student Talent Bench: Pravyo",
-    product: "Pravyo",
-    href: "/products/pravyo",
-    linkLabel: "See Pravyo",
+    title: "A Student Talent Bench: Praavyo",
+    product: "Praavyo",
+    href: "/products/praavyo",
+    linkLabel: "See Praavyo",
     description: "A talent bench for students, built so potential is easier to find and put in front of people who are hiring.",
   },
   {
@@ -568,20 +555,6 @@ export const stackingCards = [
     href: "/field-service-management-software-in-nepal",
     linkLabel: "Field service management software in Nepal",
     description: "Tickets, day planners, attendance, and job history for teams who work away from a desk.",
-  },
-  {
-    title: "Field Sales Management: Purseol",
-    product: "Purseol",
-    href: "/products/purseol",
-    linkLabel: "Purseol field sales management software",
-    description: "Client visits and deal outcomes logged from the field, without paperwork at the end of the day.",
-  },
-  {
-    title: "Lead Tracking and Management: LeadRack",
-    product: "LeadRack",
-    href: "/products/leadrack",
-    linkLabel: "LeadRack lead management software",
-    description: "Leads on boards with an owner and a next step, so nothing goes cold by accident.",
   },
   {
     title: "Lab Operations and Information: Nidanyo",
@@ -691,10 +664,8 @@ export const defaultPageContent = {
 };
 
 export const productInterests = [
-  "Pravyo",
+  "Praavyo",
   "Serviol",
-  "Purseol",
-  "LeadRack",
   "Nidanyo",
   "ClinicNP",
   "Not sure yet",

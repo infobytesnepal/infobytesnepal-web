@@ -103,6 +103,15 @@ const nextConfig: NextConfig = {
         destination: "/web-development-company-in-nepal",
         permanent: true,
       },
+      // The product was renamed from Pravyo to Praavyo on 2026-12-09.
+      { source: "/products/pravyo", destination: "/products/praavyo", permanent: true },
+      /*
+        Purseol and LeadRack were taken off the site "for now" on 2026-12-09
+        (unpublished in the CMS). Temporary, so search engines keep the old URLs
+        in mind; delete these two lines when either product is published again.
+      */
+      { source: "/products/purseol", destination: "/products", permanent: false },
+      { source: "/products/leadrack", destination: "/products", permanent: false },
     ];
   },
   async rewrites() {

@@ -87,7 +87,7 @@ export async function organizationSchema() {
     image: toAbsoluteUrl(settings.defaultOgImage),
     slogan: settings.tagline,
     description:
-      "Infobytes Nepal is an IT company delivering custom software development, web development, SEO, digital marketing, and business automation for clients in Nepal and internationally. It also makes and supports its own software: ClinicNP (clinic, dental, and pharmacy management), Nidanyo (laboratory management), Serviol (field service management), Purseol (field sales management), LeadRack (lead management), and Pravyo (student talent platform).",
+      "Infobytes Nepal is an IT company delivering custom software development, web development, SEO, digital marketing, and business automation for clients in Nepal and internationally. It also makes and supports its own software: ClinicNP (clinic, dental, and pharmacy management), Nidanyo (laboratory management), Serviol (field service management), and Praavyo (student talent platform).",
     email: settings.contactEmail || "inquiry@infobytesnepal.com",
     telephone: "+977-9843468715",
     address: {

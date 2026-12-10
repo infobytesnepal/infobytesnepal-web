@@ -202,9 +202,7 @@ for (const path of [
   "/products/clinicnp",
   "/products/nidanyo",
   "/products/serviol",
-  "/products/purseol",
-  "/products/leadrack",
-  "/products/pravyo",
+  "/products/praavyo",
   "/faq",
   "/services",
 ]) {
