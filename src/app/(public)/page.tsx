@@ -697,93 +697,67 @@ export default async function HomePage() {
       </section>
 
       {/* ---------- Our Partners ---------- */}
-      <section className="page-x bg-white pb-20 pt-4 md:pb-24">
-        <div className="mx-auto max-w-7xl">
-          <div className="max-w-2xl">
+      {/*
+        Deliberately short. As two tall cards with a button and stacked contact
+        rows, this filled a whole desktop screen for two logos. The heading now
+        sits beside the list, and each partner is one row with its contact
+        details on a single wrapping line.
+      */}
+      <section className="page-x bg-white pb-16 pt-4 md:pb-20">
+        <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-[0.7fr_1.3fr] lg:gap-16">
+          <div>
             <span className="eyebrow">Our partners</span>
-            <h2 className="mt-3 text-3xl font-semibold text-deep-navy md:text-5xl">The partners we build alongside.</h2>
-            <p className="mt-5 leading-8 text-dark-text/72">
-              Two companies we work with and recommend.
-            </p>
+            <h2 className="mt-3 text-3xl font-semibold text-deep-navy md:text-4xl">The partners we build alongside.</h2>
+            <p className="mt-4 leading-7 text-dark-text/72">Two companies we work with and recommend.</p>
           </div>
 
-          {/*
-            Two across from md up. This was one full width card per partner,
-            which was the right shape while there was exactly one partner and
-            the wrong one the moment there were two: a single card stretched to
-            the full 7xl container reads as a section rather than as one item in
-            a set. The card is now a vertical stack so it stays legible at half
-            width, and the divider that separated brand from contact runs
-            horizontally instead of vertically.
-          */}
-          <div className="mt-12 grid gap-6 md:grid-cols-2">
+          <div>
             {partners.map((partner) => (
-              <Reveal key={partner.name}>
-                <article className="card-premium flex h-full flex-col p-7 md:p-8">
+              <article
+                key={partner.name}
+                className="grid gap-4 border-t border-deep-navy/15 py-6 sm:grid-cols-[150px_1fr] sm:gap-8"
+              >
+                <CmsImage
+                  src={partner.logo}
+                  alt={`${partner.name}, ${partner.role} of Infobytes Nepal`}
+                  width={partner.logoWidth}
+                  height={partner.logoHeight}
+                  className="h-12 w-auto max-w-[150px] object-contain object-left sm:h-auto sm:max-h-16 sm:self-center"
+                />
+                <div>
                   <p className="text-sm font-semibold text-primary-blue">{partner.role}</p>
-
-                  {/* Fixed height, natural width: logos differ in aspect ratio,
-                      and matching their heights is what makes them look like a
-                      set rather than one large and one small. */}
-                  <div className="mt-6 flex h-[64px] items-center">
-                    <CmsImage
-                      src={partner.logo}
-                      alt={`${partner.name}, ${partner.role} of Infobytes Nepal`}
-                      width={partner.logoWidth}
-                      height={partner.logoHeight}
-                      className="h-full w-auto max-w-[260px] object-contain object-left"
-                    />
+                  <p className="mt-1 leading-7 text-dark-text/72">{partner.description}</p>
+                  <div className="mt-3 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm">
+                    {partner.website && (
+                      <a
+                        href={partner.website}
+                        target="_blank"
+                        rel="noopener"
+                        className="focus-ring inline-flex items-center gap-1.5 font-semibold text-primary-blue hover:underline"
+                      >
+                        Visit {partner.name}
+                        <ArrowRight size={14} aria-hidden="true" />
+                      </a>
+                    )}
+                    {partner.phone && (
+                      <a href={partner.phone.href} className="focus-ring inline-flex items-center gap-1.5 text-deep-navy hover:text-primary-blue">
+                        <Phone size={14} className="shrink-0 text-dark-text/60" aria-hidden="true" />
+                        {partner.phone.label}
+                      </a>
+                    )}
+                    {partner.email && (
+                      <a href={partner.email.href} className="focus-ring inline-flex items-center gap-1.5 text-deep-navy hover:text-primary-blue">
+                        <Mail size={14} className="shrink-0 text-dark-text/60" aria-hidden="true" />
+                        {partner.email.label}
+                      </a>
+                    )}
+                    <span className="inline-flex items-center gap-1.5 text-deep-navy">
+                      <MapPin size={14} className="shrink-0 text-dark-text/60" aria-hidden="true" />
+                      {partner.location}
+                    </span>
                   </div>
-
-                  <p className="mt-6 leading-7 text-dark-text/72">{partner.description}</p>
-
-                  {partner.website && (
-                    <a
-                      href={partner.website}
-                      target="_blank"
-                      rel="noopener"
-                      className="focus-ring site-button mt-7 inline-flex w-fit items-center gap-2 rounded-[10px] px-6 py-3 font-semibold"
-                      aria-label={`Visit the ${partner.name} website`}
-                    >
-                      Visit {partner.name}
-                      <ArrowRight size={16} />
-                    </a>
-                  )}
-
-                  {/* `mt-auto` pins the contact block to the bottom, so two cards
-                      of unequal text length still line their details up. */}
-                  <div className="mt-auto pt-8">
-                    <div className="h-px w-full bg-primary-blue/10" aria-hidden="true" />
-                    <div className="grid gap-5 pt-6">
-                      {partner.phone && (
-                        <a href={partner.phone.href} className="focus-ring group flex items-center gap-4">
-                          <Phone size={18} strokeWidth={1.5} className="shrink-0 text-dark-text/60" aria-hidden="true" />
-                          <span>
-                            <span className="block text-sm text-dark-text/60">Call us</span>
-                            <span className="block font-semibold text-deep-navy transition group-hover:text-primary-blue">{partner.phone.label}</span>
-                          </span>
-                        </a>
-                      )}
-                      {partner.email && (
-                        <a href={partner.email.href} className="focus-ring group flex items-center gap-4">
-                          <Mail size={18} strokeWidth={1.5} className="shrink-0 text-dark-text/60" aria-hidden="true" />
-                          <span>
-                            <span className="block text-sm text-dark-text/60">Email</span>
-                            <span className="block font-semibold text-deep-navy transition group-hover:text-primary-blue">{partner.email.label}</span>
-                          </span>
-                        </a>
-                      )}
-                      <div className="flex items-center gap-4">
-                        <MapPin size={18} strokeWidth={1.5} className="shrink-0 text-dark-text/60" aria-hidden="true" />
-                        <span>
-                          <span className="block text-sm text-dark-text/60">Location</span>
-                          <span className="block font-semibold text-deep-navy">{partner.location}</span>
-                        </span>
-                      </div>
-                    </div>
-                  </div>
-                </article>
-              </Reveal>
+                </div>
+              </article>
             ))}
           </div>
         </div>

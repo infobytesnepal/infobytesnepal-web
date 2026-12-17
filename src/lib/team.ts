@@ -157,6 +157,27 @@ export const team: TeamMember[] = [
     ],
     sameAs: [],
   },
+  {
+    slug: "sailesh-duwadi",
+    name: "Sailesh Duwadi",
+    role: "UI/UX Intern",
+    image: "/assets/about/sailesh-duwadi.webp",
+    summary:
+      "Sailesh Duwadi is a UI/UX intern at Infobytes Nepal, working on the layout and flow of the screens people use in our websites and software.",
+    location: "Bhaktapur, Nepal",
+    expertise: [
+      "User Interface Design",
+      "User Experience Design",
+      "Wireframing and Prototyping",
+      "Responsive Web Design",
+      "Design Systems",
+    ],
+    bio: [
+      "Sailesh works on the design side of Infobytes Nepal's websites and software: how a screen is laid out, what a person sees first, and how many steps it takes to finish a task.",
+      "The work starts before any code is written. Sketching a screen and walking through it early shows where someone would get stuck, while a change still takes minutes to make.",
+    ],
+    sameAs: [],
+  },
 ];
 
 export function getTeamMember(slug: string) {
